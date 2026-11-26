@@ -34,6 +34,7 @@ jobs:
         with:
           pr-mode: false
           args: --fail-threshold=0
+          upload-result: true
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           QODANA_ENDPOINT: 'https://qodana.cloud'
