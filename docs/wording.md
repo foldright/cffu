@@ -99,6 +99,9 @@ This applies to Javadoc, comments, and README text. It does not apply to identif
 
 When a term already has one spelling in this library, use that spelling in new prose. Do not introduce a synonym.
 
+`async` is the modifier, `asynchronously` is the adverb: `an async method`, `an async task`,
+but `runs the action asynchronously`. Do not use `async` as an adverb.
+
 ## Javadoc tag texts and links
 
 Method type parameters (`@param <X>`) are documented on public user API methods only.

@@ -416,7 +416,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -427,7 +427,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *

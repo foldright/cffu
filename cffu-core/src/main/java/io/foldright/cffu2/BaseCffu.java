@@ -646,7 +646,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu async by all input actions and forgets (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by all input actions and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -666,7 +666,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu async by all input actions and forgets (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by all input actions and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -775,7 +775,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -789,7 +789,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *

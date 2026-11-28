@@ -403,7 +403,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -414,7 +414,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -1694,7 +1694,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis async by all input actions and forgets (returns {@code void}).
+     * Consumes the value of cfThis asynchronously by all input actions and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1717,7 +1717,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis async by all input actions and forgets (returns {@code void}).
+     * Consumes the value of cfThis asynchronously by all input actions and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1911,7 +1911,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -1926,7 +1926,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions async and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
