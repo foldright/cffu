@@ -455,6 +455,7 @@ public final class CffuFactory {
      * <p>
      * This method is the same as {@link #allResultsOf allResultsOf} method except for the fail-fast behavior.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see Futures#allAsList the equivalent Guava method allAsList()
      */
@@ -478,6 +479,7 @@ public final class CffuFactory {
      * of failed stages for any of the items, representing them as {@code valueIfFailed} in the result list.
      *
      * @param valueIfFailed the value used as the result if the input stage completed exceptionally
+     * @param <T>           the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements is {@code null}
      * @see Cffu#getSuccessNow(Object)
      * @see Futures#successfulAsList the equivalent Guava method successfulAsList()
@@ -506,6 +508,7 @@ public final class CffuFactory {
      * @param valueIfNotSuccess the value used as the result if the input stage not completed normally
      * @param timeout           how long to wait in units of {@code unit}
      * @param unit              a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <T>               the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see Cffu#getSuccessNow(Object)
      */
@@ -534,6 +537,7 @@ public final class CffuFactory {
      * This method is the same as {@link #allOf allOf} method,
      * except that the returned Cffu contains the results of the given stages.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, the result data is discarded")
@@ -615,6 +619,7 @@ public final class CffuFactory {
      * This method differs from {@link #anyOf anyOf} method in that this method is any-<strong>success</strong>
      * instead of the any-<strong>complete</strong> behavior of method {@link #anyOf anyOf}.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned Cffu; otherwise, the result data is discarded")
@@ -631,6 +636,7 @@ public final class CffuFactory {
      * Comparing the any-<strong>complete</strong> behavior of this method, the any-<strong>success</strong> behavior of
      * method {@link #anySuccessOf anySuccessOf} is more responsive to user and generally more desired in the application.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned Cffu; otherwise, the result data is discarded")
@@ -649,7 +655,7 @@ public final class CffuFactory {
      * Returns a new Cffu that is already completed with the given value.
      *
      * @param value the value
-     * @param <T>   The result type returned future
+     * @param <T>   the result type of the returned future
      * @return the completed Cffu
      * @see #completedMCffu(Iterable)
      */
@@ -663,7 +669,7 @@ public final class CffuFactory {
      * Returns a new Cffu that is already completed exceptionally with the given exception.
      *
      * @param ex  the exception
-     * @param <T> The result type returned future
+     * @param <T> the result type of the returned future
      * @return the exceptionally completed Cffu
      * @see #failedMCffu(Throwable)
      */
@@ -677,8 +683,8 @@ public final class CffuFactory {
      * Returns a new MCffu that is already completed with the given value.
      *
      * @param value the value
-     * @param <T>   The result collection type returned future
      * @param <E>   the data element type of result collection
+     * @param <T>   the result collection type of the returned future
      * @return the completed MCffu
      * @see #completedFuture(Object)
      */
@@ -692,8 +698,8 @@ public final class CffuFactory {
      * Returns a new MCffu that is already completed exceptionally with the given exception.
      *
      * @param ex  the exception
-     * @param <T> The result collection type returned future
      * @param <E> the data element type of result collection
+     * @param <T> the result collection type of the returned future
      * @return the exceptionally completed MCffu
      * @see #failedFuture(Throwable)
      */
@@ -711,7 +717,7 @@ public final class CffuFactory {
      * this method just returns a *normal* Cffu instance which is NOT a *minimal* CompletionStage.
      *
      * @param value the value
-     * @param <T>   The result type returned future
+     * @param <T>   the result type of the returned future
      * @return the completed CompletionStage
      */
     @CheckReturnValue(explanation = "should use the returned CompletionStage; otherwise, the new stage is discarded")
@@ -728,7 +734,7 @@ public final class CffuFactory {
      * this method just returns a *normal* Cffu instance which is NOT a *minimal* CompletionStage.
      *
      * @param ex  the exception
-     * @param <T> The result type returned future
+     * @param <T> the result type of the returned future
      * @return the exceptionally completed CompletionStage
      */
     @CheckReturnValue(explanation = "should use the returned CompletionStage; otherwise, the new stage is discarded")
@@ -742,6 +748,7 @@ public final class CffuFactory {
      * By wrapping synchronous code in a Cffu, exceptions can be handled consistently within the Cffu pipeline,
      * eliminating the need to manage separate exceptional paths both inside and outside the flow.
      *
+     * @param <T> the type of the value
      * @throws NullPointerException if argument {@code callable} is {@code null}
      * @see CompletableFuture#runAsync(Runnable)
      * @see CompletableFuture#supplyAsync(Supplier)
@@ -756,6 +763,8 @@ public final class CffuFactory {
      * By wrapping synchronous code in a MCffu, exceptions can be handled consistently within the MCffu pipeline,
      * eliminating the need to manage separate exceptional paths both inside and outside the flow.
      *
+     * @param <E> the data element type of result collection
+     * @param <T> the result collection type of the returned future
      * @throws NullPointerException if argument {@code callable} is {@code null}
      * @see #fromSyncCall(Callable)
      */
@@ -776,6 +785,7 @@ public final class CffuFactory {
      * Returns a Cffu that maintains the same completion properties as the given stage, configured with this {@code CffuFactory}.
      * If the given stage is already a Cffu and uses this {@code CffuFactory}, this method may return the given stage.
      *
+     * @param <T> the result type of the given stage
      * @throws NullPointerException if the given stage is null
      * @see MCffu#asCffu()
      * @see #toMCffu(CompletionStage)
@@ -799,6 +809,8 @@ public final class CffuFactory {
      * <p>
      * This method is similar as {@link #toCffu(CompletionStage)} but return type MCffu instead of Cffu.
      *
+     * @param <E> the data element type of result collection
+     * @param <T> the result collection type of the returned future
      * @throws NullPointerException if the given stage is null
      * @see Cffu#asMCffu(Cffu)
      * @see #toCffu(CompletionStage)
@@ -826,6 +838,7 @@ public final class CffuFactory {
      * <p>
      * In general, you won't use this method in application code, prefer other factory methods.
      *
+     * @param <T> the type of the value
      * @see #newIncompleteMCffu()
      * @see CompletableFuture#newIncompleteFuture()
      * @see CompletableFuture#CompletableFuture()
@@ -841,6 +854,8 @@ public final class CffuFactory {
      * <p>
      * In general, you won't use this method in application code, prefer other factory methods.
      *
+     * @param <E> the data element type of result collection
+     * @param <T> the result collection type of the returned future
      * @see #newIncompleteCffu()
      * @see CompletableFuture#newIncompleteFuture()
      * @see CompletableFuture#CompletableFuture()
@@ -1584,6 +1599,7 @@ public final class CffuFactory {
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          *
+         * @param <T> the data element type of input collection
          * @since 2.1.0
          */
         public <T> void parAcceptAsyncAndForget(

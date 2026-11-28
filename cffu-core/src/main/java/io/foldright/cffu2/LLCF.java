@@ -95,6 +95,8 @@ public final class LLCF {
 
     /**
      * Forcefully casts CompletableFuture with the value type, IGNORE the compile-time type check.
+     *
+     * @param <T> the type of the returned future's result
      */
     @Contract(pure = true)
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -109,6 +111,8 @@ public final class LLCF {
      * may be a minimal stage, and then it must not be written or explicitly read
      * (e.g. {@link CompletableFuture#complete}, {@code get}, {@code join}).
      * Otherwise, those calls may throw UnsupportedOperationException.
+     *
+     * @param <T> the result type of the given stage
      */
     @Contract(pure = true)
     @SuppressWarnings("unchecked")
@@ -121,6 +125,8 @@ public final class LLCF {
     /**
      * Forcefully converts CompletionStage array to CompletableFuture array, reuse cf instances as many as possible.
      * This method is NOT type safe! For more information, see method {@link #f_toCf0(CompletionStage)}.
+     *
+     * @param <T> the result type of the given stages
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T>[] f_toCfArray0(CompletionStage<? extends T>[] stages) {
@@ -134,6 +140,8 @@ public final class LLCF {
      * as-is (a copy of a minimal stage is still a minimal stage), so the returned cf may be a minimal stage,
      * and then it must not be written or explicitly read (e.g. {@link CompletableFuture#complete},
      * {@code get}, {@code join}). Otherwise, those calls may throw UnsupportedOperationException.
+     *
+     * @param <T> the result type of the given stage
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T> f_toCfCopy0(CompletionStage<? extends T> stage) {
@@ -145,6 +153,8 @@ public final class LLCF {
     /**
      * Converts CompletionStage array to a CompletableFuture copy array. This method is NOT type safe!
      * For more information, see method {@link #f_toCfCopy0(CompletionStage)}.
+     *
+     * @param <T> the result type of the given stages
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T>[] f_toCfCopyArray0(CompletionStage<? extends T>[] stages) {
@@ -156,6 +166,8 @@ public final class LLCF {
      * <p>
      * <strong>CAUTION:</strong> because reused the CF instance, if the caller need defensive copy
      * instead of writing it directly, use method {@link #toNonMinCfCopy0(CompletionStage)}).
+     *
+     * @param <T> the result type of the given stage
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T> toNonMinCf0(CompletionStage<? extends T> stage) {
@@ -166,6 +178,8 @@ public final class LLCF {
     /**
      * Converts CompletionStage array to a non-minimal stage CompletableFuture array,
      * reuse cf instances as many as possible. For more information, see method {@link #toNonMinCf0(CompletionStage)}.
+     *
+     * @param <T> the result type of the given stages
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T>[] toNonMinCfArray0(CompletionStage<? extends T>[] stages) {
@@ -178,6 +192,8 @@ public final class LLCF {
      * Implementation Note: The returned instances of calling {@code copy} methods
      * ({@link CompletableFuture#copy}) on minimal stage instances is still minimal stage
      * (e.g. {@code minimalCompletionStage().copy()}, {@code completedStage().copy()}).
+     *
+     * @param <T> the result type of the given stage
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T> toNonMinCfCopy0(CompletionStage<? extends T> stage) {
@@ -188,6 +204,8 @@ public final class LLCF {
     /**
      * Converts CompletionStage array to a non-minimal stage CompletableFuture copy array. This method is type safe.
      * For more information, see method {@link #toNonMinCfCopy0(CompletionStage)}.
+     *
+     * @param <T> the result type of the given stages
      */
     @Contract(pure = true)
     public static <T> CompletableFuture<T>[] toNonMinCfCopyArray0(CompletionStage<? extends T>[] stages) {
@@ -219,6 +237,8 @@ public final class LLCF {
      *
      * CompletionStage<?> input2 = ...;
      * Cffu<?> output2 = f_selfTypeDownCast(input2);}</pre>
+     *
+     * @param <F> the type of the returned stage
      */
     @Contract(pure = true)
     @SuppressWarnings("unchecked")
@@ -240,6 +260,8 @@ public final class LLCF {
      * the given action and other actions added to the input stage cannot be guaranteed. The action must be treated
      * as "fire and forget" - do not make any assumptions about timing or execution sequence.
      *
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @see CompletableFutureUtils#peek(CompletionStage, BiConsumer)
      * @see <a href="https://peps.python.org/pep-0020/">Errors should never pass silently. Unless explicitly silenced.</a>
      */
@@ -259,6 +281,8 @@ public final class LLCF {
      * the given action and other actions added to the input stage cannot be guaranteed. The action must be treated
      * as "fire and forget" - do not make any assumptions about timing or execution sequence.
      *
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @see CompletableFutureUtils#peekAsync(CompletionStage, BiConsumer, Executor)
      * @see <a href="https://peps.python.org/pep-0020/">Errors should never pass silently. Unless explicitly silenced.</a>
      */
@@ -284,6 +308,8 @@ public final class LLCF {
      * Completes the given CompletableFuture with the exception (if non-null), otherwise, with the value.
      * Do not use this method in application code; use {@link CompletableFuture#complete(Object)}
      * or {@link CompletableFuture#completeExceptionally(Throwable)} instead.
+     *
+     * @param <T> the type of the value
      */
     public static <T> boolean completeCf0(CompletableFuture<? super T> cf, @Nullable T value, @Nullable Throwable ex) {
         if (ex == null) return cf.complete(value);
@@ -297,6 +323,7 @@ public final class LLCF {
      * ({@link CompletableFuture#copy}) on minimal stage instances is still minimal stage
      * (e.g. {@code minimalCompletionStage().copy()}, {@code completedStage().thenApply(...)}).
      *
+     * @param <T> the result type of the given CompletableFuture
      * @see CompletableFutureUtils#copy(CompletableFuture)
      */
     @Contract(pure = true)
@@ -314,6 +341,8 @@ public final class LLCF {
      *
      * CompletionStage<T> s1 = stage.exceptionally(fn);            // compile ERROR
      * CompletionStage<T> s2 = covariantExceptionally0(stage, fn); // compile success}</pre>
+     *
+     * @param <T> the result type of the given stage
      */
     @SuppressWarnings("unchecked")
     public static <T> CompletionStage<T> covariantExceptionally0(
@@ -354,6 +383,8 @@ public final class LLCF {
      * @param cfThis            the input stage (including CompletableFuture)
      * @param relayComputations the computations to be arranged after the input stage
      * @param executor          the executor used for asynchronous execution
+     * @param <T>               the result type of the given stage
+     * @param <F>               the function's return type
      * @return the return value of function {@code relayComputations}
      */
     public static <T, F extends CompletionStage<?>> F relayAsync0(
@@ -387,6 +418,7 @@ public final class LLCF {
      *
      * @param executor used to trigger subsequent stage's computations
      *                 if input CompletableFuture is triggered in cf delayer thread
+     * @param <F>      the type of the given stage
      */
     @Contract(pure = true)
     public static <F extends CompletableFuture<?>> F switchExecutorIfTriggersInCfDelayerThread(F cf, Executor executor) {

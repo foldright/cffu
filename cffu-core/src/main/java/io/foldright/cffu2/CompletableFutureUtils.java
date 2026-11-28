@@ -450,6 +450,7 @@ public final class CompletableFutureUtils {
      * <p>
      * This method is the same as {@link #allResultsOf allResultsOf} method except for the fail-fast behavior.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see Futures#allAsList the equivalent Guava method allAsList()
      */
@@ -473,6 +474,7 @@ public final class CompletableFutureUtils {
      * of failed stages for any of the items, representing them as {@code valueIfFailed} in the result list.
      *
      * @param valueIfFailed the value used as the result if the input stage completed exceptionally
+     * @param <T>           the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements is {@code null}
      * @see #getSuccessNow(CompletableFuture, Object)
      * @see Futures#successfulAsList the equivalent Guava method successfulAsList()
@@ -507,6 +509,7 @@ public final class CompletableFutureUtils {
      * @param valueIfNotSuccess the value used as the result if the input stage not completed normally
      * @param timeout           how long to wait in units of {@code unit}
      * @param unit              a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <T>               the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see #getSuccessNow(CompletableFuture, Object)
      */
@@ -535,6 +538,7 @@ public final class CompletableFutureUtils {
      * @param valueIfNotSuccess   the value used as the result if the input stage not completed normally
      * @param timeout             how long to wait in units of {@code unit}
      * @param unit                a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <T>                 the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see #getSuccessNow(CompletableFuture, Object)
      */
@@ -598,6 +602,7 @@ public final class CompletableFutureUtils {
      * This method is the same as {@link #allOf allOf} method,
      * except that the returned CompletableFuture contains the results of the given stages.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, the result data is discarded")
@@ -783,6 +788,7 @@ public final class CompletableFutureUtils {
      * This method differs from {@link #anyOf anyOf} method in that this method is any-<strong>success</strong>
      * instead of the any-<strong>complete</strong> behavior of method {@link #anyOf anyOf}.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, the result data is discarded")
@@ -825,6 +831,7 @@ public final class CompletableFutureUtils {
      * except that the parameter type is more generic {@link CompletionStage} instead of {@link CompletableFuture}
      * and the return type is more specific {@code T} instead of {@code Object}.
      *
+     * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, the result data is discarded")
@@ -903,6 +910,7 @@ public final class CompletableFutureUtils {
      * code in a CompletableFuture, exceptions can be handled consistently within the CompletableFuture pipeline,
      * eliminating the need to manage separate exceptional paths both inside and outside the flow.
      *
+     * @param <T> the type of the value
      * @throws NullPointerException if argument {@code callable} is {@code null}
      * @see CompletableFuture#runAsync(Runnable)
      * @see CompletableFuture#supplyAsync(Supplier)
@@ -1059,6 +1067,8 @@ public final class CompletableFutureUtils {
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1079,6 +1089,8 @@ public final class CompletableFutureUtils {
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1096,6 +1108,8 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stage
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1116,6 +1130,7 @@ public final class CompletableFutureUtils {
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1135,6 +1150,7 @@ public final class CompletableFutureUtils {
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1151,6 +1167,7 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -1686,6 +1703,8 @@ public final class CompletableFutureUtils {
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
      *
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @see #peekAsync(CompletionStage, BiConsumer)
      * @since 2.1.0
@@ -1707,6 +1726,8 @@ public final class CompletableFutureUtils {
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
      *
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @see #peekAsync(CompletionStage, BiConsumer, Executor)
      * @since 2.1.0
@@ -1894,6 +1915,7 @@ public final class CompletableFutureUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @see #peekAsync(CompletionStage, BiConsumer)
      * @since 2.1.0
@@ -1908,6 +1930,7 @@ public final class CompletableFutureUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @see #peekAsync(CompletionStage, BiConsumer, Executor)
      * @since 2.1.0
@@ -1949,7 +1972,10 @@ public final class CompletableFutureUtils {
      * also does so *without* waiting other incomplete given CompletionStage,
      * with a CompletionException holding this exception as its cause.
      *
-     * @param fn the function to use to compute the value of the returned CompletableFuture
+     * @param fn  the function to use to compute the value of the returned CompletableFuture
+     * @param <T> the result type of the given CompletableFuture
+     * @param <U> the type of the other CompletionStage's result
+     * @param <V> the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAndForget`")
     public static <T, U, V> CompletableFuture<V> thenCombineFailFast(
@@ -1969,7 +1995,10 @@ public final class CompletableFutureUtils {
      * also does so *without* waiting other incomplete given CompletionStage,
      * with a CompletionException holding this exception as its cause.
      *
-     * @param fn the function to use to compute the value of the returned CompletableFuture
+     * @param fn  the function to use to compute the value of the returned CompletableFuture
+     * @param <T> the result type of the given CompletableFuture
+     * @param <U> the type of the other CompletionStage's result
+     * @param <V> the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAsyncAndForget`")
     public static <T, U, V> CompletableFuture<V> thenCombineFailFastAsync(
@@ -1986,7 +2015,10 @@ public final class CompletableFutureUtils {
      * also does so *without* waiting other incomplete given CompletionStage,
      * with a CompletionException holding this exception as its cause.
      *
-     * @param fn the function to use to compute the value of the returned CompletableFuture
+     * @param fn  the function to use to compute the value of the returned CompletableFuture
+     * @param <T> the result type of the given CompletableFuture
+     * @param <U> the type of the other CompletionStage's result
+     * @param <V> the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAsyncAndForget`")
     public static <T, U, V> CompletableFuture<V> thenCombineFailFastAsync(
@@ -2031,6 +2063,8 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding this exception as its cause.
      *
      * @param action the action to perform before completing the returned CompletableFuture
+     * @param <T>    the result type of the given CompletableFuture
+     * @param <U>    the type of the other CompletionStage's result
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAndForget`")
     public static <T, U> CompletableFuture<Void> thenAcceptBothFailFast(
@@ -2051,6 +2085,8 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding this exception as its cause.
      *
      * @param action the action to perform before completing the returned CompletableFuture
+     * @param <T>    the result type of the given CompletableFuture
+     * @param <U>    the type of the other CompletionStage's result
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAsyncAndForget`")
     public static <T, U> CompletableFuture<Void> thenAcceptBothFailFastAsync(
@@ -2068,6 +2104,8 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding this exception as its cause.
      *
      * @param action the action to perform before completing the returned CompletableFuture
+     * @param <T>    the result type of the given CompletableFuture
+     * @param <U>    the type of the other CompletionStage's result
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenAcceptBothAsyncAndForget`")
     public static <T, U> CompletableFuture<Void> thenAcceptBothFailFastAsync(
@@ -2088,6 +2126,9 @@ public final class CompletableFutureUtils {
      * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <U>    the type of the other CompletionStage's result
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2109,6 +2150,9 @@ public final class CompletableFutureUtils {
      * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <U>    the type of the other CompletionStage's result
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2127,6 +2171,9 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stage
+     * @param <U>      the type of the other CompletionStage's result
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2201,6 +2248,7 @@ public final class CompletableFutureUtils {
      * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2222,6 +2270,7 @@ public final class CompletableFutureUtils {
      * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2240,6 +2289,7 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2270,6 +2320,7 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding an exception from either as its cause.
      *
      * @param fn  the function to use to compute the value of the returned CompletableFuture
+     * @param <T> the result type of the given stages
      * @param <U> the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAndForget`")
@@ -2289,6 +2340,7 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding an exception from either as its cause.
      *
      * @param fn  the function to use to compute the value of the returned CompletableFuture
+     * @param <T> the result type of the given stages
      * @param <U> the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAsyncAndForget`")
@@ -2305,6 +2357,7 @@ public final class CompletableFutureUtils {
      *
      * @param fn       the function to use to compute the value of the returned CompletableFuture
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stages
      * @param <U>      the function's return type
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAsyncAndForget`")
@@ -2344,6 +2397,7 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding an exception from either as its cause.
      *
      * @param action the action to perform before completing the returned CompletableFuture
+     * @param <T>    the result type of the given stages
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAndForget`")
     public static <T> CompletableFuture<Void> acceptEitherSuccess(
@@ -2362,6 +2416,7 @@ public final class CompletableFutureUtils {
      * with a CompletionException holding an exception from either as its cause.
      *
      * @param action the action to perform before completing the returned CompletableFuture
+     * @param <T>    the result type of the given stages
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAsyncAndForget`")
     public static <T> CompletableFuture<Void> acceptEitherSuccessAsync(
@@ -2377,6 +2432,7 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform before completing the returned CompletableFuture
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stages
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `acceptEitherAsyncAndForget`")
     public static <T> CompletableFuture<Void> acceptEitherSuccessAsync(
@@ -2398,6 +2454,8 @@ public final class CompletableFutureUtils {
      * cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stages
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2421,6 +2479,8 @@ public final class CompletableFutureUtils {
      * cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stages
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2440,6 +2500,8 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stages
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2512,6 +2574,7 @@ public final class CompletableFutureUtils {
      * cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2534,6 +2597,7 @@ public final class CompletableFutureUtils {
      * cfThis is returned as it is.
      *
      * @param action the action to perform
+     * @param <F>    the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2553,6 +2617,7 @@ public final class CompletableFutureUtils {
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -2586,6 +2651,9 @@ public final class CompletableFutureUtils {
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -2618,6 +2686,9 @@ public final class CompletableFutureUtils {
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -2641,6 +2712,9 @@ public final class CompletableFutureUtils {
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
      * @param executor      the executor to use for asynchronous execution
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -2668,8 +2742,10 @@ public final class CompletableFutureUtils {
      * <strong>Strongly recommend</strong> using {@link #catchingAsync(CompletionStage, Class, Function)}
      * instead in your business application.
      *
-     * @param fn the function to use to compute the value of the returned CompletableFuture
-     *           if given CompletionStage completed exceptionally
+     * @param fn  the function to use to compute the value of the returned CompletableFuture
+     *            if given CompletionStage completed exceptionally
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @see #catchingAsync(CompletionStage, Class, Function)
      */
     public static <T, F extends CompletionStage<T>>
@@ -2689,6 +2765,8 @@ public final class CompletableFutureUtils {
      * @param fn       the function to use to compute the value of the returned CompletableFuture
      *                 if given CompletionStage completed exceptionally
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stage
+     * @param <F>      the type of the given stage
      * @see #catchingAsync(CompletionStage, Class, Function, Executor)
      */
     public static <T, F extends CompletionStage<T>>
@@ -2730,6 +2808,7 @@ public final class CompletableFutureUtils {
      *
      * @param timeout how long to wait before completing exceptionally with a TimeoutException, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <F>     the type of the given stage
      * @see #cffuOrTimeout(CompletableFuture, long, TimeUnit, Executor)
      */
     public static <F extends CompletableFuture<?>> F cffuOrTimeout(F cfThis, long timeout, TimeUnit unit) {
@@ -2754,6 +2833,7 @@ public final class CompletableFutureUtils {
      *                            in units of {@code unit}
      * @param unit                a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
      * @param executorWhenTimeout the executor to use for asynchronous execution when the wait timed out
+     * @param <F>                 the type of the given stage
      */
     public static <F extends CompletableFuture<?>> F cffuOrTimeout(
             F cfThis, long timeout, TimeUnit unit, Executor executorWhenTimeout) {
@@ -2798,6 +2878,7 @@ public final class CompletableFutureUtils {
      *
      * @param timeout how long to wait before completing exceptionally with a TimeoutException, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <F>     the type of the given stage
      * @return the given CompletableFuture
      * @see #cffuOrTimeout(CompletableFuture, long, TimeUnit, Executor)
      */
@@ -2841,6 +2922,8 @@ public final class CompletableFutureUtils {
      * @param value   the value to use upon timeout
      * @param timeout how long to wait before completing normally with the given value, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <T>     the type of the value
+     * @param <F>     the type of the given stage
      * @see #cffuCompleteOnTimeout(CompletableFuture, Object, long, TimeUnit, Executor)
      */
     public static <T, F extends CompletableFuture<? super T>>
@@ -2867,6 +2950,8 @@ public final class CompletableFutureUtils {
      * @param timeout             how long to wait before completing normally with the given value, in units of {@code unit}
      * @param unit                a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
      * @param executorWhenTimeout the executor to use for asynchronous execution when the wait timed out
+     * @param <T>                 the type of the value
+     * @param <F>                 the type of the given stage
      */
     public static <T, F extends CompletableFuture<? super T>>
     F cffuCompleteOnTimeout(F cfThis, @Nullable T value, long timeout, TimeUnit unit, Executor executorWhenTimeout) {
@@ -2911,6 +2996,8 @@ public final class CompletableFutureUtils {
      * @param value   the value to use upon timeout
      * @param timeout how long to wait before completing normally with the given value, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
+     * @param <T>     the type of the value
+     * @param <F>     the type of the given stage
      * @return the given CompletableFuture
      * @see #cffuCompleteOnTimeout(CompletableFuture, Object, long, TimeUnit, Executor)
      */
@@ -2957,6 +3044,9 @@ public final class CompletableFutureUtils {
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -2988,6 +3078,9 @@ public final class CompletableFutureUtils {
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -3011,6 +3104,9 @@ public final class CompletableFutureUtils {
      * @param fallback      the Function to be called if cfThis fails with the expected exception type.
      *                      The function's argument is the exception from cfThis.
      * @param executor      the executor to use for asynchronous execution
+     * @param <T>           the result type of the given stage
+     * @param <X>           the type of the exception to catch
+     * @param <F>           the type of the given stage
      * @see #unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -3038,8 +3134,10 @@ public final class CompletableFutureUtils {
      * <strong>Strongly recommend</strong> using {@link #catchingCompose(CompletionStage, Class, Function)}
      * instead in your business application.
      *
-     * @param fn the function to use to compute the returned CompletableFuture
-     *           if given CompletionStage completed exceptionally
+     * @param fn  the function to use to compute the returned CompletableFuture
+     *            if given CompletionStage completed exceptionally
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @see #catchingCompose(CompletionStage, Class, Function)
      */
     public static <T, F extends CompletionStage<T>>
@@ -3064,8 +3162,10 @@ public final class CompletableFutureUtils {
      * <strong>Strongly recommend</strong> using {@link #catchingComposeAsync(CompletionStage, Class, Function)}
      * instead in your business application.
      *
-     * @param fn the function to use to compute the returned CompletableFuture
-     *           if given CompletionStage completed exceptionally
+     * @param fn  the function to use to compute the returned CompletableFuture
+     *            if given CompletionStage completed exceptionally
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
      * @see #catchingComposeAsync(CompletionStage, Class, Function)
      */
     public static <T, F extends CompletionStage<T>>
@@ -3084,6 +3184,8 @@ public final class CompletableFutureUtils {
      * @param fn       the function to use to compute the returned CompletableFuture
      *                 if given CompletionStage completed exceptionally
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the result type of the given stage
+     * @param <F>      the type of the given stage
      * @see #catchingComposeAsync(CompletionStage, Class, Function, Executor)
      */
     public static <T, F extends CompletionStage<T>>
@@ -3123,6 +3225,8 @@ public final class CompletableFutureUtils {
      * {@link CompletionStage#whenComplete(BiConsumer)}, this method is not designed to translate completion outcomes.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <F>    the type of the given stage
      * @return the given stage
      * @see CompletionStage#whenComplete(BiConsumer)
      * @see java.util.stream.Stream#peek(Consumer)
@@ -3158,6 +3262,8 @@ public final class CompletableFutureUtils {
      * CompletionStage#whenCompleteAsync(BiConsumer)}, this method is not designed to translate completion outcomes.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <F>    the type of the given stage
      * @return the given stage
      * @see CompletionStage#whenCompleteAsync(BiConsumer)
      * @see java.util.stream.Stream#peek(Consumer)
@@ -3190,6 +3296,8 @@ public final class CompletableFutureUtils {
      * CompletionStage#whenCompleteAsync(BiConsumer, Executor)}, this method is not designed to translate completion outcomes.
      *
      * @param action the action to perform
+     * @param <T>    the result type of the given stage
+     * @param <F>    the type of the given stage
      * @return the given stage
      * @see CompletionStage#whenCompleteAsync(BiConsumer, Executor)
      * @see java.util.stream.Stream#peek(Consumer)
@@ -3250,6 +3358,7 @@ public final class CompletableFutureUtils {
      *
      * @param timeout the maximum time to wait
      * @param unit    the time unit of the timeout argument
+     * @param <T>     the result type of the given CompletableFuture
      * @return the result value
      * @throws CancellationException if the computation was cancelled
      * @throws CompletionException   if given future completed exceptionally
@@ -3272,6 +3381,7 @@ public final class CompletableFutureUtils {
      * {@link CancellationException} and {@link IllegalStateException}.
      *
      * @param valueIfNotSuccess the value to return if not completed normally
+     * @param <T>               the result type of the given CompletableFuture
      * @return the result value, if completed normally, else the given valueIfNotSuccess
      * @throws NullPointerException if the given CompletableFuture is {@code null}
      */
@@ -3299,6 +3409,7 @@ public final class CompletableFutureUtils {
      *     .map(Future::resultNow)
      *     .toList();}</pre>
      *
+     * @param <T> the result type of the given future
      * @return the computed result
      * @throws IllegalStateException if the task has not completed, or the task did not complete with a result
      */
@@ -3429,6 +3540,8 @@ public final class CompletableFutureUtils {
      * from an asynchronous task using the default executor of parameter cfThis.
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
+     * @param <T>      the type of the value
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @see CompletableFuture#completeAsync(Supplier)
      */
@@ -3443,6 +3556,8 @@ public final class CompletableFutureUtils {
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
      * @param executor the executor to use for asynchronous execution
+     * @param <T>      the type of the value
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @see CompletableFuture#completeAsync(Supplier, Executor)
      */
@@ -3469,6 +3584,7 @@ public final class CompletableFutureUtils {
      * of the given Supplier function invoked from an asynchronous task using the default executor of parameter cfThis.
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @see CompletableFuture#completeExceptionally(Throwable)
      */
@@ -3484,6 +3600,7 @@ public final class CompletableFutureUtils {
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
      * @param executor the executor to use for asynchronous execution
+     * @param <F>      the type of the given stage
      * @return the given CompletableFuture
      * @see CompletableFuture#completeExceptionally(Throwable)
      */
@@ -3512,6 +3629,7 @@ public final class CompletableFutureUtils {
      * to {@code thenApply(x -> x)}. This method may be useful as a form of "defensive copying", to prevent clients
      * from completing, while still being able to arrange dependent actions.
      *
+     * @param <T> the result type of the given CompletableFuture
      * @see CompletableFuture#copy()
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, the new stage is discarded")
@@ -3530,6 +3648,7 @@ public final class CompletableFutureUtils {
      * <strong>CAUTION:</strong> if run on old Java 8 (which does not support *minimal* CompletionStage),
      * this method just returns a *normal* CompletableFuture instance which is NOT a *minimal* CompletionStage.
      *
+     * @param <T> the result type of the given CompletableFuture
      * @see CompletableFuture#minimalCompletionStage()
      */
     @CheckReturnValue(explanation = "should use the returned CompletionStage; otherwise, the new stage is discarded")

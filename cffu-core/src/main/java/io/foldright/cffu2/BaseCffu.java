@@ -27,7 +27,7 @@ import static java.util.Objects.requireNonNull;
  * Base class that provides shared functionality for {@link Cffu} and {@link MCffu} implementations.
  * Application code should use {@link Cffu} or {@link MCffu} types directly rather than this base type {@link BaseCffu}.
  *
- * @param <T> The result type returned by this future's {@code join}
+ * @param <T> the result type returned by this future's {@code join}
  * @param <F> the type of the implementation {@code BaseCffu}
  * @author Jerry Lee (oldratlee at gmail dot com)
  * @author HuHao (995483610 at qq dot com)
@@ -1033,6 +1033,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
+     * @param <U>    the type of the other CompletionStage's result
      * @return this Cffu
      * @since 2.1.0
      */
@@ -1051,6 +1052,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
+     * @param <U>    the type of the other CompletionStage's result
      * @return this Cffu
      * @since 2.1.0
      */
@@ -1069,6 +1071,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
+     * @param <U>      the type of the other CompletionStage's result
      * @return this Cffu
      * @since 2.1.0
      */
@@ -1638,6 +1641,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -1659,6 +1663,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -1682,6 +1687,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
      * @param executor      the executor to use for asynchronous execution
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catching the equivalent Guava method catching()
      */
@@ -1974,6 +1980,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -1995,6 +2002,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      *                      callers should prefer more specific types, avoiding {@code Throwable.class} in particular.
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -2017,6 +2025,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * @param fallback      the Function to be called if this Cffu fails with the expected exception type.
      *                      The function's argument is the exception from this Cffu.
      * @param executor      the executor to use for asynchronous execution
+     * @param <X>           the type of the exception to catch
      * @see CompletableFutureUtils#unwrapCfException(Throwable)
      * @see Futures#catchingAsync the equivalent Guava method catchingAsync()
      */
@@ -2903,6 +2912,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * <strong>NOTE:</strong> This method existed for API compatibility with {@code CompletableFuture},
      * use {@link CffuFactory#newIncompleteCffu()} / {@link CffuFactory#newIncompleteMCffu()} instead.
      *
+     * @param <U> the type of the value
      * @see CffuFactory#newIncompleteCffu()
      * @see CffuFactory#newIncompleteMCffu()
      * @see CompletableFuture#newIncompleteFuture()

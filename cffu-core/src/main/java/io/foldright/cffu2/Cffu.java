@@ -15,7 +15,7 @@ import java.util.concurrent.Future;
  * The methods that equivalent to static factory methods of {@link CompletableFuture}
  * is in {@link CffuFactory} class.
  *
- * @param <T> The result collection type returned by this future's {@code join}
+ * @param <T> the result type returned by this future's {@code join}
  * @author Jerry Lee (oldratlee at gmail dot com)
  * @author HuHao (995483610 at qq dot com)
  * @see CffuFactoryBuilder
@@ -50,6 +50,7 @@ public final class Cffu<T> extends BaseCffu<T, Cffu<T>> implements Future<T>, Co
      * Converts to {@link MCffu}, reuse the underlying CompletableFuture instance and rewraps it to {@link MCffu}.
      *
      * @param <E> the data element type of result collection
+     * @param <U> the result collection type of the returned future
      * @see MCffu#asCffu()
      * @see CffuFactory#toMCffu(CompletionStage)
      */

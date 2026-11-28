@@ -450,6 +450,7 @@ public final class CfParallelUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <T> the data element type of input collection
      * @since 2.1.0
      */
     public static <T> void parAcceptAsyncAndForget(
@@ -462,6 +463,7 @@ public final class CfParallelUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <T> the data element type of input collection
      * @since 2.1.0
      */
     public static <T> void parAcceptAsyncAndForget(
@@ -807,6 +809,8 @@ public final class CfParallelUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <T> the data element type of result collection
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */
@@ -821,6 +825,8 @@ public final class CfParallelUtils {
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
+     * @param <T> the data element type of result collection
+     * @param <F> the type of the given stage
      * @return the given CompletableFuture
      * @since 2.1.0
      */

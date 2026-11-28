@@ -99,6 +99,57 @@ This applies to Javadoc, comments, and README text. It does not apply to identif
 
 When a term already has one spelling in this library, use that spelling in new prose. Do not introduce a synonym.
 
+## Javadoc tag texts and links
+
+Method type parameters (`@param <X>`) are documented on public user API methods only.
+Do not add them to `private` or package-private methods: non-public methods do not
+appear in the published Javadoc and do not need them.
+
+Visibility decides, not naming. `LLCF` methods are public user API for library
+writers — the `f_` prefix and `0` suffix are a deliberate naming convention,
+explained in the `LLCF` class Javadoc — and document type parameters like other
+public methods. `BaseCffu` public methods are user API too (users call them
+through `Cffu` and `MCffu`). Methods of the `internal` package are not public API.
+
+Public API methods that do not document type parameters:
+
+- Methods with reference-style Javadoc (`X variant of Y` / `Shortcut to method Y`)
+  defer the parameter documentation to the referenced method and carry no `@param`
+  tags at all, type parameters included.
+- Simple methods whose type parameters are self-evident: the `Tuple2`..`Tuple5`
+  `of` factories and the `nonExSwallowed*` function wrappers.
+
+Tag descriptions start lower case, and the style is the same throughout the library:
+`@param <T> the type of the value`, not `The type of the value`.
+Regular `@param` tags come first, then type parameters `@param <X>`, in declaration order.
+
+Type-parameter descriptions name the role of the parameter:
+
+| Role | Wording |
+| --- | --- |
+| result of the given stage parameter | `the result type of the given stage` |
+| results of given stage parameters | `the result type of the given stages` |
+| result of a `CompletableFuture` / `Future` parameter | `the result type of the given CompletableFuture` / `the result type of the given future` |
+| result of the other stage | `the type of the other CompletionStage's result` |
+| value type of a future result or a value parameter | `the type of the value` |
+| return of a function-shaped input (`Function`, `Supplier`) | `the function's return type` |
+| receiver stage type | `the type of the given stage` |
+| returned stage type | `the type of the returned stage` |
+| result of the returned Cffu | `the type of the returned Cffu's result` |
+| result collection / element type of the returned MCffu-family future | `the result collection type of the returned future` / `the data element type of result collection` |
+| result of this future's `join` (class level) | `the result type returned by this future's {@code join}` / `the result collection type returned by this future's {@code join}` |
+| caught exception | `the type of the exception to catch` |
+
+When a type parameter fits more than one row, the given-stage result and value
+wordings take priority over `the function's return type`: `catching` documents
+`<T>` as `the result type of the given stage`, and `completeAsync` documents
+`<T>` as `the type of the value`, even though in both a function returns `? extends T`.
+
+`the function's return type` covers `Supplier` inputs as well as `Function` ones: the parameter text
+calls the supplier "a function returning the value", the wording matches the JDK
+(`CompletableFuture#supplyAsync`), and one spelling keeps the library consistent.
+Do not split it into a `Supplier` variant.
+
 ## Leave these alone
 
 Changing these makes the contract less accurate, or it edits a quotation.
