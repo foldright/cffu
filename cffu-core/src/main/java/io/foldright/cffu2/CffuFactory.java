@@ -151,7 +151,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs the action asynchronously and forgets (the action's result is {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -163,7 +163,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs the action asynchronously and forgets (the action's result is {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -416,7 +416,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions async and forget (return {@code void}).
+     * Runs all input actions async and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -427,7 +427,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions async and forget (return {@code void}).
+     * Runs all input actions async and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -1595,7 +1595,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Processes multiple input elements in parallel and forget (return {@code void}).
+         * Processes multiple input elements in parallel and forgets (returns {@code void}).
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          *

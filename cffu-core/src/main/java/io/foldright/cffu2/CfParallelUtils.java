@@ -446,7 +446,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes multiple input elements in parallel and forget (return {@code void}).
+     * Processes multiple input elements in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -459,7 +459,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes multiple input elements in parallel and forget (return {@code void}).
+     * Processes multiple input elements in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -805,7 +805,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forget (return {@code void}).
+     * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *
@@ -821,7 +821,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forget (return {@code void}).
+     * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      *

@@ -150,6 +150,10 @@ calls the supplier "a function returning the value", the wording matches the JDK
 (`CompletableFuture#supplyAsync`), and one spelling keeps the library consistent.
 Do not split it into a `Supplier` variant.
 
+An `*AndForget` method states the void in a concise parenthetical whose subject is the method:
+`and forgets (returns {@code void})`. The verbs are third person singular.
+Do not write `(the action's result is {@code void})` or `(return {@code void})`.
+
 ## Leave these alone
 
 Changing these makes the contract less accurate, or it edits a quotation.
