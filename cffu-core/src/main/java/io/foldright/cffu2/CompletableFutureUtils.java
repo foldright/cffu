@@ -676,7 +676,7 @@ public final class CompletableFutureUtils {
      * ({@code CompletableFuture<Void>}), but may be obtained by inspecting them individually; Or using the below methods
      * reflected results in the returned CompletableFuture which are more convenient, safer and best-practice of concurrency:
      * <ul>
-     * <li>{@link #allResultsFailFastOf  allResultsFailFastOf}, {@link CfIterableUtils#allFailFastOf allFailFastOf},
+     * <li>{@link #allResultsFailFastOf allResultsFailFastOf}, {@link CfIterableUtils#allFailFastOf allFailFastOf},
      *     {@link CfParallelUtils#parApplyFailFastAsync parApplyFailFastAsync}
      * <li>{@link #allSuccessResultsOf allSuccessResultsOf}, {@link CfIterableUtils#allSuccessResultsOf allSuccessResultsOf},
      *     {@link CfParallelUtils#parApplyAllSuccessAsync parApplyAllSuccessAsync}
@@ -738,7 +738,7 @@ public final class CompletableFutureUtils {
      * <ul>
      * <li>{@link #allResultsOf allResultsOf}, {@link CfIterableUtils#allResultsOf allResultsOf}
      *     {@link CfParallelUtils#parApplyAsync parApplyAsync}
-     * <li>{@link #allResultsFailFastOf  allResultsFailFastOf}, {@link CfIterableUtils#allFailFastOf allFailFastOf},
+     * <li>{@link #allResultsFailFastOf allResultsFailFastOf}, {@link CfIterableUtils#allFailFastOf allFailFastOf},
      *     {@link CfParallelUtils#parApplyFailFastAsync parApplyFailFastAsync}
      * <li>{@link #allSuccessResultsOf allSuccessResultsOf}, {@link CfIterableUtils#allSuccessResultsOf allSuccessResultsOf},
      *     {@link CfParallelUtils#parApplyAllSuccessAsync parApplyAllSuccessAsync}

@@ -154,6 +154,9 @@ An `*AndForget` method states the void in a concise parenthetical whose subject 
 `and forgets (returns {@code void})`. The verbs are third person singular.
 Do not write `(the action's result is {@code void})` or `(return {@code void})`.
 
+A Javadoc link to a method carries an explicit short label: `{@link #foo foo}`.
+The label is not redundant: without it, the generated link text is the full method signature.
+
 ## Leave these alone
 
 Changing these makes the contract less accurate, or it edits a quotation.

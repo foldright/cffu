@@ -223,7 +223,7 @@ public final class CfIterableUtils {
     }
 
     /**
-     * Iterable variant of {@link CompletableFutureUtils#mRunAsync(Runnable...)}.
+     * Iterable variant of {@link CompletableFutureUtils#mRunAsyncAndForget(Runnable...)}.
      *
      * @since 2.1.0
      */
@@ -232,8 +232,9 @@ public final class CfIterableUtils {
     }
 
     /**
+     * Iterable variant of {@link CompletableFutureUtils#mRunAsyncAndForget(Executor, Runnable...)}.
+     *
      * @since 2.1.0
-     * Iterable variant of {@link CompletableFutureUtils#mRunAsync(Executor, Runnable...)}.
      */
     public static void mRunAsyncAndForget(Iterable<? extends Runnable> actions, Executor executor) {
         CompletableFutureUtils.mRunAsyncAndForget(executor, toRunnableArray(actions));

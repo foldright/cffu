@@ -535,7 +535,7 @@ public final class CffuFactory {
      * and generally more desired in the application.
      * <p>
      * This method is the same as {@link #allOf allOf} method,
-     * except that the returned Cffu contains the results of the given stages.
+     * except that the returned MCffu contains the results of the given stages.
      *
      * @param <T> the result type of the given stages
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
@@ -557,7 +557,7 @@ public final class CffuFactory {
      * ({@code Cffu<Void>}), but may be obtained by inspecting them individually; Or using the below methods
      * reflected results in the returned Cffu which are more convenient, safer and best-practice of concurrency:
      * <ul>
-     * <li>{@link #allResultsFailFastOf  allResultsFailFastOf}, {@link TupleOps#allTupleFailFastOf allTupleFailFastOf}
+     * <li>{@link #allResultsFailFastOf allResultsFailFastOf}, {@link TupleOps#allTupleFailFastOf allTupleFailFastOf}
      * <li>{@link #allSuccessResultsOf allSuccessResultsOf}, {@link TupleOps#allSuccessTupleOf allSuccessTupleOf}
      * <li>{@link #mostSuccessResultsOf mostSuccessResultsOf}, {@link TupleOps#mostSuccessTupleOf mostSuccessTupleOf}
      * <li>{@link #allResultsOf allResultsOf}, {@link TupleOps#allTupleOf allTupleOf}
@@ -585,7 +585,7 @@ public final class CffuFactory {
      * reflected results in the returned Cffu which are more convenient, safer and best-practice of concurrency:
      * <ul>
      * <li>{@link #allResultsOf allResultsOf}, {@link TupleOps#allTupleOf allTupleOf}
-     * <li>{@link #allResultsFailFastOf  allResultsFailFastOf}, {@link TupleOps#allTupleFailFastOf allTupleFailFastOf}
+     * <li>{@link #allResultsFailFastOf allResultsFailFastOf}, {@link TupleOps#allTupleFailFastOf allTupleFailFastOf}
      * <li>{@link #allSuccessResultsOf allSuccessResultsOf}, {@link TupleOps#allSuccessTupleOf allSuccessTupleOf}
      * <li>{@link #mostSuccessResultsOf mostSuccessResultsOf}, {@link TupleOps#mostSuccessTupleOf mostSuccessTupleOf}
      * </ul>
