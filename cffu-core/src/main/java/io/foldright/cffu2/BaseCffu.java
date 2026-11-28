@@ -2911,6 +2911,9 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * <p>
      * <strong>NOTE:</strong> This method existed for API compatibility with {@code CompletableFuture},
      * use {@link CffuFactory#newIncompleteCffu()} / {@link CffuFactory#newIncompleteMCffu()} instead.
+     * This compatibility surface must not be changed: the return type is {@code Cffu} on every receiver,
+     * including {@code MCffu}, because the result collection type of an {@code MCffu} cannot be carried
+     * over to a new element type.
      *
      * @param <U> the type of the value
      * @see CffuFactory#newIncompleteCffu()
