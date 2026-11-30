@@ -34,7 +34,13 @@ readonly LOCAL_MAVEN_METADATA_FILE=cffu2.maven.metadata.tmp
 if [ -r "$LOCAL_MAVEN_METADATA_FILE" ]; then
   MAVEN_METADATA=$(<"$LOCAL_MAVEN_METADATA_FILE")
 else
-  MAVEN_METADATA=$(curl -s https://repo1.maven.org/maven2/io/foldright/cffu2/maven-metadata.xml | tee "$LOCAL_MAVEN_METADATA_FILE")
+  # --fail: never cache an error response body (e.g. 429 rate limiting) as maven-metadata
+  # --retry: retry transient failures (HTTP 429/5xx, connection errors) with delays
+  curl --fail --silent --show-error --retry 5 --retry-delay 10 \
+    -o "$LOCAL_MAVEN_METADATA_FILE.download" \
+    https://repo1.maven.org/maven2/io/foldright/cffu2/maven-metadata.xml
+  mv "$LOCAL_MAVEN_METADATA_FILE.download" "$LOCAL_MAVEN_METADATA_FILE"
+  MAVEN_METADATA=$(<"$LOCAL_MAVEN_METADATA_FILE")
 fi
 readonly MAVEN_METADATA
 
