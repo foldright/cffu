@@ -39,5 +39,12 @@ jobs:
           java-version: 21
           distribution: microsoft
           cache: maven
+      # setup-java `cache: maven` covers ~/.m2/repository only,
+      #   cache the Maven Wrapper distribution downloaded by mvnw too
+      - name: Cache local Maven Wrapper distribution
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
       - name: Build and test with Java 21
         run: ./mvnw -V --no-transfer-progress -D enforcer.skip clean install

@@ -54,6 +54,13 @@ jobs:
             27
           distribution: zulu
           cache: maven
+      # setup-java `cache: maven` covers ~/.m2/repository only,
+      #   cache the Maven Wrapper distribution downloaded by mvnw too
+      - name: Cache local Maven Wrapper distribution
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Run integration test
         run: scripts/integration_test
