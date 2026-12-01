@@ -645,10 +645,8 @@ public final class CompletableFutureUtils {
                 results.compareAndSet(i, null, v);
                 return completedFuture(null);
             } else {
-                // This `if` check is a minor optimization for a benign race condition;
-                //   The logic would remain correct even if SENTINEL_UNNEEDED were set unconditionally.
-                // Once any stage fails, the results from all stages are no longer needed
-                if (results.get(0) != SENTINEL_UNNEEDED) fillSentinelTo(results);
+                // Once any stage fails, the results from all stages are no longer needed.
+                markAsUnneeded(results);
                 return failedFuture(ex);
             }
         }).thenCompose(x -> x));
@@ -662,8 +660,10 @@ public final class CompletableFutureUtils {
     private static final Object SENTINEL_UNNEEDED = new Object();
 
     @SuppressWarnings("unchecked")
-    private static <T> void fillSentinelTo(AtomicReferenceArray<T> results) {
-        fillAtomicReferenceArray(results, (T) SENTINEL_UNNEEDED);
+    private static <T> void markAsUnneeded(AtomicReferenceArray<T> results) {
+        // This `if` check is a minor optimization for a benign race condition;
+        //   The logic would remain correct even if SENTINEL_UNNEEDED were set unconditionally.
+        if (results.get(0) != SENTINEL_UNNEEDED) fillAtomicReferenceArray(results, (T) SENTINEL_UNNEEDED);
     }
 
     /**
