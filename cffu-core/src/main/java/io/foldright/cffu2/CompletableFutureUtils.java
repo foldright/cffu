@@ -641,8 +641,9 @@ public final class CompletableFutureUtils {
         final CompletableFuture<Void>[] resultSetterCfs = newCfArray(stages.length);
         return fillArray(resultSetterCfs, i -> f_toCf0(stages[i]).<CompletableFuture<Void>>handle((v, ex) -> {
             if (ex == null) {
-                // atomically store value if the slot has not been marked as unneeded with SENTINEL_UNNEEDED
-                results.compareAndSet(i, null, v);
+                // Atomically store value only if the slot has not been set before (i.e. is still null).
+                // Null results need no write: each slot starts null, and setter completion signals readiness.
+                if (v != null) results.compareAndSet(i, null, v);
                 return completedFuture(null);
             } else {
                 // Once any stage fails, the results from all stages are no longer needed.
