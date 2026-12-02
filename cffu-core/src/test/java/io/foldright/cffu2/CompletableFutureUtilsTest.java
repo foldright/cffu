@@ -7,6 +7,7 @@ import io.foldright.test_utils.TestUtils;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledForJreRange;
 import org.junit.jupiter.api.condition.JRE;
+import org.junit.jupiter.api.function.Executable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -900,62 +901,199 @@ class CompletableFutureUtilsTest {
     // region## thenBoth* Methods(binary input) with fail-fast support
 
     @Test
-    void test_singleAction_and_binary_AndForget() throws Exception {
+    void test_runAsyncAndForget() throws Exception {
         final AtomicInteger counter = new AtomicInteger();
         runAsyncAndForget(counter::incrementAndGet);
         runAsyncAndForget(counter::incrementAndGet, testExecutor);
+
         sleep(MEDIAN_WAIT_MS);
-        assertEquals(2, counter.get());
+        assertEquals(2, counter.get(), "both runAsyncAndForget actions run exactly once");
+    }
 
+    @Test
+    void test_singleAction_AndForget() throws Exception {
         final CompletableFuture<Integer> completed = completedFuture(n);
-        assertSame(completed, thenAcceptAndForget(completed, counter::addAndGet));
-        assertEquals(2 + n, counter.get());
+        final AtomicInteger counter = new AtomicInteger();
 
-        CompletableFuture<Integer> asyncAccept = thenAcceptAsyncAndForget(completed, counter::addAndGet);
-        assertSame(completed, asyncAccept);
-        asyncAccept = thenAcceptAsyncAndForget(completed, counter::addAndGet, testExecutor);
-        assertSame(completed, asyncAccept);
+        assertSame(completed, thenAcceptAndForget(completed, counter::addAndGet));
+        assertEquals(n, counter.get(), "thenAcceptAndForget consumes the value synchronously");
+
+        assertSame(completed, thenAcceptAsyncAndForget(completed, counter::addAndGet));
+        assertSame(completed, thenAcceptAsyncAndForget(completed, counter::addAndGet, testExecutor));
 
         assertSame(completed, thenRunAndForget(completed, counter::incrementAndGet));
         assertSame(completed, thenRunAsyncAndForget(completed, counter::incrementAndGet));
         assertSame(completed, thenRunAsyncAndForget(completed, counter::incrementAndGet, testExecutor));
 
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * n + 3, counter.get(), "every single-action *AndForget variant runs its action exactly once");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
+
+    @Test
+    void test_singleAction_AndForget_withFailedInput() {
+        final CompletableFuture<Integer> failed = failedFuture(rte);
+        final AtomicInteger counter = new AtomicInteger();
+
+        assertSame(failed, thenAcceptAndForget(failed, counter::addAndGet));
+        assertEquals(0, counter.get(), "the action does not run when the input stage failed");
+        assertSame(rte, assertThrowsExactly(CompletionException.class, failed::join).getCause(),
+                "the input stage still fails with its original exception");
+    }
+
+    @Test
+    void test_both_AndForget() throws Exception {
+        final CompletableFuture<Integer> completed = completedFuture(n);
         final CompletableFuture<Integer> other = completedFuture(anotherN);
+        final AtomicInteger counter = new AtomicInteger();
+
         assertSame(completed, thenAcceptBothAndForget(completed, other, (a, b) -> counter.addAndGet(a + b)));
+        assertEquals(n + anotherN, counter.get(), "thenAcceptBothAndForget consumes both values synchronously");
+
         assertSame(completed, thenAcceptBothAsyncAndForget(completed, other, (a, b) -> counter.addAndGet(a + b)));
         assertSame(completed, thenAcceptBothAsyncAndForget(completed, other, (a, b) -> counter.addAndGet(a + b), testExecutor));
         assertSame(completed, runAfterBothAndForget(completed, other, counter::incrementAndGet));
         assertSame(completed, runAfterBothAsyncAndForget(completed, other, counter::incrementAndGet));
         assertSame(completed, runAfterBothAsyncAndForget(completed, other, counter::incrementAndGet, testExecutor));
 
-        final CompletableFuture<Integer> pending = new CompletableFuture<>();
-        assertSame(completed, acceptEitherAndForget(completed, pending, counter::addAndGet));
-        assertSame(completed, acceptEitherAsyncAndForget(completed, pending, counter::addAndGet));
-        assertSame(completed, acceptEitherAsyncAndForget(completed, pending, counter::addAndGet, testExecutor));
-        assertSame(completed, runAfterEitherAndForget(completed, pending, counter::incrementAndGet));
-        assertSame(completed, runAfterEitherAsyncAndForget(completed, pending, counter::incrementAndGet));
-        assertSame(completed, runAfterEitherAsyncAndForget(completed, pending, counter::incrementAndGet, testExecutor));
-
         sleep(MEDIAN_WAIT_MS);
-        assertEquals(n, completed.join());
+        assertEquals(3 * (n + anotherN) + 3, counter.get(), "every both *AndForget variant runs its action exactly once");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
 
+    @Test
+    void test_both_AndForget_completionTiming() throws Exception {
+        // the action runs only when the other stage completes later
+        final CompletableFuture<Integer> completed = completedFuture(n);
         final CompletableFuture<Integer> late = new CompletableFuture<>();
         final AtomicInteger both = new AtomicInteger();
-        assertSame(completed, thenAcceptBothAndForget(completed, late, (a, b) -> both.addAndGet(a + b)));
-        assertEquals(0, both.get());
-        late.complete(anotherN);
-        assertEquals(n + anotherN, both.get());
 
+        assertSame(completed, thenAcceptBothAndForget(completed, late, (a, b) -> both.addAndGet(a + b)));
+        assertEquals(0, both.get(), "the action does not run while the other stage is incomplete");
+
+        late.complete(anotherN);
+        assertEquals(n + anotherN, both.get(), "the action runs with both values once the other stage completes");
+
+        // a failed other stage: the action does not run, and the input stage is unaffected
         final AtomicBoolean ran = new AtomicBoolean();
         final CompletableFuture<Integer> failedOther = failedFuture(rte);
         assertSame(completed, thenAcceptBothAndForget(completed, failedOther, (a, b) -> ran.set(true)));
-        sleep(SHORT_WAIT_MS);
-        assertFalse(ran.get());
-        assertEquals(n, completed.join());
 
-        final CompletableFuture<Integer> failed = failedFuture(rte);
-        assertSame(failed, thenAcceptAndForget(failed, v -> counter.incrementAndGet()));
-        assertSame(rte, assertThrowsExactly(CompletionException.class, failed::join).getCause());
+        sleep(SHORT_WAIT_MS);
+        assertFalse(ran.get(), "the action does not run when the other stage failed");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
+
+    @Test
+    void test_either_AndForget() throws Exception {
+        // cfThis completes first: the action runs with cfThis's value,
+        // even though the other stage is still incomplete
+        final CompletableFuture<Integer> completedThis = completedFuture(n);
+        final CompletableFuture<Integer> pendingOther = new CompletableFuture<>();
+        final AtomicInteger thisCounter = new AtomicInteger();
+        assertSame(completedThis, acceptEitherAndForget(completedThis, pendingOther, thisCounter::addAndGet));
+        assertEquals(n, thisCounter.get(), "acceptEitherAndForget consumes cfThis's value synchronously");
+        assertSame(completedThis, acceptEitherAsyncAndForget(completedThis, pendingOther, thisCounter::addAndGet));
+        assertSame(completedThis, acceptEitherAsyncAndForget(completedThis, pendingOther, thisCounter::addAndGet, testExecutor));
+
+        final AtomicInteger thisRunCounter = new AtomicInteger();
+        assertSame(completedThis, runAfterEitherAndForget(completedThis, pendingOther, thisRunCounter::incrementAndGet));
+        assertSame(completedThis, runAfterEitherAsyncAndForget(completedThis, pendingOther, thisRunCounter::incrementAndGet));
+        assertSame(completedThis, runAfterEitherAsyncAndForget(completedThis, pendingOther, thisRunCounter::incrementAndGet, testExecutor));
+
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * n, thisCounter.get(), "every acceptEither *AndForget variant runs its action exactly once");
+        assertEquals(3, thisRunCounter.get(), "every runAfterEither *AndForget variant runs its action exactly once");
+
+        // the other stage completes first: the action runs with the other stage's value,
+        // even though cfThis is still incomplete
+        final CompletableFuture<Integer> pendingThis = new CompletableFuture<>();
+        final CompletableFuture<Integer> completedOther = completedFuture(anotherN);
+        final AtomicInteger acceptCounter = new AtomicInteger();
+        assertSame(pendingThis, acceptEitherAndForget(pendingThis, completedOther, acceptCounter::addAndGet));
+        assertEquals(anotherN, acceptCounter.get(), "acceptEitherAndForget consumes the other stage's value synchronously");
+        assertSame(pendingThis, acceptEitherAsyncAndForget(pendingThis, completedOther, acceptCounter::addAndGet));
+        assertSame(pendingThis, acceptEitherAsyncAndForget(pendingThis, completedOther, acceptCounter::addAndGet, testExecutor));
+
+        final AtomicInteger runCounter = new AtomicInteger();
+        assertSame(pendingThis, runAfterEitherAndForget(pendingThis, completedOther, runCounter::incrementAndGet));
+        assertEquals(1, runCounter.get(), "runAfterEitherAndForget runs the action synchronously");
+        assertSame(pendingThis, runAfterEitherAsyncAndForget(pendingThis, completedOther, runCounter::incrementAndGet));
+        assertSame(pendingThis, runAfterEitherAsyncAndForget(pendingThis, completedOther, runCounter::incrementAndGet, testExecutor));
+
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * anotherN, acceptCounter.get(), "every acceptEither *AndForget variant runs its action exactly once");
+        assertEquals(3, runCounter.get(), "every runAfterEither *AndForget variant runs its action exactly once");
+        assertFalse(pendingThis.isDone(), "the input stage is returned unchanged");
+
+        // cfThis completes exceptionally first: the action does not run,
+        // even though the other stage completes normally
+        final CompletableFuture<Integer> failedThis = failedFuture(rte);
+        final AtomicInteger acceptCounter2 = new AtomicInteger();
+        assertSame(failedThis, acceptEitherAndForget(failedThis, completedOther, acceptCounter2::addAndGet));
+        assertSame(failedThis, acceptEitherAsyncAndForget(failedThis, completedOther, acceptCounter2::addAndGet));
+        assertSame(failedThis, acceptEitherAsyncAndForget(failedThis, completedOther, acceptCounter2::addAndGet, testExecutor));
+
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(0, acceptCounter2.get(), "the action does not run when cfThis failed first");
+        assertSame(rte, assertThrowsExactly(CompletionException.class, failedThis::join).getCause());
+
+        // both stages complete exceptionally: the action does not run, and cfThis is returned as it is
+        final AtomicBoolean ran = new AtomicBoolean();
+        final CompletableFuture<Integer> failedThis2 = failedFuture(rte);
+        assertSame(failedThis2, acceptEitherAndForget(failedThis2, failedFuture(rte), v -> ran.set(true)));
+        assertSame(failedThis2, acceptEitherAsyncAndForget(failedThis2, failedFuture(rte), v -> ran.set(true)));
+        assertSame(failedThis2, acceptEitherAsyncAndForget(failedThis2, failedFuture(rte), v -> ran.set(true), testExecutor));
+
+        sleep(SHORT_WAIT_MS);
+        assertFalse(ran.get(), "the action does not run when both stages failed");
+        assertSame(rte, assertThrowsExactly(CompletionException.class, failedThis2::join).getCause());
+    }
+
+    @Test
+    void test_andForget_nullArguments() {
+        final CompletableFuture<Integer> completed = completedFuture(n);
+        final CompletableFuture<Integer> other = completedFuture(anotherN);
+        final Consumer<Integer> action = v -> {};
+        final Runnable runnable = () -> {};
+
+        assertNpeWithMessage("action is null", () -> runAsyncAndForget(null));
+        assertNpeWithMessage("executor is null", () -> runAsyncAndForget(runnable, null));
+
+        assertNpeWithMessage("cfThis is null", () -> thenAcceptAndForget(null, action));
+        assertNpeWithMessage("action is null", () -> thenAcceptAndForget(completed, null));
+        assertNpeWithMessage("executor is null", () -> thenAcceptAsyncAndForget(completed, action, null));
+        assertNpeWithMessage("action is null", () -> thenRunAndForget(completed, null));
+        assertNpeWithMessage("executor is null", () -> thenRunAsyncAndForget(completed, runnable, null));
+
+        assertNpeWithMessage("other is null", () -> thenAcceptBothAndForget(completed, null, (a, b) -> {}));
+        assertNpeWithMessage("action is null", () -> thenAcceptBothAndForget(completed, other, null));
+        assertNpeWithMessage("executor is null", () -> thenAcceptBothAsyncAndForget(completed, other, (a, b) -> {}, null));
+        assertNpeWithMessage("other is null", () -> runAfterBothAndForget(completed, null, runnable));
+        assertNpeWithMessage("executor is null", () -> runAfterBothAsyncAndForget(completed, other, runnable, null));
+
+        assertNpeWithMessage("other is null", () -> acceptEitherAndForget(completed, null, action));
+        assertNpeWithMessage("action is null", () -> acceptEitherAndForget(completed, other, null));
+        assertNpeWithMessage("executor is null", () -> acceptEitherAsyncAndForget(completed, other, action, null));
+        assertNpeWithMessage("other is null", () -> runAfterEitherAndForget(completed, null, runnable));
+        assertNpeWithMessage("executor is null", () -> runAfterEitherAsyncAndForget(completed, other, runnable, null));
+    }
+
+    @Test
+    void test_andForget_actionFailureIsForgotten() throws Exception {
+        final CompletableFuture<Integer> completed = completedFuture(n);
+
+        // the forgotten action's exception does not propagate to the caller or to the input stage
+        assertSame(completed, thenAcceptAndForget(completed, v -> { throw rte; }));
+        assertSame(completed, thenRunAndForget(completed, () -> { throw rte; }));
+        assertSame(completed, thenAcceptAsyncAndForget(completed, v -> { throw rte; }, testExecutor));
+
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(n, completed.join(), "the input stage is unaffected by the forgotten action's exception");
+    }
+
+    private static void assertNpeWithMessage(String expectedMessage, Executable executable) {
+        assertEquals(expectedMessage, assertThrowsExactly(NullPointerException.class, executable).getMessage());
     }
 
     @Test

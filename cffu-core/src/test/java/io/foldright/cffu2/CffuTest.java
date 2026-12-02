@@ -45,27 +45,54 @@ class CffuTest {
     //    - thenRun*(Runnable):    Void -> Void
 
     @Test
-    void test_singleActionAndForget() {
+    void test_singleActionAndForget() throws Exception {
         final Cffu<Integer> completed = testCffuFac.completedFuture(n);
         final AtomicInteger counter = new AtomicInteger();
 
         assertSame(completed, completed.thenAcceptAndForget(counter::addAndGet));
+        assertEquals(n, counter.get(), "thenAcceptAndForget consumes the value synchronously");
+
         assertSame(completed, completed.thenAcceptAsyncAndForget(counter::addAndGet));
         assertSame(completed, completed.thenAcceptAsyncAndForget(counter::addAndGet, testExecutor));
         assertSame(completed, completed.thenRunAndForget(counter::incrementAndGet));
         assertSame(completed, completed.thenRunAsyncAndForget(counter::incrementAndGet));
         assertSame(completed, completed.thenRunAsyncAndForget(counter::incrementAndGet, testExecutor));
 
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * n + 3, counter.get(), "every single-action *AndForget variant runs its action exactly once");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
+
+    @Test
+    void test_bothAndForget() throws Exception {
+        final Cffu<Integer> completed = testCffuFac.completedFuture(n);
         final Cffu<Integer> other = testCffuFac.completedFuture(anotherN);
+        final AtomicInteger counter = new AtomicInteger();
+
         assertSame(completed, completed.thenAcceptBothAndForget(other, (a, b) -> counter.addAndGet(a + b)));
+        assertEquals(n + anotherN, counter.get(), "thenAcceptBothAndForget consumes both values synchronously");
+
         assertSame(completed, completed.thenAcceptBothAsyncAndForget(other, (a, b) -> counter.addAndGet(a + b)));
         assertSame(completed, completed.thenAcceptBothAsyncAndForget(other, (a, b) -> counter.addAndGet(a + b), testExecutor));
         assertSame(completed, completed.runAfterBothAndForget(other, counter::incrementAndGet));
         assertSame(completed, completed.runAfterBothAsyncAndForget(other, counter::incrementAndGet));
         assertSame(completed, completed.runAfterBothAsyncAndForget(other, counter::incrementAndGet, testExecutor));
 
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * (n + anotherN) + 3, counter.get(), "every both *AndForget variant runs its action exactly once");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
+
+    @Test
+    void test_eitherAndForget() throws Exception {
+        // this cffu completes first: the action runs with this cffu's value
+        final Cffu<Integer> completed = testCffuFac.completedFuture(n);
         final Cffu<Integer> pending = testCffuFac.newIncompleteCffu();
+        final AtomicInteger counter = new AtomicInteger();
+
         assertSame(completed, completed.acceptEitherAndForget(pending, counter::addAndGet));
+        assertEquals(n, counter.get(), "acceptEitherAndForget consumes this cffu's value synchronously");
+
         assertSame(completed, completed.acceptEitherAsyncAndForget(pending, counter::addAndGet));
         assertSame(completed, completed.acceptEitherAsyncAndForget(pending, counter::addAndGet, testExecutor));
         assertSame(completed, completed.runAfterEitherAndForget(pending, counter::incrementAndGet));
@@ -73,8 +100,33 @@ class CffuTest {
         assertSame(completed, completed.runAfterEitherAsyncAndForget(pending, counter::incrementAndGet, testExecutor));
 
         sleep(MEDIAN_WAIT_MS);
-        assertEquals(n, completed.join());
-        assertTrue(counter.get() > n);
+        assertEquals(3 * n + 3, counter.get(), "every either *AndForget variant runs its action exactly once");
+        assertEquals(n, completed.join(), "the input stage is returned unchanged");
+    }
+
+    @Test
+    void test_eitherAndForget_otherCompletesFirst() throws Exception {
+        // the other stage completes first: the action runs with the other stage's value,
+        // even though this cffu is still incomplete
+        final Cffu<Integer> pendingThis = testCffuFac.newIncompleteCffu();
+        final Cffu<Integer> completedOther = testCffuFac.completedFuture(anotherN);
+        final AtomicInteger acceptCounter = new AtomicInteger();
+
+        assertSame(pendingThis, pendingThis.acceptEitherAndForget(completedOther, acceptCounter::addAndGet));
+        assertEquals(anotherN, acceptCounter.get(), "acceptEitherAndForget consumes the other stage's value synchronously");
+
+        assertSame(pendingThis, pendingThis.acceptEitherAsyncAndForget(completedOther, acceptCounter::addAndGet));
+        assertSame(pendingThis, pendingThis.acceptEitherAsyncAndForget(completedOther, acceptCounter::addAndGet, testExecutor));
+
+        final AtomicInteger runCounter = new AtomicInteger();
+        assertSame(pendingThis, pendingThis.runAfterEitherAndForget(completedOther, runCounter::incrementAndGet));
+        assertSame(pendingThis, pendingThis.runAfterEitherAsyncAndForget(completedOther, runCounter::incrementAndGet));
+        assertSame(pendingThis, pendingThis.runAfterEitherAsyncAndForget(completedOther, runCounter::incrementAndGet, testExecutor));
+
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(3 * anotherN, acceptCounter.get(), "every acceptEither *AndForget variant runs its action exactly once");
+        assertEquals(3, runCounter.get(), "every runAfterEither *AndForget variant runs its action exactly once");
+        assertFalse(pendingThis.isDone(), "the input stage is returned unchanged");
     }
 
     // endregion
