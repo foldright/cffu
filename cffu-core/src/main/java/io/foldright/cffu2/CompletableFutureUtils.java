@@ -59,7 +59,7 @@ public final class CompletableFutureUtils {
     //
     //    - Supplier<T> -> CompletableFuture<T>
     //    - Runnable    -> CompletableFuture<Void>
-    //    - Runnable    -> void       (fire-and-forget variants, no returned Cffu)
+    //    - Runnable    -> void       (fire-and-forget variants, no returned CompletableFuture)
     ////////////////////////////////////////////////////////////
 
     /**
@@ -1160,8 +1160,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis completes normally and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when cfThis completes normally and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2119,11 +2118,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the values of cfThis and the other stage when both complete normally, and forgets
-     * (returns {@code void}).
+     * Consumes the values of cfThis and the other stage when both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <T>    the result type of the given stage
@@ -2143,11 +2141,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the values of cfThis and the other stage asynchronously when both complete normally, and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Consumes the values of cfThis and the other stage asynchronously when both complete normally,
+     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <T>    the result type of the given stage
@@ -2163,11 +2160,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the values of cfThis and the other stage asynchronously when both complete normally, and forgets
-     * (returns {@code void}).
+     * Consumes the values of cfThis and the other stage asynchronously when both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -2241,11 +2237,9 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action when cfThis and the other stage both complete normally, and forgets
-     * (returns {@code void}).
+     * Runs the action when cfThis and the other stage both complete normally, and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <F>    the type of the given stage
@@ -2263,11 +2257,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis and the other stage both complete normally, and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Runs the action asynchronously when cfThis and the other stage both complete normally,
+     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <F>    the type of the given stage
@@ -2281,11 +2274,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis and the other stage both complete normally, and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when cfThis and the other stage both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: cfThis is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -2446,12 +2438,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the first successful value of cfThis or the other stage, and forgets
-     * (returns {@code void}).
+     * Consumes the value of cfThis or the other stage when either completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <T>    the result type of the given stages
@@ -2471,12 +2461,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the first successful value of cfThis or the other stage asynchronously, and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Consumes the value of cfThis or the other stage asynchronously when either completes normally,
+     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <T>    the result type of the given stages
@@ -2491,12 +2479,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the first successful value of cfThis or the other stage asynchronously, and forgets
-     * (returns {@code void}).
+     * Consumes the value of cfThis or the other stage asynchronously when either completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -2566,12 +2552,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action when either cfThis or the other stage completes normally, and forgets
-     * (returns {@code void}).
+     * Runs the action when either cfThis or the other stage completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <F>    the type of the given stage
@@ -2589,12 +2573,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when either cfThis or the other stage completes normally, and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Runs the action asynchronously when either cfThis or the other stage completes normally,
+     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action the action to perform
      * @param <F>    the type of the given stage
@@ -2608,12 +2590,10 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when either cfThis or the other stage completes normally, and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when either cfThis or the other stage completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * cfThis is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution

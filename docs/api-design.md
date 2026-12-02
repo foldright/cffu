@@ -23,7 +23,7 @@ The forgotten work is a stage the method does not return. That stage is the retu
 
 ### One method per action shape
 
-One `*AndForget` per action shape, not per completion policy. FailFast, AllSuccess, MostSuccess, Any, AnySuccess, and EitherSuccess do not get their own method. Those policies are visible only on the returned stage. `*AndForget` does not return that stage. The action still runs on the successful trigger of the plain method: the actions run, both stages succeeded, or the first success.
+One `*AndForget` per action shape, not per completion policy. FailFast, AllSuccess, MostSuccess, Any, AnySuccess, and EitherSuccess do not get their own method. Those policies are visible only on the returned stage. `*AndForget` does not return that stage. The action still runs on the successful trigger of the plain method: the actions run, both stages succeeded, or the first completed stage completed normally.
 
 A family that has a synchronous method gets a synchronous `*AndForget`, such as `thenAcceptAndForget`. A family that is only asynchronous gets only `*AsyncAndForget`. A synchronous caller points at the synchronous method. An asynchronous caller points at the asynchronous method.
 

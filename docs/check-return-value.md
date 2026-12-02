@@ -32,40 +32,14 @@ Ignoring the return drops that completion, and drops any exception the stage wou
 
 ## `*AndForget`
 
+The API design rules for these methods (method shape, placement, ordering, section comments, and `@Contract`) are in [api-design.md](api-design.md).
+
 A `*AndForget` method says the caller does not care about the computed value (`T`) and does not care about the completion event. A method that returns `CompletableFuture<Void>` or `Cffu<Void>` still returns that event. It is not `*AndForget`, and it still has `@CheckReturnValue`.
 
 **Must not** put `@CheckReturnValue` on a `*AndForget` method.
 
 - `mRunAsyncAndForget`, `parAcceptAsyncAndForget`, and `runAsyncAndForget` return `void`. There is no return to check.
 - Every `then*AndForget` returns the original stage so the caller can keep chaining. The new work is unobserved on purpose. Annotating that method warns on the call that is supposed to forget the new work.
-
-The forgotten work is the stage returned by the matching non-forget call (`runAsync`, `thenAccept`, `thenRun`, `thenAcceptBoth`, `runAfterBoth`, `acceptEither`, `runAfterEither`, or the existing multi-action and parallel calls). Pass that stage to `handleAllSwallowedExceptions`, then return the input stage. A method with no input stage returns `void`. Do not hide that pair behind another helper.
-
-A `then*AndForget` that returns the input stage has `@Contract` when the annotated method's receiver is that stage. Static methods use `-> param1`. An instance method of `BaseCffu` uses `-> this`. A `void` `*AndForget` has no such contract.
-
-**Must not** put `@Contract("... -> this")` on a method nested in `*Ops` (`IterableOps`, `ParOps`, `TupleOps`). In a JetBrains `@Contract`, `this` is the qualifier value of the annotated method. It is the receiver of that method. There is no `Outer.this` token. On an `*Ops` method, `this` means the `*Ops` instance, not the enclosing `Cffu`, `MCffu`, or `CffuFactory`.
-
-The API rules for these methods are in [api-design.md](api-design.md).
-
-### Which `*AndForget`
-
-One `*AndForget` per action shape, not per completion policy. FailFast, AllSuccess, MostSuccess, Any, AnySuccess, and EitherSuccess do not get their own method. Those policies are visible only on the returned stage. `*AndForget` does not return that stage.
-
-A family that has a synchronous method gets a synchronous `*AndForget` (`thenAcceptAndForget`). A family that is only asynchronous gets only `*AsyncAndForget`. A synchronous caller points at the synchronous method. An asynchronous caller points at the asynchronous method.
-
-A single-action method points at the single-action `*AndForget`. It **must not** point at an `M*` or `par*` method. A value-producing method (`supply` / `apply` / `combine` / `applyToEither`) points at the side-effect `*AndForget` of the same family (`run` when there is no input value, `accept` when there is).
-
-`handle` and `whenComplete` point at `peek` or `peekAsync`. `peek` already returns the original stage. Do not add a `peekAndForget`.
-
-`*Of` methods have no `*AndForget`. Tuple methods have no tuple `*AndForget`; they keep pointing at `mRunAsyncAndForget` or `thenMAcceptAsyncAndForget`.
-
-### Where the methods are
-
-The static method and the fluent method match. `runAsyncAndForget` is on `CompletableFutureUtils` and `CffuFactory`. Single-action, `thenBoth*`, and `thenEither*` `*AndForget` methods are on `CompletableFutureUtils` and `BaseCffu`. `Cffu` and `MCffu` inherit the `BaseCffu` methods. `MCffu.ParOps.thenParAcceptAsyncAndForget` stays next to the other `thenPar*` methods.
-
-Variants of one action stay together. `*AndForget` is the last variant of that action: after the plain method and after FailFast or EitherSuccess. `thenAcceptAndForget` follows `thenAccept*`. `thenAcceptBothAndForget` follows `thenAcceptBoth*`. `acceptEitherAndForget` follows `acceptEither*`.
-
-A section comment names the action shapes in that section, including a shape whose methods this class does not declare because `CompletableFuture` or `CompletionStage` already has them. The return type in that comment is the type that class returns. `CompletableFutureUtils` says `CompletableFuture`. `BaseCffu` and `CffuFactory` say `Cffu`. The comment stays on the action-shape dimension. Do not add a second line for `*AndForget`.
 
 ### The annotation on the siblings
 

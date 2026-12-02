@@ -200,8 +200,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by the given action and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Consumes the value of this cffu asynchronously by the given action
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -215,8 +215,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by the given action and forgets
-     * (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by the given action and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -288,8 +287,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu completes normally and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Runs the action asynchronously when this cffu completes normally
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -303,8 +302,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu completes normally and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when this cffu completes normally and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1026,11 +1024,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the values of this cffu and the other stage when both complete normally, and forgets
-     * (returns {@code void}).
+     * Consumes the values of this cffu and the other stage when both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
      * @param <U>    the type of the other CompletionStage's result
@@ -1045,11 +1042,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the values of this cffu and the other stage asynchronously when both complete normally, and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Consumes the values of this cffu and the other stage asynchronously when both complete normally,
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
      * @param <U>    the type of the other CompletionStage's result
@@ -1063,11 +1059,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the values of this cffu and the other stage asynchronously when both complete normally, and forgets
-     * (returns {@code void}).
+     * Consumes the values of this cffu and the other stage asynchronously when both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1174,11 +1169,9 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action when this cffu and the other stage both complete normally, and forgets
-     * (returns {@code void}).
+     * Runs the action when this cffu and the other stage both complete normally, and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1191,11 +1184,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu and the other stage both complete normally, and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Runs the action asynchronously when this cffu and the other stage both complete normally,
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1207,11 +1199,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu and the other stage both complete normally, and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when this cffu and the other stage both complete normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * A failure of either stage is not a result of this method: this cffu is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1426,12 +1417,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the first successful value of this cffu or the other stage, and forgets
-     * (returns {@code void}).
+     * Consumes the value of this cffu or the other stage when either completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1444,12 +1433,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the first successful value of this cffu or the other stage asynchronously, and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Consumes the value of this cffu or the other stage asynchronously when either completes normally,
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1461,12 +1448,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the first successful value of this cffu or the other stage asynchronously, and forgets
-     * (returns {@code void}).
+     * Consumes the value of this cffu or the other stage asynchronously when either completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1569,12 +1554,9 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action when either this cffu or the other stage completes normally, and forgets
-     * (returns {@code void}).
+     * Runs the action when either this cffu or the other stage completes normally, and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1587,12 +1569,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when either this cffu or the other stage completes normally, and forgets
-     * (returns {@code void}), using {@link #defaultExecutor()}.
+     * Runs the action asynchronously when either this cffu or the other stage completes normally,
+     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1604,12 +1584,10 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when either this cffu or the other stage completes normally, and forgets
-     * (returns {@code void}).
+     * Runs the action asynchronously when either this cffu or the other stage completes normally,
+     * and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
-     * If both stages complete exceptionally, that failure is not a result of this method:
-     * this cffu is returned as it is.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
