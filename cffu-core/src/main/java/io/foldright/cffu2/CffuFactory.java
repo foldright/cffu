@@ -504,6 +504,9 @@ public final class CffuFactory {
      * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant of
      * failed or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
+     * <p>
+     * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned MCffu is
+     * handed over to the default executor of this factory, so the subsequent non-async actions do not run in that thread.
      *
      * @param valueIfNotSuccess the value used as the result if the input stage not completed normally
      * @param timeout           how long to wait in units of {@code unit}

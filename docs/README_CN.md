@@ -698,8 +698,8 @@ public class CfParallelDemo {
   - 这组方法的方法名与功能与上一组「多参数变参输入」一样，但多`Action`输入的参数类型不同（`Iterable` vs. 数组）
 - 泛型参数类型不同的多`Action`输入，输入类型是 **`Tuple`**
   - 对应方法分组：
-    - `CfTupleUtils.MTuple*`，即`Multi-Actions-Tuple(MTuple*) Methods`
-    - `CfTupleUtils.thenMTuple*`，即`Then-Multi-Actions-Tuple(thenMTuple*) Methods`
+    - `CfTupleUtils.mSupply*Tuple*`方法，即`Multi-Actions-Tuple`方法
+    - `CfTupleUtils.thenMApply*Tuple*`方法，即`Then-Multi-Actions-Tuple`方法
 
 多个`Action`对（单个相同的）数据进行异步并行处理，即多指令单数据(`MISD`)。
 
@@ -725,6 +725,8 @@ public class CfParallelDemo {
   - 这组方法的方法名与功能与上一组「多参数变参输入」一样，但多`CompletableFuture`输入的参数类型不同（`Iterable` vs. 数组）
 - 输入异质的不同类型，输入类型是`Tuple`
   - 对应方法分组`CfTupleUtils.*TupleOf`
+
+编排方法的完整分类（包括不存在的组合及其原因）参见 [api-method-classification.md](api-method-classification.md)（英文）。
 
 ### 3.2 编排方法选用的最佳实践 🏆
 

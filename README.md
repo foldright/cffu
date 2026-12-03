@@ -820,8 +820,8 @@ Supports 3-parameter types for representing multiple `Action`s: varargs array, c
     but the parameter types for multiple `Action` inputs are different (`Iterable` vs. array)
 - Multiple `Action` inputs with different generic parameter types, input type is **`Tuple`**
   - Corresponding method groups:
-    - `CfTupleUtils.MTuple*`, i.e. `Multi-Actions-Tuple(MTuple*) Methods`
-    - `CfTupleUtils.thenMTuple*`, i.e. `Then-Multi-Actions-Tuple(thenMTuple*) Methods`
+    - `CfTupleUtils.mSupply*Tuple*` methods, i.e. `Multi-Actions-Tuple` methods
+    - `CfTupleUtils.thenMApply*Tuple*` methods, i.e. `Then-Multi-Actions-Tuple` methods
 
 Multiple `Action`s perform asynchronous parallel processing on (single same) data, i.e. Multiple Instruction, Single Data (`MISD`).
 
@@ -853,6 +853,9 @@ Corresponding to three groups of variant methods:
     but the parameter types for multiple `CompletableFuture` inputs are different (`Iterable` vs. array)
 - Heterogeneous inputs with different types, the input type is `Tuple`
   - Corresponding method group `CfTupleUtils.*TupleOf`
+
+For the full classification of the orchestration methods, including the combinations that do not exist and the reasons,
+see [api-method-classification.md](docs/api-method-classification.md).
 
 ### 3.2 best practices for selecting orchestration methods 🏆
 
