@@ -623,6 +623,7 @@ public final class CffuFactory {
      * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      */
     @CheckReturnValue(explanation = "should use the returned Cffu; otherwise, the result data is discarded")
+    @Contract(pure = true)
     @SafeVarargs
     public final <T> Cffu<T> anySuccessOf(CompletionStage<? extends T>... cfs) {
         return createCffu(CompletableFutureUtils.anySuccessOf(cfs));
