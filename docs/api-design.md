@@ -6,6 +6,7 @@ Decisions for the public API.
 See [wording.md](wording.md) for those strengths.
 
 The current decision is `*AndForget`. Add later decisions as new sections.
+The classification of all orchestration methods, and where each one lives, is in [api-method-classification.md](api-method-classification.md).
 
 ## `*AndForget`
 

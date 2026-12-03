@@ -182,8 +182,12 @@ Read that document before changing `must` / `should` / `may`, `i.e.` / `e.g.`, a
 Do not apply those rules by rewriting text the document says to leave alone.
 `@CheckReturnValue` placement and `explanation` text follow [docs/check-return-value.md](docs/check-return-value.md).
 Read that document before adding, removing, or rewriting the annotation.
+The classification of the orchestration methods (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`; static and fluent) follows
+[docs/api-method-classification.md](docs/api-method-classification.md): dimensions, placement, naming, the combinations that do not exist and why.
+Read that document before adding, removing, renaming, or moving an orchestration method.
 API design decisions follow [docs/api-design.md](docs/api-design.md). The current decision is `*AndForget`: method shape, placement, and `@Contract` limits.
 Read that document before adding or moving a `*AndForget` method, and before adding another API design decision.
+Known behavior of the timeout hand-over with a rejecting executor is in [docs/timeout-handover-rejection.md](docs/timeout-handover-rejection.md).
 
 ## Code Style
 
