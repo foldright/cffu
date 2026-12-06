@@ -4,6 +4,7 @@ import io.foldright.cffu2.CompletableFutureUtils.completedStage
 import io.foldright.cffu2.CompletableFutureUtils.failedFuture
 import io.foldright.cffu2.LLCF.relayAsync0
 import io.foldright.test_utils.*
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -13,6 +14,7 @@ import io.kotest.matchers.ints.shouldBeExactly
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldEndWith
+import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.apache.commons.lang3.JavaVersion
@@ -22,8 +24,11 @@ import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletableFuture.completedFuture
 import java.util.concurrent.CompletionStage
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 import java.util.concurrent.ForkJoinPool
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.TimeUnit.SECONDS
 import java.util.concurrent.atomic.AtomicInteger
 
 class LLCFTest : FunSpec({
@@ -309,6 +314,15 @@ class LLCFTest : FunSpec({
         incomplete.complete(21)
         relayed.join() shouldBe 21 * 2
         hops.get() shouldBeExactly 0
+    }
+
+    test("relayAsync0 completes the returned stage when the executor rejects") {
+        val rejectingExecutor = Executor { throw RejectedExecutionException("relay rejected") }
+        val relayed: CompletableFuture<Int> =
+            relayAsync0(completedFuture(21), { f -> f.thenApply { it * 2 } }, rejectingExecutor)
+
+        val ex = shouldThrow<ExecutionException> { relayed.get(2, SECONDS) }
+        ex.cause.shouldBeInstanceOf<RejectedExecutionException>()
     }
 
     test("ASYNC_POOL on Java 8 follows USE_COMMON_POOL") {

@@ -407,6 +407,9 @@ public final class LLCF {
      * More info about the "relay async" way (including more description and example codes) see <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/study/relayasync/RelayAsyncDescriptionAndExample.java"
      * >{@code RelayAsyncDescriptionAndExample.java}</a>
+     * <p>
+     * If {@code executor} rejects the completion task, the promise is completed exceptionally with the rejection,
+     * so the stage returned by {@code relayComputations} does not stay incomplete.
      *
      * @param cfThis            the input stage (including CompletableFuture)
      * @param relayComputations the computations to be arranged after the input stage
@@ -429,7 +432,15 @@ public final class LLCF {
                 // If the action is running in the caller thread(same single thread) and `peek0` invocation does not
                 // return to caller (flag returnedFromPeek0 is false), the action is being executed synchronously.
                 // To prevent blocking the caller's sequential code, use the supplied executor to complete the promise.
-                executor.execute(() -> completeCf0(promise, v, ex));
+                try {
+                    executor.execute(() -> completeCf0(promise, v, ex));
+                } catch (Throwable e1) {
+                    // The executor rejected the task. The promise is the only completer of the returned stage,
+                    // so complete it exceptionally with the rejection instead of leaving the stage incomplete;
+                    // this follows the same rule as the timeout hand-over, see docs/exception-handling.md.
+                    safeAddSuppressedEx(ex, e1);
+                    completeCf0(promise, null, e1);
+                }
             } else {
                 // Otherwise, complete the promise directly, avoiding one thread switching.
                 completeCf0(promise, v, ex);

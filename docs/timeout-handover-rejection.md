@@ -82,8 +82,8 @@ Every wait is bounded, so a regression fails the tests instead of hanging the bu
 An executor that accepts the task and never runs it still leaves the returned stage incomplete.
 This cannot be detected without a watchdog, and is left as is.
 
-`LLCF#relayAsync0` has the same shape (an `executor.execute(...)` that is the only completer of its promise, inside a `peek0` action).
-It is not covered by this fix.
+`LLCF#relayAsync0` had the same shape and follows the same rule: a rejected relay completes its promise
+exceptionally with the rejection.
 
 ## Related
 

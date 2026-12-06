@@ -41,7 +41,7 @@ Both are logged at ERROR, both attach the stage's exception as a suppressed exce
 | --- | --- | --- |
 | `CompletableFutureUtils#peek`, `#peekAsync` (via `peek0` / `peekAsync0`) | user code | expected: the user's callback threw. The log is the only report, because the method returns the input stage unchanged |
 | `FutureCanceller` (`CFU#orTimeout`, `CFU#completeOnTimeout`), `unreferenced` | library code only | a library bug |
-| The timeout hand-over (`LLCF#switchExecutorIfTriggersInCfDelayerThread`), `LLCF#relayAsync0` | library code plus a user-supplied executor | an unhandled legal failure of the executor, or a library bug |
+| The timeout hand-over (`LLCF#switchExecutorIfTriggersInCfDelayerThread`), `LLCF#relayAsync0` | library code plus a user-supplied executor | a library bug: both actions handle the executor's rejection themselves |
 | `SwallowedExceptionHandleUtils` | library code plus a user-supplied `ExceptionHandler` | a library bug: `safeHandle` catches the handler's exception itself |
 
 So the invariant is: **an exception escaping a library-internal action means that action did not handle a failure it is able to handle.** It is not automatically a bug, but it is always a defect in cffu, either way.
@@ -113,7 +113,7 @@ Kept so that they are not re-litigated. The date is the month of the decision.
 | Internal catch-all sites catch `Throwable`. | Consistency with `CompletableFuture`; checked exceptions can reach a call that declares none; it is what makes the completion rule hold; and the catch body is a safe, minimal completion. |
 | The stage's exception is attached to the new exception as suppressed, not the reverse. | The new exception is reported or delivered; the stage exception is context for it. |
 | The rejecting executor is not treated as a defect. | `Executor#execute` declares `RejectedExecutionException`; rejection is a contract, not a violation. |
-| `relayAsync0` is left unfixed for now. | Out of scope of the timeout fix. It now logs the cffu-bug report when it is rejected, which matches the documented limitation. |
+| `relayAsync0` completes its promise exceptionally when its executor rejects. | Same rule as the timeout hand-over: the promise is the only completer of the returned stage, and the rejection is a legal failure of `Executor#execute`. |
 
 ## Related
 
