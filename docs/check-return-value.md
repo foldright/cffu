@@ -6,6 +6,7 @@ Rules for `edu.umd.cs.findbugs.annotations.CheckReturnValue` on public methods t
 See [wording.md](wording.md) for those strengths.
 
 Read this document before adding, removing, or rewriting `@CheckReturnValue`.
+The shape of the method Javadoc that carries the annotation is in [javadoc.md](javadoc.md).
 
 ## Two checkers, two annotations
 

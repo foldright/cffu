@@ -12,7 +12,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import static io.foldright.cffu2.CompletableFutureUtils.*;
 import static io.foldright.cffu2.LLCF.ASYNC_POOL;
@@ -57,11 +56,11 @@ public final class CfParallelUtils {
     ////////////////////////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * failing fast if any application fails.
      * <p>
-     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
+     * the rules of result computation.
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `parAcceptAsyncAndForget`")
     public static <T, U> CompletableFuture<List<U>> parApplyFailFastAsync(
@@ -70,11 +69,11 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * failing fast if any application fails.
      * <p>
-     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
+     * the rules of result computation.
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `parAcceptAsyncAndForget`")
     public static <T, U> CompletableFuture<List<U>> parApplyFailFastAsync(
@@ -95,9 +94,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * tolerating failures.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -108,9 +106,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * tolerating failures.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -133,9 +130,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * tolerating failed or timed-out work.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -147,9 +143,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * tolerating failed or timed-out work.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -174,9 +169,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsOf allResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently and returns the results as a list.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -187,9 +180,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsOf allResultsOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently and returns the results as a list.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -212,9 +203,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -225,9 +214,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -250,9 +237,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Applies the given function to every element concurrently, returning the first result that completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -263,9 +248,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes multiple input elements in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element concurrently, returning the first result that completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -294,9 +277,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs the given action on every element concurrently, failing fast if any one fails.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -307,9 +288,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element concurrently, failing fast if any one fails.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -332,9 +311,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allOf allOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs the given action on every element concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -345,9 +322,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allOf allOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -370,9 +345,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -383,9 +356,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -408,9 +379,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -421,9 +390,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes multiple input elements in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -449,8 +416,10 @@ public final class CfParallelUtils {
      * Processes multiple input elements in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code parAcceptAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and no mirror stage.
      *
-     * @param <T> the data element type of input collection
      * @since 2.1.0
      */
     public static <T> void parAcceptAsyncAndForget(
@@ -462,8 +431,10 @@ public final class CfParallelUtils {
      * Processes multiple input elements in parallel and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code parAcceptAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and no mirror stage.
      *
-     * @param <T> the data element type of input collection
      * @since 2.1.0
      */
     public static <T> void parAcceptAsyncAndForget(
@@ -496,11 +467,12 @@ public final class CfParallelUtils {
     ////////////////////////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently and returns
+     * the results as a list, failing fast if any application fails,
+     * using the default executor of parameter cfThis.
      * <p>
-     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
+     * the rules of result computation.
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenParAcceptAsyncAndForget`")
     public static <T, U> CompletableFuture<List<U>> thenParApplyFailFastAsync(
@@ -509,11 +481,11 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently and returns
+     * the results as a list, failing fast if any application fails.
      * <p>
-     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
+     * the rules of result computation.
      */
     @CheckReturnValue(explanation = "should use the returned CompletableFuture; otherwise, use method `thenParAcceptAsyncAndForget`")
     public static <T, U> CompletableFuture<List<U>> thenParApplyFailFastAsync(
@@ -526,9 +498,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list, tolerating failures.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -540,9 +511,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list, tolerating failures.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -559,9 +529,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -573,9 +542,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -593,9 +561,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsOf allResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -606,9 +573,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsOf allResultsOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * results as a list.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -623,9 +589,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently, returning the
+     * first result that succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -636,9 +601,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently, returning the
+     * first result that succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -653,9 +617,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)} with the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently, returning the
+     * first result that completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -666,9 +629,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's function computation
-     * into a CompletableFuture using {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Applies the given function to every element of the result of cfThis concurrently, returning the
+     * first result that completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -683,9 +645,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)} with the default executor of parameter cfThis.
+     * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
+     * fails.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -696,9 +657,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
+     * fails.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -714,9 +674,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allOf allOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)} with the default executor of parameter cfThis.
+     * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
+     * to complete.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -727,9 +686,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#allOf allOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
+     * to complete.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -744,9 +702,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)} with the default executor of parameter cfThis.
+     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+     * stage when the first one succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -757,9 +714,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anySuccessOf anySuccessOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+     * stage when the first one succeeds.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -775,9 +731,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)} with the default executor of parameter cfThis.
+     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+     * stage when the first one completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -788,9 +743,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Shortcut to method {@link CompletableFutureUtils#anyOf anyOf},
-     * processes elements from the result of parameter cfThis in parallel by wrapping each element's action computation
-     * into a CompletableFuture using {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+     * stage when the first one completes.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -805,13 +759,13 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
+     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code thenParAcceptAsync}, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
-     * @param <T> the data element type of result collection
-     * @param <F> the type of the given stage
-     * @return the given CompletableFuture
      * @since 2.1.0
      */
     @Contract("_, _ -> param1")
@@ -821,13 +775,13 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
+     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code thenParAcceptAsync}, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
-     * @param <T> the data element type of result collection
-     * @param <F> the type of the given stage
-     * @return the given CompletableFuture
      * @since 2.1.0
      */
     @Contract("_, _, _ -> param1")

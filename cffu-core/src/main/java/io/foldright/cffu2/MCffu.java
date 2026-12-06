@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.concurrent.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import static io.foldright.cffu2.CffuFactoryBuilder.cffuScreened;
 
@@ -88,11 +87,11 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         ////////////////////////////////////////////////////////////////////////////////
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of this MCffu concurrently and returns the results
+         * as a list, failing fast if any application fails, using the default executor.
          * <p>
-         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+         * result computation.
          */
         @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, use method `thenParAcceptAsyncAndForget`")
         public <U> MCffu<U, List<U>> thenParApplyFailFastAsync(Function<? super E, ? extends U> fn) {
@@ -100,11 +99,11 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of this MCffu concurrently and returns the results
+         * as a list, failing fast if any application fails.
          * <p>
-         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+         * result computation.
          */
         @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, use method `thenParAcceptAsyncAndForget`")
         public <U> MCffu<U, List<U>> thenParApplyFailFastAsync(Function<? super E, ? extends U> fn, Executor executor) {
@@ -112,9 +111,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list, tolerating failures.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -124,9 +122,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list, tolerating failures.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -136,9 +133,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list, tolerating failed or timed-out work.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -149,9 +145,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list, tolerating failed or timed-out work.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -163,9 +158,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -175,9 +169,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * results as a list.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -187,9 +180,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of the result of cfThis concurrently, returning the
+         * first result that succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -199,9 +191,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of the result of cfThis concurrently, returning the
+         * first result that succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -211,9 +202,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element of the result of cfThis concurrently, returning the
+         * first result that completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -223,9 +213,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element of the result of cfThis concurrently, returning the
+         * first result that completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -235,9 +224,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
+         * fails.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -247,9 +235,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
+         * fails.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -259,9 +246,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
+         * to complete.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -271,9 +257,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
+         * to complete.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -283,9 +268,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+         * stage when the first one succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -295,9 +279,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+         * stage when the first one succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -307,9 +290,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+         * stage when the first one completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -319,9 +301,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes elements from the result of this MCffu in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element of the result of cfThis concurrently, completing the returned
+         * stage when the first one completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -331,11 +312,13 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
+         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
+         * <p>
+         * Compared with {@code thenParAcceptAsync}, this method has a small performance benefit:
+         * it builds no extra stage and no {@code MCffu} wrapper.
          *
-         * @return this MCffu
          * @since 2.1.0
          */
         public MCffu<E, T> thenParAcceptAsyncAndForget(Consumer<? super E> action) {
@@ -343,11 +326,13 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Processes elements from the result of parameter cfThis in parallel and forgets (returns {@code void}).
+         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
+         * <p>
+         * Compared with {@code thenParAcceptAsync}, this method has a small performance benefit:
+         * it builds no extra stage and no {@code MCffu} wrapper.
          *
-         * @return this MCffu
          * @since 2.1.0
          */
         public MCffu<E, T> thenParAcceptAsyncAndForget(Consumer<? super E> action, Executor executor) {

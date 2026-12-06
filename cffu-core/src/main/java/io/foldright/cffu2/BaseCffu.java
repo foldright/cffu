@@ -185,9 +185,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu by the given action and forgets (returns {@code void}).
+     * Consumes the value of this cffu by the given action and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -201,9 +204,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the value of this cffu asynchronously by the given action
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -215,9 +221,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by the given action and forgets (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by the given action and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -272,9 +281,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action when this cffu completes normally and forgets (returns {@code void}).
+     * Runs the action when this cffu completes normally and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -288,9 +300,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when this cffu completes normally
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -302,9 +317,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu completes normally and forgets (returns {@code void}).
+     * Runs the action asynchronously when this cffu completes normally and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -327,11 +345,11 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     ////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns their results as a list, failing fast if any application fails, using the default executor.
      * <p>
-     * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+     * result computation.
      */
     @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, use method `thenMAcceptAsyncAndForget`")
     @SafeVarargs
@@ -340,11 +358,11 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier, Executor)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns their results as a list, failing fast if any application fails.
      * <p>
-     * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+     * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+     * result computation.
      * <p>
      * <strong>NOTE:</strong> if the {@code executor} argument is passed as a lambda, the {@code Runnable} lambda parameter type
      * needs to be explicitly declared to avoid compilation errors; For more information, see <a href=
@@ -358,9 +376,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns the results as a list, tolerating failures.
      * <p>
      * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -372,9 +389,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier, Executor)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns the results as a list, tolerating failures.
      * <p>
      * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      * <p>
@@ -391,9 +407,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns the results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -405,9 +420,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-     * wraps input functions to Cffu by {@link CffuFactory#supplyAsync(Supplier, Executor)};
-     * This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently
+     * and returns the results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -421,8 +435,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list.
      * <p>
      * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -433,8 +446,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list.
      * <p>
      * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
      * <p>
@@ -450,8 +462,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -462,8 +473,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -479,8 +489,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently, returning the first result that completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -491,8 +500,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of functions.
+     * Applies all given functions to the value of this Cffu concurrently, returning the first result that completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -508,8 +516,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allFailFastOf allFailFastOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -525,8 +532,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allFailFastOf allFailFastOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -542,8 +548,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allOf allOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -559,8 +564,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allOf allOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -576,8 +580,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -593,8 +597,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -610,8 +614,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -627,8 +631,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf}, wraps input functions to Cffu by
-     * {@link CffuFactory#supplyAsync(Supplier, Executor)}; This Cffu's result is used as the argument of actions.
+     * Runs all given actions on the value of this Cffu concurrently,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -644,7 +648,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by all input actions and forgets (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -652,9 +656,11 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * needs to be explicitly declared to avoid the compilation errors; For more information, see <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it builds no extra stage and creates no {@code Cffu} wrapper.
      *
      * @return this Cffu
-     * @see #peekAsync(BiConsumer)
      * @since 2.1.0
      */
     @SafeVarargs
@@ -664,7 +670,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by all input actions and forgets (returns {@code void}).
+     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -672,9 +678,11 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * needs to be explicitly declared to avoid the compilation errors; For more information, see <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it builds no extra stage and creates no {@code Cffu} wrapper.
      *
      * @return this Cffu
-     * @see #peekAsync(BiConsumer, Executor)
      * @since 2.1.0
      */
     @SafeVarargs
@@ -685,8 +693,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allFailFastOf allFailFastOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable)}.
+     * Runs all given actions after this Cffu completes normally, failing fast if any one fails.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -696,8 +703,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allFailFastOf allFailFastOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable, Executor)}.
+     * Runs all given actions after this Cffu completes normally, failing fast if any one fails.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -707,8 +713,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allOf allOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable)}.
+     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      */
@@ -718,8 +723,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#allOf allOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable, Executor)}.
+     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      */
@@ -729,8 +733,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable)}.
+     * Runs all given actions after this Cffu completes normally,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -740,8 +744,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable, Executor)}.
+     * Runs all given actions after this Cffu completes normally,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -751,8 +755,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable)}.
+     * Runs all given actions after this Cffu completes normally,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -762,8 +766,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Shortcut to method {@link CffuFactory#anyOf anyOf},
-     * wraps input actions to Cffu by {@link CffuFactory#runAsync(Runnable, Executor)}.
+     * Runs all given actions after this Cffu completes normally,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -773,12 +777,14 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it builds no extra stage and creates no {@code Cffu} wrapper.
      *
      * @return this Cffu
-     * @see #peek(BiConsumer)
      * @since 2.1.0
      */
     @Contract("_ -> this")
@@ -787,12 +793,14 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it builds no extra stage and creates no {@code Cffu} wrapper.
      *
      * @return this Cffu
-     * @see #peekAsync(BiConsumer, Executor)
      * @since 2.1.0
      */
     @Contract("_, _ -> this")
@@ -1025,9 +1033,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the values of this cffu and the other stage when both complete normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @param <U>    the type of the other CompletionStage's result
@@ -1043,9 +1054,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the values of this cffu and the other stage asynchronously when both complete normally,
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @param <U>    the type of the other CompletionStage's result
@@ -1060,9 +1074,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the values of this cffu and the other stage asynchronously when both complete normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1169,9 +1186,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action when this cffu and the other stage both complete normally, and forgets (returns {@code void}).
+     * Runs the action when this cffu and the other stage both complete normally, and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1185,9 +1205,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when this cffu and the other stage both complete normally,
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1200,9 +1223,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when this cffu and the other stage both complete normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1418,9 +1444,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the value of this cffu or the other stage when either completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1434,9 +1463,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the value of this cffu or the other stage asynchronously when either completes normally,
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1449,9 +1481,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the value of this cffu or the other stage asynchronously when either completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution
@@ -1554,9 +1589,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action when either this cffu or the other stage completes normally, and forgets (returns {@code void}).
+     * Runs the action when either this cffu or the other stage completes normally, and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1570,9 +1608,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when either this cffu or the other stage completes normally,
-     * and forgets (returns {@code void}), using {@link #defaultExecutor()}.
+     * and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action the action to perform
      * @return this Cffu
@@ -1585,9 +1626,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when either this cffu or the other stage completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with the plain method, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no new stage.
      *
      * @param action   the action to perform
      * @param executor the executor to use for asynchronous execution

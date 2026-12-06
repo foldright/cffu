@@ -11,6 +11,7 @@ The classification of all orchestration methods, and where each one lives, is in
 ## `*AndForget`
 
 `@CheckReturnValue` text for the sibling methods is in [check-return-value.md](check-return-value.md).
+The Javadoc text of these methods is in [javadoc.md](javadoc.md#andforget).
 
 Read this section before adding or moving a `*AndForget` method.
 
@@ -21,6 +22,38 @@ A `*AndForget` method says the caller does not care about the computed value (`T
 A method that returns `CompletableFuture<Void>` or `Cffu<Void>` still returns that event. It is not `*AndForget`. The caller who keeps that stage can wait for the action and can see its exception. The caller who drops it loses the event without saying so.
 
 The forgotten work is a stage the method does not return. That stage is the return of the matching non-forget call (`runAsync`, `thenAccept`, `thenRun`, `thenAcceptBoth`, `runAfterBoth`, `acceptEither`, `runAfterEither`, or the existing multi-action and parallel calls). Pass that stage to `handleAllSwallowedExceptions`, then return the input stage. A method with no input stage returns `void`. Do not hide that pair behind another helper. Pass the action through when its type already matches the non-forget call.
+
+### Cost
+
+The reason to choose a `*AndForget` is what the signature says, not speed.
+This section records the cost difference once, so that no method claims more than it delivers.
+
+The gain depends on the family, because each method delegates to the simplest call that expresses it.
+
+| Methods | Compared with | Difference |
+| --- | --- | --- |
+| `CompletableFutureUtils.runAsyncAndForget` | `runAsync` | The implementation is `CompletableFuture.runAsync`, which is the simplest call available. No allocation is saved. The caller does not hold the returned stage. |
+| `CffuFactory.runAsyncAndForget` | `CffuFactory.runAsync` | As above, and no `Cffu` wrapper object is created. |
+| `CompletableFutureUtils.mRunAsyncAndForget`, `CfParallelUtils.parAcceptAsyncAndForget` | `mRunAsync`, `parAcceptAsync` | The plain method must build an `allOf`-style aggregate stage, and `handleSwallowedExceptions` adds one mirror stage per input. `*AndForget` builds neither: it runs the actions and attaches `handleAllSwallowedExceptions` to them directly. |
+| `CffuFactory.mRunAsyncAndForget`, `CffuFactory.ParOps.parAcceptAsyncAndForget` | the same names on `CffuFactory` | As above, and no `Cffu` or `MCffu` wrapper object. |
+| `CompletableFutureUtils.thenAcceptAndForget`, `thenRunAndForget`, and their `Async` forms | `thenAccept`, `thenRun`, and their `Async` forms | The implementation is that call itself, which is the simplest available. No allocation is saved. |
+| `CompletableFutureUtils.thenM*AndForget`, `CfParallelUtils.thenParAcceptAsyncAndForget` | `thenMAccept*`, `thenMApply*`, `thenParAccept*` | The plain methods wrap the work in `thenCompose`, which allocates a dependent `CompletableFuture` and then flattens it. `*AndForget` uses `thenAccept` on the input stage and builds neither that stage nor an aggregate. |
+| `BaseCffu`, `CffuFactory`, and `MCffu` `then*AndForget` | the same names on the fluent side | As above, and no `Cffu` or `MCffu` wrapper object. |
+
+`handleAllSwallowedExceptions` is not a cost that `*AndForget` introduces.
+It reports the exceptions that the forgotten actions throw, which the plain method reports too.
+That is a reporting benefit, and it is the work the caller would otherwise write. Do not count it as
+a performance loss.
+
+None of these differences is a reason to prefer `*AndForget`.
+Choose it when the caller does not want the value or the completion event, or when the signature
+should say so.
+
+Only a method that really allocates less carries the cost sentence in its Javadoc, and it names the
+benefit before the detail: `Compared with {@code X}, this method has a small performance benefit: it
+allocates no …`. The single-stage `CompletableFutureUtils` methods in the table save nothing, so they
+carry no cost sentence; the reader is not given a sentence that only lists what is missing.
+The Javadoc shape is in [javadoc.md](javadoc.md#andforget).
 
 ### One method per action shape
 

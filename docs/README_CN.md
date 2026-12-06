@@ -753,7 +753,7 @@ public class CfParallelDemo {
 如其它模块或三方库中方法返回的是`CompletableFuture`，要编排时只能使用输入多`CompletableFuture`的方法。
 
 - 当`CompletableFuture`个数固定/已知时，使用「多参数变参`CompletableFuture`」方法，对应方法分组：
-  - 对应方法分组`CfIterableUtils.*Of`
+  - 对应方法分组`CompletableFutureUtils.*Of`
 - 当`CompletableFuture`个数不固定时，使用「`CompletableFuture`集合」方法，对应方法分组：
   - 对应方法分组`CfIterableUtils.*Of`
 

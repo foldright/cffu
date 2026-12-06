@@ -154,6 +154,9 @@ public final class CffuFactory {
      * Runs the action asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with {@code runAsync}, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no stage.
      *
      * @param action the action to run
      * @since 2.1.0
@@ -166,6 +169,9 @@ public final class CffuFactory {
      * Runs the action asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
+     * <p>
+     * Compared with {@code runAsync}, this method has a small performance benefit:
+     * it creates no {@code Cffu} wrapper and keeps no stage.
      *
      * @param action   the action to run
      * @param executor the executor to use for asynchronous execution
@@ -184,8 +190,8 @@ public final class CffuFactory {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list,
+     * failing fast if any supplier fails.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -196,8 +202,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list,
+     * failing fast if any supplier fails.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -208,8 +214,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -221,8 +226,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -234,8 +238,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or
+     * timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -248,8 +252,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or
+     * timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -264,7 +268,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf}, wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -275,8 +279,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -288,7 +291,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -299,8 +302,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -311,7 +313,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input suppliers to Cffu by {@link #supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -322,8 +324,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf},
-     * wraps input suppliers to Cffu by {@link #supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -334,7 +335,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to Cffu by {@link #runAsync(Runnable)}.
+     * Runs all given actions concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -344,8 +345,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf},
-     * wraps input actions to Cffu by {@link #runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -355,7 +355,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to Cffu by {@link #runAsync(Runnable)}.
+     * Runs all given actions concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -365,7 +365,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to Cffu by {@link #runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -375,7 +375,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to Cffu by {@link #runAsync(Runnable)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -385,8 +385,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf},
-     * wraps input actions to Cffu by {@link #runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -396,7 +395,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to Cffu by {@link #runAsync(Runnable)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -406,7 +405,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to Cffu by {@link #runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -419,6 +418,9 @@ public final class CffuFactory {
      * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code mRunAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and creates no {@code Cffu} wrapper.
      *
      * @since 2.1.0
      */
@@ -430,6 +432,9 @@ public final class CffuFactory {
      * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code mRunAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and creates no {@code Cffu} wrapper.
      *
      * @since 2.1.0
      */
@@ -473,14 +478,12 @@ public final class CffuFactory {
      * {@code valueIfFailed} (which is indistinguishable from the stage having a successful value of {@code valueIfFailed}).
      * If no stages are provided, returns a Cffu completed with the value empty list.
      * <p>
-     * The list of results is in the <strong>same order</strong> as the input list.
-     * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant
      * of failed stages for any of the items, representing them as {@code valueIfFailed} in the result list.
      *
      * @param valueIfFailed the value used as the result if the input stage completed exceptionally
      * @param <T>           the result type of the given stages
-     * @throws NullPointerException if the cfs param or any of its elements is {@code null}
+     * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see Cffu#getSuccessNow(Object)
      * @see Futures#successfulAsList the equivalent Guava method successfulAsList()
      */
@@ -499,8 +502,6 @@ public final class CffuFactory {
      * their corresponding positions will contain {@code valueIfNotSuccess}
      * (which is indistinguishable from the stage having a successful value of {@code valueIfNotSuccess}).
      * If no stages are provided, returns a Cffu completed with the value empty list.
-     * <p>
-     * The list of results is in the <strong>same order</strong> as the input list.
      * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant of
      * failed or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
@@ -1337,11 +1338,11 @@ public final class CffuFactory {
         ////////////////////////////////////////////////////////////////////////////////
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * failing fast if any application fails.
          * <p>
-         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+         * result computation.
          */
         @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, use method `parAcceptAsyncAndForget`")
         public <T, U> MCffu<U, List<U>> parApplyFailFastAsync(
@@ -1350,11 +1351,11 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * failing fast if any application fails.
          * <p>
-         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
+         * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
+         * result computation.
          */
         @CheckReturnValue(explanation = "should use the returned MCffu; otherwise, use method `parAcceptAsyncAndForget`")
         public <T, U> MCffu<U, List<U>> parApplyFailFastAsync(
@@ -1363,9 +1364,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * tolerating failures.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1376,9 +1376,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * tolerating failures.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1389,9 +1388,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * tolerating failed or timed-out work.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1403,9 +1401,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * tolerating failed or timed-out work.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1417,9 +1414,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently and returns the results as a list.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1430,9 +1425,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently and returns the results as a list.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1443,9 +1436,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently, returning the first result that succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1456,9 +1447,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently, returning the first result that succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1469,9 +1458,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier)} with the executor {@link #defaultExecutor()}.
+         * Applies the given function to every element concurrently, returning the first result that completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1482,9 +1469,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes multiple input elements in parallel by wrapping each element's function computation
-         * into a Cffu using {@link CffuFactory#supplyAsync(Supplier, Executor)}.
+         * Applies the given function to every element concurrently, returning the first result that completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1495,9 +1480,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element concurrently, failing fast if any one fails.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -1508,9 +1491,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element concurrently, failing fast if any one fails.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -1521,9 +1502,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element concurrently, waiting for all of them to complete.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1534,9 +1513,7 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element concurrently, waiting for all of them to complete.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1547,9 +1524,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element concurrently,
+         * completing the returned stage when the first one succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1560,9 +1536,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anySuccessOf anySuccessOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element concurrently,
+         * completing the returned stage when the first one succeeds.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1573,9 +1548,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable)} with the executor {@link #defaultExecutor()}.
+         * Runs the given action on every element concurrently,
+         * completing the returned stage when the first one completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1586,9 +1560,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#anyOf anyOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Runs the given action on every element concurrently,
+         * completing the returned stage when the first one completes.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1602,8 +1575,10 @@ public final class CffuFactory {
          * Processes multiple input elements in parallel and forgets (returns {@code void}).
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
+         * <p>
+         * Compared with {@code parAcceptAsync}, this method has a small performance benefit:
+         * it allocates no aggregate stage and no {@code MCffu} wrapper.
          *
-         * @param <T> the data element type of input collection
          * @since 2.1.0
          */
         public <T> void parAcceptAsyncAndForget(
@@ -1612,11 +1587,12 @@ public final class CffuFactory {
         }
 
         /**
-         * Shortcut to method {@link CffuFactory#allResultsOf allResultsOf},
-         * processes multiple input elements in parallel by wrapping each element's consumer computation
-         * into a Cffu using {@link CffuFactory#runAsync(Runnable, Executor)}.
+         * Processes multiple input elements in parallel and forgets (returns {@code void}).
+         * This method explicitly indicates that the caller will not care about any exceptions
+         * from actions and will not wait for the computations to complete ("fire-and-forget").
          * <p>
-         * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
+         * Compared with {@code parAcceptAsync}, this method has a small performance benefit:
+         * it allocates no aggregate stage and no {@code MCffu} wrapper.
          *
          * @since 2.1.0
          */

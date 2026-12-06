@@ -180,6 +180,8 @@ When adding or renaming SPI classes, keep both in sync.
 Javadoc, comments, exception and log text, and the READMEs follow [docs/wording.md](docs/wording.md).
 Read that document before changing `must` / `should` / `may`, `i.e.` / `e.g.`, a fixed term such as `minimal stage`, or type-parameter `@param <X>` docs.
 Do not apply those rules by rewriting text the document says to leave alone.
+The shape of a method's Javadoc — the summary sentence, what it references instead of restating, and what it must not document — follows [docs/javadoc.md](docs/javadoc.md).
+Read that document before rewriting a method's Javadoc.
 `@CheckReturnValue` placement and `explanation` text follow [docs/check-return-value.md](docs/check-return-value.md).
 Read that document before adding, removing, or rewriting the annotation.
 The classification of the orchestration methods (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`; static and fluent) follows

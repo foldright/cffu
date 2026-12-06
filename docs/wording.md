@@ -6,6 +6,9 @@ Code identifiers stay as they are. Do not rename a method or field so that it ma
 Read this before changing `must` / `should` / `may`, `i.e.` / `e.g.`, or a fixed term such as `minimal stage`.
 The last section lists text that already has the right strength. Leave it.
 
+The shape of a method's Javadoc — what the summary sentence says, what it defers to another method,
+and what it must not document — is in [javadoc.md](javadoc.md).
+
 Chinese README text uses the same distinctions: `即` = `i.e.`, `如` = `e.g.`, `尤其是` = `in particular`, `应该` = `should`, `必须` / `不得` = `must` / `must not`. `即使` is not `即`.
 
 ## Choose the strength first
@@ -118,7 +121,8 @@ Public API methods that do not document type parameters:
 
 - Methods with reference-style Javadoc (`X variant of Y` / `Shortcut to method Y`)
   defer the parameter documentation to the referenced method and carry no `@param`
-  tags at all, type parameters included.
+  tags at all, type parameters included. See the note on compound methods in
+  [javadoc.md](javadoc.md#what-a-compound-method-must-not-document).
 - Simple methods whose type parameters are self-evident: the `Tuple2`..`Tuple5`
   `of` factories and the `nonExSwallowed*` function wrappers.
 
@@ -153,9 +157,14 @@ calls the supplier "a function returning the value", the wording matches the JDK
 (`CompletableFuture#supplyAsync`), and one spelling keeps the library consistent.
 Do not split it into a `Supplier` variant.
 
-An `*AndForget` method states the void in a concise parenthetical whose subject is the method:
-`and forgets (returns {@code void})`. The verbs are third person singular.
+A `*AndForget` method that returns `void` states it in a concise parenthetical whose subject is the
+method: `and forgets (returns {@code void})`. The verbs are third person singular.
 Do not write `(the action's result is {@code void})` or `(return {@code void})`.
+
+A `*AndForget` method that returns the caller's stage **must not** write that parenthetical.
+The method does not return `void`, and the claim contradicts its own `@return`.
+State what the action's result and completion event do instead, as
+[javadoc.md](javadoc.md#andforget) describes.
 
 A Javadoc link to a method carries an explicit short label: `{@link #foo foo}`.
 The label is not redundant: without it, the generated link text is the full method signature.

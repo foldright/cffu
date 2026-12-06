@@ -99,8 +99,7 @@ public final class CompletableFutureUtils {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -111,8 +110,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -130,8 +128,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -143,8 +140,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -161,8 +157,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf},
-     * wraps input suppliers to CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -175,8 +170,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf},
-     * wraps input suppliers to CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -196,8 +190,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently and returns their results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -208,8 +201,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently and returns their results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -226,8 +218,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -238,8 +229,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -257,8 +247,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier)}.
+     * Runs all given suppliers concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -269,8 +258,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input suppliers to
-     * CompletableFuture by {@link CompletableFuture#supplyAsync(Supplier, Executor)}.
+     * Runs all given suppliers concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -291,8 +279,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs all given actions concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -302,8 +289,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -319,8 +305,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs all given actions concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -330,8 +315,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -347,8 +331,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -358,8 +341,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -375,8 +357,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -386,8 +367,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to
-     * CompletableFuture by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -406,6 +386,9 @@ public final class CompletableFutureUtils {
      * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code mRunAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and no mirror stage.
      *
      * @since 2.1.0
      */
@@ -417,6 +400,9 @@ public final class CompletableFutureUtils {
      * Runs all input actions asynchronously and forgets (returns {@code void}).
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with {@code mRunAsync}, this method has a small performance benefit:
+     * it allocates no aggregate stage and no mirror stage.
      *
      * @since 2.1.0
      */
@@ -468,14 +454,12 @@ public final class CompletableFutureUtils {
      * {@code valueIfFailed} (which is indistinguishable from the stage having a successful value of {@code valueIfFailed}).
      * If no stages are provided, returns a CompletableFuture completed with the value empty list.
      * <p>
-     * The list of results is in the <strong>same order</strong> as the input list.
-     * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant
      * of failed stages for any of the items, representing them as {@code valueIfFailed} in the result list.
      *
      * @param valueIfFailed the value used as the result if the input stage completed exceptionally
      * @param <T>           the result type of the given stages
-     * @throws NullPointerException if the cfs param or any of its elements is {@code null}
+     * @throws NullPointerException if the cfs param or any of its elements are {@code null}
      * @see #getSuccessNow(CompletableFuture, Object)
      * @see Futures#successfulAsList the equivalent Guava method successfulAsList()
      */
@@ -501,10 +485,12 @@ public final class CompletableFutureUtils {
      * (which is indistinguishable from the stage having a successful value of {@code valueIfNotSuccess}).
      * If no stages are provided, returns a CompletableFuture completed with the value empty list.
      * <p>
-     * The list of results is in the <strong>same order</strong> as the input list.
-     * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant of
      * failed or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
+     * <p>
+     * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
+     * CompletableFuture is handed over to the default executor of CompletableFuture, so the subsequent non-async
+     * actions do not run in that thread.
      *
      * @param valueIfNotSuccess the value used as the result if the input stage not completed normally
      * @param timeout           how long to wait in units of {@code unit}
@@ -529,10 +515,12 @@ public final class CompletableFutureUtils {
      * (which is indistinguishable from the stage having a successful value of {@code valueIfNotSuccess}).
      * If no stages are provided, returns a CompletableFuture completed with the value empty list.
      * <p>
-     * The list of results is in the <strong>same order</strong> as the input list.
-     * <p>
      * This method differs from {@link #allResultsFailFastOf allResultsFailFastOf} method in that it's tolerant of failed
      * or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
+     * <p>
+     * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
+     * CompletableFuture is handed over to {@code executorWhenTimeout}, so the subsequent non-async actions
+     * do not run in that thread.
      *
      * @param executorWhenTimeout the executor to use for asynchronous execution when timeout
      * @param valueIfNotSuccess   the value used as the result if the input stage not completed normally
@@ -824,7 +812,7 @@ public final class CompletableFutureUtils {
      * Otherwise, if it completed exceptionally, the returned CompletableFuture also does so, with a CompletionException
      * holding this exception as its cause. If no stages are provided, returns an incomplete CompletableFuture.
      * <p>
-     * Comparing the any-<strong>complete</strong> behavior(the complete one may be failed) of this method,
+     * Comparing the any-<strong>complete</strong> behavior (the complete one may be failed) of this method,
      * the any-<strong>success</strong> behavior of method {@link #anySuccessOf anySuccessOf}
      * is generally more desired in the application.
      * <p>
@@ -1063,7 +1051,7 @@ public final class CompletableFutureUtils {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Consumes the value of cfThis by the given action and forgets (returns {@code void}).
+     * Consumes the value of cfThis by the given action and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1084,8 +1072,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by the given action and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Consumes the value of cfThis asynchronously by the given action and forgets the outcome,
+     * using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1102,8 +1090,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by the given action and forgets
-     * (returns {@code void}).
+     * Consumes the value of cfThis asynchronously by the given action and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1126,7 +1113,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action when cfThis completes normally and forgets (returns {@code void}).
+     * Runs the action when cfThis completes normally and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1145,8 +1132,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis completes normally and forgets
-     * (returns {@code void}), using the default executor of parameter cfThis.
+     * Runs the action asynchronously when cfThis completes normally and forgets the outcome,
+     * using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1161,7 +1148,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis completes normally and forgets (returns {@code void}).
+     * Runs the action asynchronously when cfThis completes normally and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1192,9 +1179,8 @@ public final class CompletableFutureUtils {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns their results as a list,
+     * failing fast if any application fails, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -1206,8 +1192,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsFailFastOf allResultsFailFastOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns their results as a list,
+     * failing fast if any application fails.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1242,9 +1228,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -1256,8 +1241,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allSuccessResultsOf allSuccessResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * tolerating failures.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      * <p>
@@ -1290,10 +1275,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[])
-     * mostSuccessResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * tolerating failed or timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[])
      * mostSuccessResultsOf} documentation for the rules of result computation.
@@ -1307,9 +1290,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[])
-     * mostSuccessResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * tolerating failed or timed-out work.
      * <p>
      * See the {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[])
      * mostSuccessResultsOf} documentation for the rules of result computation.
@@ -1339,9 +1321,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -1353,8 +1333,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allResultsOf allResultsOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      * <p>
@@ -1386,9 +1365,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1400,8 +1377,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently, returning the first result that succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1433,9 +1409,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1447,8 +1421,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input functions to CompletableFuture by
-     * {@link CompletableFuture#supplyAsync(Supplier, Executor)}; The given CompletableFuture's result is used as the argument of functions.
+     * Applies all given functions to the value of cfThis concurrently, returning the first result that completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1485,9 +1458,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1504,9 +1475,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1538,9 +1507,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -1557,8 +1524,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)}; The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -1590,9 +1556,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1609,8 +1574,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)}; The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently,
+     * completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1642,9 +1607,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis;
-     * The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1661,8 +1625,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to CompletableFuture by
-     * {@link CompletableFuture#runAsync(Runnable, Executor)}; The given CompletableFuture's result is used as the argument of actions.
+     * Runs all given actions on the value of cfThis concurrently,
+     * completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1694,7 +1658,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by all input actions and forgets (returns {@code void}).
+     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1702,11 +1666,13 @@ public final class CompletableFutureUtils {
      * needs to be explicitly declared to avoid the compilation errors; For more information, see <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
+     * <p>
+     * Compared with the plain multi-action method, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
      * @param <T> the result type of the given stage
      * @param <F> the type of the given stage
      * @return the given CompletableFuture
-     * @see #peekAsync(CompletionStage, BiConsumer)
      * @since 2.1.0
      */
     @Contract("_, _ -> param1")
@@ -1717,7 +1683,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by all input actions and forgets (returns {@code void}).
+     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1725,11 +1691,13 @@ public final class CompletableFutureUtils {
      * needs to be explicitly declared to avoid the compilation errors; For more information, see <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo.java">
      * the demo code</a><br><img src="https://github.com/user-attachments/assets/4952e8e1-20af-4967-a4a7-b8885b816203" alt="demo code" />
+     * <p>
+     * Compared with the plain multi-action method, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
      * @param <T> the result type of the given stage
      * @param <F> the type of the given stage
      * @return the given CompletableFuture
-     * @see #peekAsync(CompletionStage, BiConsumer, Executor)
      * @since 2.1.0
      */
     @Contract("_, _, _ -> param1")
@@ -1759,8 +1727,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis.
+     * Runs all given actions after cfThis completes normally, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -1770,8 +1737,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allFailFastOf allFailFastOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions after cfThis completes normally, failing fast if any one fails.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -1797,8 +1763,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis.
+     * Runs all given actions after cfThis completes normally, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -1808,8 +1773,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #allOf allOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions after cfThis completes normally, waiting for all of them to complete.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -1835,8 +1799,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis.
+     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1846,8 +1809,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anySuccessOf anySuccessOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one succeeds.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1873,8 +1835,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)} using the default executor of parameter cfThis.
+     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1884,8 +1845,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Shortcut to method {@link #anyOf anyOf}, wraps input actions to CompletableFuture
-     * by {@link CompletableFuture#runAsync(Runnable, Executor)}.
+     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one completes.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1911,13 +1871,15 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with the plain multi-action method, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
      * @param <F> the type of the given stage
      * @return the given CompletableFuture
-     * @see #peekAsync(CompletionStage, BiConsumer)
      * @since 2.1.0
      */
     @Contract("_, _ -> param1")
@@ -1926,13 +1888,15 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
+     * <p>
+     * Compared with the plain multi-action method, this method has a small performance benefit:
+     * it builds no intermediate or aggregate stage.
      *
      * @param <F> the type of the given stage
      * @return the given CompletableFuture
-     * @see #peekAsync(CompletionStage, BiConsumer, Executor)
      * @since 2.1.0
      */
     @Contract("_, _, _ -> param1")
@@ -2119,8 +2083,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the values of cfThis and the other stage when both complete normally,
-     * and forgets (returns {@code void}).
+     * Consumes the values of cfThis and the other stage when both complete normally, and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2143,7 +2106,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the values of cfThis and the other stage asynchronously when both complete normally,
-     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
+     * and forgets the outcome, using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2162,7 +2125,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the values of cfThis and the other stage asynchronously when both complete normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2238,7 +2201,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action when cfThis and the other stage both complete normally, and forgets (returns {@code void}).
+     * Runs the action when cfThis and the other stage both complete normally, and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2259,7 +2222,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when cfThis and the other stage both complete normally,
-     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
+     * and forgets the outcome, using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2276,7 +2239,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when cfThis and the other stage both complete normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2440,7 +2403,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the value of cfThis or the other stage when either completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2463,7 +2426,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the value of cfThis or the other stage asynchronously when either completes normally,
-     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
+     * and forgets the outcome, using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2481,7 +2444,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the value of cfThis or the other stage asynchronously when either completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2554,7 +2517,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action when either cfThis or the other stage completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2575,7 +2538,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when either cfThis or the other stage completes normally,
-     * and forgets (returns {@code void}), using the default executor of parameter cfThis.
+     * and forgets the outcome, using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2592,7 +2555,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when either cfThis or the other stage completes normally,
-     * and forgets (returns {@code void}).
+     * and forgets the outcome.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
