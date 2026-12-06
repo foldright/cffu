@@ -448,14 +448,37 @@ public final class LLCF {
      *                 if input CompletableFuture is triggered in cf delayer thread
      * @param <F>      the type of the given stage
      */
+    // `pure` is correct: the returned stage is a new stage, so completing it is not a user-visible side effect;
+    // the method has a visible effect only when the caller uses the returned stage.
     @Contract(pure = true)
     public static <F extends CompletableFuture<?>> F switchExecutorIfTriggersInCfDelayerThread(F cf, Executor executor) {
         CompletableFuture<Object> ret = newIncompleteFuture(cf);
 
         cffuInternalPeek0(cf, (v, ex) -> {
-            if (!Delayer.atCfDelayerThread()) completeCf0(ret, v, ex);
-            else executor.execute(() -> completeCf0(ret, v, ex));
-        }, "switchExecutorIfAtCfDelayerThread0");
+            if (!Delayer.atCfDelayerThread()) {
+                completeCf0(ret, v, ex);
+            } else {
+                try {
+                    executor.execute(() -> completeCf0(ret, v, ex));
+                } catch (Throwable e1) {
+                    // The hand-over executor rejected the task (e.g. a saturated or shut-down pool,
+                    // or ConcurrencyLimitExecutor with all slots held by synchronous runners).
+                    // Executor#execute declares RejectedExecutionException as a legal failure, and this
+                    // action is the only completer of ret, so handle it here: complete ret exceptionally
+                    // with the rejection, the way CompletableFuture completes an *Async dependent whose
+                    // executor rejects the task.
+                    // Do not rethrow to safePeekAction: the failure is handled and delivered through ret,
+                    // so reporting it as an uncaught exception would mislead (see docs/exception-handling.md).
+                    // A pathological executor that submits and then throws races with the submitted task;
+                    // both paths go through CompletableFuture#complete/#completeExceptionally (an atomic
+                    // CAS), so ret still completes exactly once.
+                    // Attach the stage exception to the rejection, as safePeekAction does for an action
+                    // that fails unexpectedly.
+                    safeAddSuppressedEx(ex, e1);
+                    completeCf0(ret, null, e1);
+                }
+            }
+        }, "switchExecutorIfTriggersInCfDelayerThread");
 
         return f_selfTypeDownCast(ret);
     }

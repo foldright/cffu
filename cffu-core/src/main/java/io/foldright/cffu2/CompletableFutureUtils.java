@@ -2772,6 +2772,10 @@ public final class CompletableFutureUtils {
      * method {@link #orTimeout orTimeout}. For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
+     * exceptionally with the {@link RejectedExecutionException}; the {@link TimeoutException} is suppressed on it.
+     * The returned CompletableFuture does not stay incomplete.
      *
      * @param timeout             how long to wait before completing exceptionally with a TimeoutException,
      *                            in units of {@code unit}
@@ -2889,6 +2893,10 @@ public final class CompletableFutureUtils {
      * For more information, see the Javadoc of {@link #completeOnTimeout completeOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
+     * exceptionally with the {@link RejectedExecutionException}; the given value is not used, and the returned
+     * CompletableFuture does not stay incomplete.
      *
      * @param value               the value to use upon timeout
      * @param timeout             how long to wait before completing normally with the given value, in units of {@code unit}

@@ -121,9 +121,9 @@ The fluent side has no overload with an executor. That is deliberate, not a miss
 
 The reasons are the maintainer's. The statement that the default executor adds no new pool or blocking point was checked against `LLCF#switchExecutorIfTriggersInCfDelayerThread`: the hand-over happens only when the completion runs in the delay thread, and the executor is screened.
 
-### Known behavior: a rejecting executor
+### The rejecting executor
 
-If the hand-over executor rejects the task, the returned stage can stay incomplete forever. The exception is caught and logged at ERROR. This is the same for every executor, including an explicit `executorWhenTimeout` on the static side, and for every method built on `cffuOrTimeout` / `cffuCompleteOnTimeout`. It is a known behavior and is not fixed. The affected paths, the comparison with the JDK, and the open questions are in [timeout-handover-rejection.md](timeout-handover-rejection.md). It has not been reproduced inside cffu, and no test covers it.
+If the hand-over executor rejects the task, the returned stage is completed exceptionally with the rejection, and the timeout exception is suppressed on it. This is the same for every executor, including an explicit `executorWhenTimeout` on the static side, and for every method built on `cffuOrTimeout` / `cffuCompleteOnTimeout`. The affected paths, the comparison with the JDK, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](timeout-handover-rejection.md).
 
 ## Known inconsistencies
 

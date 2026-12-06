@@ -1,7 +1,7 @@
 # Exception handling: practices and rules
 
 Status: convention.
-Worked example: the timeout hand-over rejection; see [timeout-handover-rejection.md](timeout-handover-rejection.md).
+Worked example: the timeout hand-over rejection fix (2026-12), see [timeout-handover-rejection.md](timeout-handover-rejection.md).
 
 ## Principles
 
