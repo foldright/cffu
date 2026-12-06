@@ -10,7 +10,6 @@ import java.util.concurrent.CompletionStage;
 
 import static io.foldright.cffu2.CompletableFutureUtils.unwrapCfException;
 import static io.foldright.cffu2.LLCF.*;
-import static io.foldright.cffu2.internal.CffuLogger.Level.ERROR;
 import static io.foldright.cffu2.internal.CffuLogger.Level.WARN;
 import static io.foldright.cffu2.internal.CommonUtils.requireArrayAndEleNonNull;
 import static java.util.Objects.requireNonNull;
@@ -67,7 +66,7 @@ public final class SwallowedExceptionHandleUtils {
 
         for (int i = 0; i < inputs.length; i++) {
             final int idx = i;
-            peek0(inputs[i], (v, ex) -> {
+            cffuInternalPeek0(inputs[i], (v, ex) -> {
                 if (ex == null) return;
                 safeHandle(new ExceptionInfo(where, idx, ex, safeGet(attachments, idx)), exceptionHandler);
             }, "handleAllSwallowedExceptions");
@@ -120,11 +119,11 @@ public final class SwallowedExceptionHandleUtils {
 
         // whether to swallow exceptions from inputs depends on the output's result,
         // so must check when the output CompletionStage completes.
-        peek0(output, (v, outputEx) -> { // outputEx may be null
+        cffuInternalPeek0(output, (v, outputEx) -> { // outputEx may be null
             Throwable outputBizEx = unwrapCfException(outputEx);
             for (int i = 0; i < unreferencedInputs.length; i++) {
                 final int idx = i;
-                peek0(unreferencedInputs[i], (v1, ex) -> {
+                cffuInternalPeek0(unreferencedInputs[i], (v1, ex) -> {
                     if (ex == null) return;
                     // if ex is returned to output cf (i.e. not swallowed ex), do NOTHING
                     if (unwrapCfException(ex) == outputBizEx) return;
@@ -154,7 +153,7 @@ public final class SwallowedExceptionHandleUtils {
     private static CompletionStage<Void>[] unreferenced(CompletionStage<?>[] stages) {
         return CommonUtils.mapArray(stages, CommonUtils::newStageArray, s -> {
             CompletableFuture<Void> ret = new CompletableFuture<>();
-            peek0(s, (v, ex) -> completeCf0(ret, null, ex), "unreferenced");
+            cffuInternalPeek0(s, (v, ex) -> completeCf0(ret, null, ex), "unreferenced");
             return ret;
         });
     }
@@ -170,7 +169,7 @@ public final class SwallowedExceptionHandleUtils {
             handler.handle(info);
         } catch (Throwable ex) {
             safeAddSuppressedEx(info.exception, ex);
-            logger.logUncaughtException(ERROR, "exceptionHandler(" + handler.getClass() + ")", ex);
+            logger.logUncaughtExceptionFromBizAction("exceptionHandler(" + handler.getClass() + ")", ex);
         }
     }
 

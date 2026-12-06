@@ -31,8 +31,35 @@ public final class CffuLogger {
         log0(level, msg, ex);
     }
 
-    public void logUncaughtException(Level level, String where, Throwable ex) {
-        log0(level, "Uncaught exception occurred at " + where, ex);
+    /**
+     * Reports an exception thrown by a caller-supplied business action.
+     * The exception cannot be delivered through a stage, so this log line is the report.
+     *
+     * @see #logUncaughtExceptionFromCffuInternalBug
+     */
+    public void logUncaughtExceptionFromBizAction(String where, Throwable ex) {
+        logException(Level.ERROR, bizUncaughtExceptionMessage(where), ex);
+    }
+
+    @VisibleForTesting
+    static String bizUncaughtExceptionMessage(String where) {
+        return "Uncaught exception occurred at " + where;
+    }
+
+    /**
+     * Reports an exception that escaped a cffu-internal action, i.e. a bug in cffu.
+     * Such an exception is unexpected: the action must handle every failure it is able to handle.
+     *
+     * @see #logUncaughtExceptionFromBizAction
+     */
+    public void logUncaughtExceptionFromCffuInternalBug(String where, Throwable ex) {
+        logException(Level.ERROR, cffuInternalBugMessage(where), ex);
+    }
+
+    @VisibleForTesting
+    static String cffuInternalBugMessage(String where) {
+        return "Unexpected exception escaped a cffu-internal action at " + where
+                + "; this is a bug in cffu. Please report this issue to the cffu library!";
     }
 
     public void log(Level level, String msg) {

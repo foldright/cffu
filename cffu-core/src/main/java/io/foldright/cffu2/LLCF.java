@@ -17,7 +17,6 @@ import java.util.function.Supplier;
 
 import static io.foldright.cffu2.CompletableFutureUtils.newIncompleteFuture;
 import static io.foldright.cffu2.CompletableFutureUtils.unwrapCfException;
-import static io.foldright.cffu2.internal.CffuLogger.Level.ERROR;
 import static io.foldright.cffu2.internal.CommonUtils.containsInArray;
 import static io.foldright.cffu2.internal.CommonUtils.mapArray;
 import static java.lang.Thread.currentThread;
@@ -299,9 +298,38 @@ public final class LLCF {
                 action.accept(v, ex);
             } catch (Throwable e1) {
                 safeAddSuppressedEx(ex, e1);
-                logger.logUncaughtException(ERROR, where, e1);
+                logger.logUncaughtExceptionFromBizAction(where, e1);
             }
         };
+    }
+
+    /**
+     * Peeks the result of a cffu-internal action when the given stage completes.
+     * This method is guaranteed to return the given stage without modifying it.
+     * <p>
+     * An exception escaping a cffu-internal action is unexpected: the action must handle every failure it is able to
+     * handle (e.g. a {@code RejectedExecutionException} from an executor). Such an exception is reported as a cffu bug,
+     * not as caller code that failed.
+     * <p>
+     * Do not use this method in application code; use {@link CompletableFutureUtils#peek peek} for an action supplied
+     * by the caller.
+     *
+     * @param <T> the result type of the given stage
+     * @param <F> the type of the given stage
+     * @see #peek0(CompletionStage, BiConsumer, String)
+     */
+    @Contract("_, _, _ -> param1")
+    public static <T, F extends CompletionStage<? extends T>>
+    F cffuInternalPeek0(F cfThis, BiConsumer<? super T, ? super Throwable> action, String where) {
+        cfThis.whenComplete((v, ex) -> {
+            try {
+                action.accept(v, ex);
+            } catch (Throwable e1) {
+                safeAddSuppressedEx(ex, e1);
+                logger.logUncaughtExceptionFromCffuInternalBug(where, e1);
+            }
+        });
+        return cfThis;
     }
 
     /**
@@ -396,7 +424,7 @@ public final class LLCF {
         final Thread callerThread = currentThread();
         final boolean[] returnedFromPeek0 = {false};
 
-        peek0(cfThis, (v, ex) -> {
+        cffuInternalPeek0(cfThis, (v, ex) -> {
             if (currentThread().equals(callerThread) && !returnedFromPeek0[0]) {
                 // If the action is running in the caller thread(same single thread) and `peek0` invocation does not
                 // return to caller (flag returnedFromPeek0 is false), the action is being executed synchronously.
@@ -424,7 +452,7 @@ public final class LLCF {
     public static <F extends CompletableFuture<?>> F switchExecutorIfTriggersInCfDelayerThread(F cf, Executor executor) {
         CompletableFuture<Object> ret = newIncompleteFuture(cf);
 
-        peek0(cf, (v, ex) -> {
+        cffuInternalPeek0(cf, (v, ex) -> {
             if (!Delayer.atCfDelayerThread()) completeCf0(ret, v, ex);
             else executor.execute(() -> completeCf0(ret, v, ex));
         }, "switchExecutorIfAtCfDelayerThread0");

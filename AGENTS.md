@@ -190,6 +190,9 @@ Read that document before adding, removing, renaming, or moving an orchestration
 API design decisions follow [docs/api-design.md](docs/api-design.md). The current decision is `*AndForget`: method shape, placement, and `@Contract` limits.
 Read that document before adding or moving a `*AndForget` method, and before adding another API design decision.
 Known behavior of the timeout hand-over with a rejecting executor is in [docs/timeout-handover-rejection.md](docs/timeout-handover-rejection.md).
+The exception-handling rules (fire-and-forget actions and their two reports, the completion-responsibility rule, catch-wide vs catch-narrow, exception naming, suppressed exceptions) are in
+[docs/exception-handling.md](docs/exception-handling.md).
+Read that document before adding an action to `peek0` / `peekAsync0` that completes a stage, before adding a catch-all, or before changing a report message.
 
 ## Code Style
 

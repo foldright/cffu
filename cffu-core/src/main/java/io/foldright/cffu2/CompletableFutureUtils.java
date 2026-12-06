@@ -2840,7 +2840,7 @@ public final class CompletableFutureUtils {
             // the below code is copied from CompletableFuture#orTimeout with small adaptions
             if (!cfThis.isDone()) {
                 ScheduledFuture<?> f = Delayer.delayToTimeoutCf(cfThis, timeout, unit);
-                peek0(cfThis, new FutureCanceller(f), "CFU#orTimeout");
+                cffuInternalPeek0(cfThis, new FutureCanceller(f), "CFU#orTimeout");
             }
         }
         return cfThis;
@@ -2960,7 +2960,7 @@ public final class CompletableFutureUtils {
             // the below code is copied from CompletableFuture#completeOnTimeout with small adaptions
             if (!cfThis.isDone()) {
                 ScheduledFuture<?> f = Delayer.delayToCompleteCf(cfThis, value, timeout, unit);
-                peek0(cfThis, new FutureCanceller(f), "CFU#completeOnTimeout");
+                cffuInternalPeek0(cfThis, new FutureCanceller(f), "CFU#completeOnTimeout");
             }
         }
         return cfThis;
@@ -3238,6 +3238,10 @@ public final class CompletableFutureUtils {
      * <p>
      * Unlike method {@link CompletionStage#handleAsync(BiFunction, Executor)} and like method {@link
      * CompletionStage#whenCompleteAsync(BiConsumer, Executor)}, this method is not designed to translate completion outcomes.
+     * <p>
+     * <strong>NOTE:</strong> If {@code executor} rejects the action, the underlying {@code whenCompleteAsync} dependent
+     * stage is completed exceptionally and the action does not run. Because this method returns the input stage, neither
+     * the rejection nor the skipped action is observable; this is the behavior of {@link CompletionStage#whenCompleteAsync}.
      *
      * @param action the action to perform
      * @param <T>    the result type of the given stage
