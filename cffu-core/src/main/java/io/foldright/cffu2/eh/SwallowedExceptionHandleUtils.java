@@ -11,6 +11,7 @@ import java.util.concurrent.CompletionStage;
 import static io.foldright.cffu2.CompletableFutureUtils.unwrapCfException;
 import static io.foldright.cffu2.LLCF.*;
 import static io.foldright.cffu2.internal.CffuLogger.Level.WARN;
+import static io.foldright.cffu2.internal.CommonUtils.cffuInternalPeek0;
 import static io.foldright.cffu2.internal.CommonUtils.requireArrayAndEleNonNull;
 import static java.util.Objects.requireNonNull;
 
@@ -169,7 +170,8 @@ public final class SwallowedExceptionHandleUtils {
             handler.handle(info);
         } catch (Throwable ex) {
             safeAddSuppressedEx(info.exception, ex);
-            logger.logUncaughtExceptionFromBizAction("exceptionHandler(" + handler.getClass() + ")", ex);
+            String msg = "Uncaught exception occurred at exceptionHandler(" + handler.getClass() + ")";
+            logger.logException(CffuLogger.Level.ERROR, msg, ex);
         }
     }
 

@@ -1,6 +1,7 @@
 package io.foldright.cffu2.internal;
 
 import edu.umd.cs.findbugs.annotations.Nullable;
+import io.foldright.cffu2.LLCF;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.stream.StreamSupport;
@@ -23,6 +25,50 @@ import static java.util.Objects.requireNonNull;
  */
 @ApiStatus.Internal
 public final class CommonUtils {
+    private static final CffuLogger logger = CffuLogger.getLogger(CommonUtils.class);
+
+    /**
+     * Peeks the result of a cffu-internal action when the given stage completes.
+     * This method does not modify the given stage.
+     * <p>
+     * An exception escaping a cffu-internal action is unexpected: the action must handle every failure
+     * it is able to handle (e.g. a {@code RejectedExecutionException} from an executor).
+     * So the escaped exception is either a force majeure error (e.g. OOM) or a logic deficiency in cffu;
+     * it is reported with a message naming both causes (asking for a report to the cffu library only in the latter case).
+     * <p>
+     * No logic handles the escaped exception after this method:
+     * it is caught here and neither rethrown nor delivered through any stage, so the log line is the only report.
+     * Rethrowing would not help, since the dependent stage returned by {@code whenComplete} is discarded,
+     * and the given stage is already completed (and may be completed by the action itself) so its result is not
+     * the channel for the action's failure.
+     * <p>
+     * The handling differs from the caller-supplied business action of {@link LLCF#peek0} only in the log message,
+     * which follows from what the escape means. The rest is the same: both catch {@code Throwable},
+     * attach the stage's exception as a suppressed exception, log at ERROR and do not rethrow.
+     * An exception thrown by a caller-supplied business action is expected
+     * (the caller's callback may fail), so its message points to the caller's code.
+     * An exception thrown by a cffu-internal action is not expected, so its message points to cffu.
+     * The reader acts differently on each, which is why they are separate methods
+     * instead of one method told apart by the {@code where} label.
+     *
+     * @see LLCF#peek0
+     * @see LLCF#peekAsync0
+     */
+    public static <T> void cffuInternalPeek0(CompletionStage<? extends T> cfThis,
+                                             BiConsumer<? super T, ? super Throwable> action, String where) {
+        cfThis.whenComplete((v, ex) -> {
+            try {
+                action.accept(v, ex);
+            } catch (Throwable e1) {
+                LLCF.safeAddSuppressedEx(ex, e1);
+                // Report it as an escaped cffu-internal exception; see the Javadoc for why it is unexpected.
+                logger.logException(CffuLogger.Level.ERROR, "Unexpected exception escaped a cffu-internal action at "
+                        + where + "; this is either a force majeure error (e.g. OOM) or a logic deficiency in cffu."
+                        + " If it is a logic deficiency in cffu, please report this issue to the cffu library!", e1);
+            }
+        });
+    }
+
     // region# Array Utility Methods
 
     @SafeVarargs
@@ -154,4 +200,5 @@ public final class CommonUtils {
     }
 
     private CommonUtils() {}
+
 }

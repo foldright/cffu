@@ -14,10 +14,11 @@ The timeout exception is attached to the rejection as a suppressed exception.
 
 ## Where
 
-- `LLCF#switchExecutorIfTriggersInCfDelayerThread`: when the completion runs in the delay thread, it calls `executor.execute(() -> completeCf0(ret, v, ex))`. Otherwise it completes `ret` directly.
-- That call is the only completer of `ret`. It sits inside the action given to `LLCF#peek0`, which registers it with `whenComplete` through `safePeekAction`.
-- `safePeekAction` catches every `Throwable` from the action and logs it with `logUncaughtExceptionFromBizAction(ERROR, ...)`; the action is fire-and-forget.
+- `LLCF#switchExecutorIfTriggersInCfDelayerThread`: when the completion runs in the delay thread, it calls `executor.execute(() -> completeCf0(ret, v, ex))`. Otherwise, it completes `ret` directly.
+- That call is the only completer of `ret`. It sits inside the action given to `CommonUtils#cffuInternalPeek0`, which registers it with `whenComplete`.
+- `cffuInternalPeek0` catches every `Throwable` from the action and logs it at ERROR as an escaped cffu-internal exception; the action is fire-and-forget.
   A rejection used to be swallowed there with no completion of `ret`.
+  (Before the registrar split, the action was registered by `LLCF#peek0` and `safePeekAction` logged the rejection as an uncaught exception.)
 
 ## Behavior after the fix
 
@@ -33,7 +34,7 @@ every path goes through `CompletableFuture#complete` / `#completeExceptionally`,
 When the hand-over is rejected, the subsequent non-async actions still run in the delay thread, because no other thread is available.
 They now observe a failed stage instead of waiting forever.
 
-The rejection is delivered through the stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an uncaught exception from the fire-and-forget action would mislead. See [exception-handling.md](exception-handling.md).
+The rejection is delivered through the stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](exception-handling.md).
 
 ## Paths
 
@@ -64,7 +65,7 @@ The fix follows that semantic. JDK 8 was not checked (no source archive locally)
 ## Why the executor is not at fault
 
 `Executor#execute` declares `RejectedExecutionException` as a legal failure: a saturated pool with `AbortPolicy`, a shut-down executor, and `ConcurrencyLimitExecutor` with all slots held by synchronous runners (`ConcurrencyLimitExecutor.java`) can all reject.
-So the defect was in cffu, not in the executor: a call that may legally fail was the only completion path of the returned stage, and its failure was routed into a fire-and-forget action.
+So the defect was in cffu, not in the executor: a call that may legally fail was the only completion path of the returned stage, and its failure was routed into a fire-and-forget action (the catch of `cffuInternalPeek0`).
 
 ## Tests
 

@@ -17,8 +17,7 @@ import java.util.function.Supplier;
 
 import static io.foldright.cffu2.CompletableFutureUtils.newIncompleteFuture;
 import static io.foldright.cffu2.CompletableFutureUtils.unwrapCfException;
-import static io.foldright.cffu2.internal.CommonUtils.containsInArray;
-import static io.foldright.cffu2.internal.CommonUtils.mapArray;
+import static io.foldright.cffu2.internal.CommonUtils.*;
 import static java.lang.Thread.currentThread;
 import static java.util.Objects.requireNonNull;
 import static java.util.concurrent.CompletableFuture.completedFuture;
@@ -292,44 +291,25 @@ public final class LLCF {
         return cfThis;
     }
 
+    /**
+     * Wraps a caller-supplied business action for {@link #peek0} / {@link #peekAsync0}.
+     * <p>
+     * An exception thrown by a business action is expected (the caller's callback may fail),
+     * so it is reported with a message pointing to the caller's code.
+     * An exception escaping a cffu-internal action is unexpected and is reported differently,
+     * see {@link CommonUtils#cffuInternalPeek0} for the full explanation
+     * (including why the escaped exception is not rethrown and how the two are handled).
+     */
     private static <T> BiConsumer<T, Throwable> safePeekAction(BiConsumer<? super T, ? super Throwable> action, String where) {
         return (v, ex) -> {
             try {
                 action.accept(v, ex);
             } catch (Throwable e1) {
                 safeAddSuppressedEx(ex, e1);
-                logger.logUncaughtExceptionFromBizAction(where, e1);
+                // Report it as an exception of a business action; see the Javadoc.
+                logger.logException(CffuLogger.Level.ERROR, "Uncaught exception occurred at " + where, e1);
             }
         };
-    }
-
-    /**
-     * Peeks the result of a cffu-internal action when the given stage completes.
-     * This method is guaranteed to return the given stage without modifying it.
-     * <p>
-     * An exception escaping a cffu-internal action is unexpected: the action must handle every failure it is able to
-     * handle (e.g. a {@code RejectedExecutionException} from an executor). Such an exception is reported as a cffu bug,
-     * not as caller code that failed.
-     * <p>
-     * Do not use this method in application code; use {@link CompletableFutureUtils#peek peek} for an action supplied
-     * by the caller.
-     *
-     * @param <T> the result type of the given stage
-     * @param <F> the type of the given stage
-     * @see #peek0(CompletionStage, BiConsumer, String)
-     */
-    @Contract("_, _, _ -> param1")
-    public static <T, F extends CompletionStage<? extends T>>
-    F cffuInternalPeek0(F cfThis, BiConsumer<? super T, ? super Throwable> action, String where) {
-        cfThis.whenComplete((v, ex) -> {
-            try {
-                action.accept(v, ex);
-            } catch (Throwable e1) {
-                safeAddSuppressedEx(ex, e1);
-                logger.logUncaughtExceptionFromCffuInternalBug(where, e1);
-            }
-        });
-        return cfThis;
     }
 
     /**
@@ -478,12 +458,12 @@ public final class LLCF {
                     // action is the only completer of ret, so handle it here: complete ret exceptionally
                     // with the rejection, the way CompletableFuture completes an *Async dependent whose
                     // executor rejects the task.
-                    // Do not rethrow to safePeekAction: the failure is handled and delivered through ret,
+                    // Do not rethrow to cffuInternalPeek0: the failure is handled and delivered through ret,
                     // so reporting it as an uncaught exception would mislead (see docs/exception-handling.md).
                     // A pathological executor that submits and then throws races with the submitted task;
                     // both paths go through CompletableFuture#complete/#completeExceptionally (an atomic
                     // CAS), so ret still completes exactly once.
-                    // Attach the stage exception to the rejection, as safePeekAction does for an action
+                    // Attach the stage exception to the rejection, as cffuInternalPeek0 does for an action
                     // that fails unexpectedly.
                     safeAddSuppressedEx(ex, e1);
                     completeCf0(ret, null, e1);
