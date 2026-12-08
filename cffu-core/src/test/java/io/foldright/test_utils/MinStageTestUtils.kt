@@ -10,7 +10,10 @@ import io.kotest.assertions.throwables.shouldThrowExactly
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.nulls.shouldBeNull
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.shouldNotBeBlank
+import io.kotest.matchers.string.shouldNotBeEmpty
 import java.util.concurrent.*
 
 fun <T> CompletableFuture<T>.shouldBeMinimalStage() {
@@ -888,5 +891,5 @@ private fun <T> CompletionStage<T>.shouldCompletionStageMethodsAllowed(recursive
         }
     }
 
-    toString()
+    toString().shouldNotBeBlank()
 }

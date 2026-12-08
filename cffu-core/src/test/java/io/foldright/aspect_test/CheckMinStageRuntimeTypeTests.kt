@@ -396,9 +396,9 @@ class CheckMinStageRuntimeTypeTests : AnnotationSpec() {
         CompletableFutureUtils.applyToEitherSuccessAsync(cfThis, cfS, { s + it }, testExecutor)
             .shouldNotBeMinimalStage()
 
-        CompletableFutureUtils.acceptEitherSuccess(cfThis, cfS, { s + it }).shouldNotBeMinimalStage()
-        CompletableFutureUtils.acceptEitherSuccessAsync(cfThis, cfS, { s + it }).shouldNotBeMinimalStage()
-        CompletableFutureUtils.acceptEitherSuccessAsync(cfThis, cfS, { s + it }, testExecutor)
+        CompletableFutureUtils.acceptEitherSuccess(cfThis, cfS, {}).shouldNotBeMinimalStage()
+        CompletableFutureUtils.acceptEitherSuccessAsync(cfThis, cfS, {}).shouldNotBeMinimalStage()
+        CompletableFutureUtils.acceptEitherSuccessAsync(cfThis, cfS, {}, testExecutor)
             .shouldNotBeMinimalStage()
 
         CompletableFutureUtils.runAfterEitherSuccess(cfThis, cfS, {}).shouldNotBeMinimalStage()
@@ -871,9 +871,9 @@ class CheckMinStageRuntimeTypeTests : AnnotationSpec() {
         cffuThis.applyToEitherSuccessAsync(cfS, { s + it }).shouldNotBeMinimalStage()
         cffuThis.applyToEitherSuccessAsync(cfS, { s + it }, testFjExecutor).shouldNotBeMinimalStage()
 
-        cffuThis.acceptEitherSuccess(cfS, { s + it }).shouldNotBeMinimalStage()
-        cffuThis.acceptEitherSuccessAsync(cfS, { s + it }).shouldNotBeMinimalStage()
-        cffuThis.acceptEitherSuccessAsync(cfS, { s + it }, testFjExecutor).shouldNotBeMinimalStage()
+        cffuThis.acceptEitherSuccess(cfS, {}).shouldNotBeMinimalStage()
+        cffuThis.acceptEitherSuccessAsync(cfS, {}).shouldNotBeMinimalStage()
+        cffuThis.acceptEitherSuccessAsync(cfS, {}, testFjExecutor).shouldNotBeMinimalStage()
 
         cffuThis.runAfterEitherSuccess(cfS, {}).shouldNotBeMinimalStage()
         cffuThis.runAfterEitherSuccessAsync(cfS, {}).shouldNotBeMinimalStage()
@@ -883,9 +883,9 @@ class CheckMinStageRuntimeTypeTests : AnnotationSpec() {
         cffuThis.applyToEitherAsync(cfS, { s + it }).shouldNotBeMinimalStage()
         cffuThis.applyToEitherAsync(cfS, { s + it }, testFjExecutor).shouldNotBeMinimalStage()
 
-        cffuThis.acceptEither(cfS, { s + it }).shouldNotBeMinimalStage()
-        cffuThis.acceptEitherAsync(cfS, { s + it }).shouldNotBeMinimalStage()
-        cffuThis.acceptEitherAsync(cfS, { s + it }, testFjExecutor).shouldNotBeMinimalStage()
+        cffuThis.acceptEither(cfS, {}).shouldNotBeMinimalStage()
+        cffuThis.acceptEitherAsync(cfS, {}).shouldNotBeMinimalStage()
+        cffuThis.acceptEitherAsync(cfS, {}, testFjExecutor).shouldNotBeMinimalStage()
 
         cffuThis.runAfterEither(cfS, {}).shouldNotBeMinimalStage()
         cffuThis.runAfterEitherAsync(cfS, {}).shouldNotBeMinimalStage()
