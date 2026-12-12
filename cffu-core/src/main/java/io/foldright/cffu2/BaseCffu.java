@@ -125,7 +125,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that, when this Cffu completes normally,
-     * is executed using the supplied Executor,
+     * is executed using the supplied executor,
      * with this Cffu's result as the argument to the supplied function.
      * <p>
      * See the {@link CompletionStage} documentation for rules covering exceptional completion.
@@ -171,7 +171,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that, when this Cffu completes normally,
-     * is executed using the supplied Executor, with this Cffu's result as the argument to the supplied action.
+     * is executed using the supplied executor, with this Cffu's result as the argument to the supplied action.
      * <p>
      * See the {@link CompletionStage} documentation for rules covering exceptional completion.
      *
@@ -221,7 +221,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by the given action and forgets the outcome.
+     * Consumes the value of this cffu asynchronously by the given action and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -268,7 +269,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that, when this Cffu completes normally,
-     * executes the given action using the supplied Executor.
+     * executes the given action using the supplied executor.
      * <p>
      * See the {@link CompletionStage} documentation for rules covering exceptional completion.
      *
@@ -317,7 +318,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs the action asynchronously when this cffu completes normally and forgets the outcome.
+     * Runs the action asynchronously when this cffu completes normally and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -346,7 +348,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns their results as a list, failing fast if any application fails, using the default executor.
+     * and returns their results as a list, failing fast if any application fails, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
      * result computation.
@@ -359,7 +361,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns their results as a list, failing fast if any application fails.
+     * and returns their results as a list, failing fast if any application fails,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
      * result computation.
@@ -377,7 +380,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns the results as a list, tolerating failures.
+     * and returns the results as a list, tolerating failures, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -390,7 +393,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns the results as a list, tolerating failures.
+     * and returns the results as a list, tolerating failures, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      * <p>
@@ -408,7 +411,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns the results as a list, tolerating failed or timed-out work.
+     * and returns the results as a list, tolerating failed or timed-out work, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -421,7 +424,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Applies all given functions to the value of this Cffu concurrently
-     * and returns the results as a list, tolerating failed or timed-out work.
+     * and returns the results as a list, tolerating failed or timed-out work, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -435,7 +438,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list.
+     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -446,7 +450,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list.
+     * Applies all given functions to the value of this Cffu concurrently and returns the results as a list,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
      * <p>
@@ -462,7 +467,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently, returning the first result that succeeds.
+     * Applies all given functions to the value of this Cffu concurrently and returns the first result that succeeds,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -473,7 +479,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently, returning the first result that succeeds.
+     * Applies all given functions to the value of this Cffu concurrently and returns the first result that succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -489,7 +496,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently, returning the first result that completes.
+     * Applies all given functions to the value of this Cffu concurrently and returns the first result that completes,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -500,7 +508,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Applies all given functions to the value of this Cffu concurrently, returning the first result that completes.
+     * Applies all given functions to the value of this Cffu concurrently and returns the first result that completes,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -516,7 +525,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails.
+     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -532,7 +542,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails.
+     * Runs all given actions on the value of this Cffu concurrently, failing fast if any one fails,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -548,7 +559,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete.
+     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -564,7 +576,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete.
+     * Runs all given actions on the value of this Cffu concurrently, waiting for all of them to complete,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -581,7 +594,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions on the value of this Cffu concurrently,
-     * completing the returned stage when the first one succeeds.
+     * completing the returned stage when the first one succeeds, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -598,7 +611,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions on the value of this Cffu concurrently,
-     * completing the returned stage when the first one succeeds.
+     * completing the returned stage when the first one succeeds, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -615,7 +628,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions on the value of this Cffu concurrently,
-     * completing the returned stage when the first one completes.
+     * completing the returned stage when the first one completes, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -632,7 +645,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions on the value of this Cffu concurrently,
-     * completing the returned stage when the first one completes.
+     * completing the returned stage when the first one completes, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -648,7 +661,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome.
+     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome,
+     * using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -670,7 +684,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome.
+     * Consumes the value of this cffu asynchronously by all input actions and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -693,7 +708,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions after this Cffu completes normally, failing fast if any one fails.
+     * Runs all given actions after this Cffu completes normally, failing fast if any one fails,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -703,7 +719,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions after this Cffu completes normally, failing fast if any one fails.
+     * Runs all given actions after this Cffu completes normally, failing fast if any one fails,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -713,7 +730,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete.
+     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete,
+     * using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      */
@@ -723,7 +741,8 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete.
+     * Runs all given actions after this Cffu completes normally, waiting for all of them to complete,
+     * using the supplied executor.
      * <p>
      * See the {@link CffuFactory#allOf allOf} documentation for the rules of result computation.
      */
@@ -734,7 +753,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions after this Cffu completes normally,
-     * completing the returned stage when the first one succeeds.
+     * completing the returned stage when the first one succeeds, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -745,7 +764,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions after this Cffu completes normally,
-     * completing the returned stage when the first one succeeds.
+     * completing the returned stage when the first one succeeds, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -756,7 +775,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions after this Cffu completes normally,
-     * completing the returned stage when the first one completes.
+     * completing the returned stage when the first one completes, using {@link #defaultExecutor()}.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -767,7 +786,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs all given actions after this Cffu completes normally,
-     * completing the returned stage when the first one completes.
+     * completing the returned stage when the first one completes, using the supplied executor.
      * <p>
      * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -777,7 +796,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions asynchronously and forgets the outcome.
+     * Runs all input actions asynchronously and forgets the outcome, using {@link #defaultExecutor()}.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -793,7 +812,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     }
 
     /**
-     * Runs all input actions asynchronously and forgets the outcome.
+     * Runs all input actions asynchronously and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1074,7 +1093,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the values of this cffu and the other stage asynchronously when both complete normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -1223,7 +1242,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when this cffu and the other stage both complete normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -1481,7 +1500,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Consumes the value of this cffu or the other stage asynchronously when either completes normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -1626,7 +1645,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Runs the action asynchronously when either this cffu or the other stage completes normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -1696,7 +1715,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that, when this Cffu completes exceptionally with the given exceptionType,
-     * is executed with the exception from this Cffu as the argument to the supplied function, using the supplied Executor.
+     * is executed with the exception from this Cffu as the argument to the supplied function, using the supplied executor.
      * Otherwise, the returned Cffu contains the same result as this Cffu.
      * <p>
      * <strong>"The exception from this Cffu"</strong> means the cause of the {@link ExecutionException}
@@ -1761,7 +1780,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     /**
      * Returns a new Cffu that, when this Cffu completes exceptionally,
      * is executed with this Cffu's exception as the argument to the supplied function,
-     * using the supplied Executor. Otherwise, if this Cffu completes normally,
+     * using the supplied executor. Otherwise, if this Cffu completes normally,
      * then the returned Cffu also completes normally with the same value.
      * <p>
      * Just as catching {@code Throwable} is not best practice in general, this method handles the {@code Throwable};
@@ -1970,7 +1989,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that is completed with the same value as the CompletionStage
-     * returned by the given function, executed using the supplied Executor.
+     * returned by the given function, executed using the supplied executor.
      * <p>
      * When this Cffu completes normally, the given function is invoked with this Cffu's result as the argument,
      * returning another CompletionStage.  When that stage completes normally,
@@ -2035,7 +2054,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu that, when this Cffu completes exceptionally with the given exceptionType, is composed using
-     * the results of the supplied function applied to the exception from this Cffu, using the supplied Executor.
+     * the results of the supplied function applied to the exception from this Cffu, using the supplied executor.
      * <p>
      * <strong>"The exception from this Cffu"</strong> means the cause of the {@link ExecutionException}
      * thrown by {@code get()} or, if {@code get()} throws a different kind of exception, that exception itself,
@@ -2095,7 +2114,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
     /**
      * Returns a new Cffu that, when this Cffu completes exceptionally,
      * is composed using the results of the supplied function applied to this Cffu's exception,
-     * using the supplied Executor.
+     * using the supplied executor.
      * <p>
      * Just as catching {@code Throwable} is not best practice in general, this method handles the {@code Throwable};
      * <strong>Strongly recommend</strong> using {@link #catchingComposeAsync(Class, Function, Executor)}
@@ -2223,7 +2242,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Returns a new Cffu with the same result or exception as this Cffu,
-     * that executes the given action using the supplied Executor when this Cffu completes.
+     * that executes the given action using the supplied executor when this Cffu completes.
      * <p>
      * When this Cffu is complete, the given action is invoked with the result (or {@code null} if none)
      * and the exception (or {@code null} if none) of this Cffu as arguments.
@@ -2623,7 +2642,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * Completes this Cffu with the result of the given Supplier function invoked
-     * from an asynchronous task using the given executor.
+     * from an asynchronous task using the supplied executor.
      *
      * @param supplier a function returning the value to be used to complete this Cffu
      * @param executor the executor to use for asynchronous execution
@@ -2650,7 +2669,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * If not already completed, completes this Cffu with the exception result
-     * of the given Supplier function invoked from an asynchronous task using the default executor.
+     * of the given Supplier function invoked from an asynchronous task using {@link #defaultExecutor()}.
      *
      * @param supplier a function returning the value to be used to complete this Cffu
      * @return this Cffu
@@ -2662,7 +2681,7 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
 
     /**
      * If not already completed, completes this Cffu with the exception result
-     * of the given Supplier function invoked from an asynchronous task using the given executor.
+     * of the given Supplier function invoked from an asynchronous task using the supplied executor.
      *
      * @param supplier a function returning the value to be used to complete this Cffu
      * @param executor the executor to use for asynchronous execution

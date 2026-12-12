@@ -116,7 +116,7 @@ public final class CffuFactory {
 
     /**
      * Returns a new Cffu that is asynchronously completed by a task running
-     * in the given executor with the value obtained by calling the given Supplier.
+     * in the supplied executor with the value obtained by calling the given Supplier.
      *
      * @param supplier a function returning the value to be used to complete the returned Cffu
      * @param executor the executor to use for asynchronous execution
@@ -140,7 +140,7 @@ public final class CffuFactory {
 
     /**
      * Returns a new Cffu that is asynchronously completed by a task running
-     * in the given executor after it runs the given action.
+     * in the supplied executor after it runs the given action.
      *
      * @param action   the action to run before completing the returned Cffu
      * @param executor the executor to use for asynchronous execution
@@ -151,7 +151,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs the action asynchronously and forgets (returns {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}), using the default executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -166,7 +166,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs the action asynchronously and forgets (returns {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}), using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      * <p>
@@ -191,7 +191,7 @@ public final class CffuFactory {
 
     /**
      * Runs all given suppliers concurrently and returns their results as a list,
-     * failing fast if any supplier fails.
+     * failing fast if any supplier fails, using the default executor.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -203,7 +203,7 @@ public final class CffuFactory {
 
     /**
      * Runs all given suppliers concurrently and returns their results as a list,
-     * failing fast if any supplier fails.
+     * failing fast if any supplier fails, using the supplied executor.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -214,7 +214,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures,
+     * using the default executor.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -226,7 +227,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures,
+     * using the supplied executor.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -239,7 +241,7 @@ public final class CffuFactory {
 
     /**
      * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or
-     * timed-out work.
+     * timed-out work, using the default executor.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -253,7 +255,7 @@ public final class CffuFactory {
 
     /**
      * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or
-     * timed-out work.
+     * timed-out work, using the supplied executor.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -268,7 +270,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list.
+     * Runs all given suppliers concurrently and returns their results as a list, using the default executor.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -279,7 +281,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list.
+     * Runs all given suppliers concurrently and returns their results as a list, using the supplied executor.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -291,7 +293,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that succeeds.
+     * Runs all given suppliers concurrently and returns the first result that succeeds,
+     * using the default executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -302,7 +305,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that succeeds.
+     * Runs all given suppliers concurrently and returns the first result that succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -313,7 +317,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that completes.
+     * Runs all given suppliers concurrently and returns the first result that completes,
+     * using the default executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -324,7 +329,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that completes.
+     * Runs all given suppliers concurrently and returns the first result that completes,
+     * using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -335,7 +341,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, failing fast if any one fails.
+     * Runs all given actions concurrently, failing fast if any one fails, using the default executor.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -345,7 +351,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, failing fast if any one fails.
+     * Runs all given actions concurrently, failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -355,7 +361,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, waiting for all of them to complete.
+     * Runs all given actions concurrently, waiting for all of them to complete, using the default executor.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -365,7 +371,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, waiting for all of them to complete.
+     * Runs all given actions concurrently, waiting for all of them to complete, using the supplied executor.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -375,7 +381,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds,
+     * using the default executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -385,7 +392,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -395,7 +403,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one completes.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes,
+     * using the default executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -405,7 +414,8 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one completes.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes,
+     * using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -415,7 +425,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}), using the default executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -429,7 +439,7 @@ public final class CffuFactory {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}), using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1339,7 +1349,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * failing fast if any application fails.
+         * failing fast if any application fails, using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
          * result computation.
@@ -1352,7 +1362,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * failing fast if any application fails.
+         * failing fast if any application fails, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
          * result computation.
@@ -1365,7 +1375,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * tolerating failures.
+         * tolerating failures, using the default executor.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1377,7 +1387,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * tolerating failures.
+         * tolerating failures, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1389,7 +1399,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * tolerating failed or timed-out work.
+         * tolerating failed or timed-out work, using the default executor.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1402,7 +1412,7 @@ public final class CffuFactory {
 
         /**
          * Applies the given function to every element concurrently and returns the results as a list,
-         * tolerating failed or timed-out work.
+         * tolerating failed or timed-out work, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -1414,7 +1424,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently and returns the results as a list.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1425,7 +1436,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently and returns the results as a list.
+         * Applies the given function to every element concurrently and returns the results as a list,
+         * using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1436,7 +1448,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently, returning the first result that succeeds.
+         * Applies the given function to every element concurrently and returns the first result that succeeds,
+         * using the default executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1447,7 +1460,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently, returning the first result that succeeds.
+         * Applies the given function to every element concurrently and returns the first result that succeeds,
+         * using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1458,7 +1472,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently, returning the first result that completes.
+         * Applies the given function to every element concurrently and returns the first result that completes,
+         * using the default executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1469,7 +1484,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Applies the given function to every element concurrently, returning the first result that completes.
+         * Applies the given function to every element concurrently and returns the first result that completes,
+         * using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1480,7 +1496,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Runs the given action on every element concurrently, failing fast if any one fails.
+         * Runs the given action on every element concurrently, failing fast if any one fails,
+         * using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -1491,7 +1508,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Runs the given action on every element concurrently, failing fast if any one fails.
+         * Runs the given action on every element concurrently, failing fast if any one fails,
+         * using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -1502,7 +1520,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Runs the given action on every element concurrently, waiting for all of them to complete.
+         * Runs the given action on every element concurrently, waiting for all of them to complete,
+         * using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1513,7 +1532,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Runs the given action on every element concurrently, waiting for all of them to complete.
+         * Runs the given action on every element concurrently, waiting for all of them to complete,
+         * using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -1525,7 +1545,7 @@ public final class CffuFactory {
 
         /**
          * Runs the given action on every element concurrently,
-         * completing the returned stage when the first one succeeds.
+         * completing the returned stage when the first one succeeds, using the default executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1537,7 +1557,7 @@ public final class CffuFactory {
 
         /**
          * Runs the given action on every element concurrently,
-         * completing the returned stage when the first one succeeds.
+         * completing the returned stage when the first one succeeds, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -1549,7 +1569,7 @@ public final class CffuFactory {
 
         /**
          * Runs the given action on every element concurrently,
-         * completing the returned stage when the first one completes.
+         * completing the returned stage when the first one completes, using the default executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1561,7 +1581,7 @@ public final class CffuFactory {
 
         /**
          * Runs the given action on every element concurrently,
-         * completing the returned stage when the first one completes.
+         * completing the returned stage when the first one completes, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -1572,7 +1592,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Processes multiple input elements in parallel and forgets (returns {@code void}).
+         * Processes multiple input elements in parallel and forgets (returns {@code void}),
+         * using the default executor.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          * <p>
@@ -1587,7 +1608,8 @@ public final class CffuFactory {
         }
 
         /**
-         * Processes multiple input elements in parallel and forgets (returns {@code void}).
+         * Processes multiple input elements in parallel and forgets (returns {@code void}),
+         * using the supplied executor.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          * <p>

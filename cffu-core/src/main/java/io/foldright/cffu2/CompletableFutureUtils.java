@@ -63,7 +63,8 @@ public final class CompletableFutureUtils {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Runs the action asynchronously and forgets (returns {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}),
+     * using the default executor of CompletableFuture.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -75,7 +76,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously and forgets (returns {@code void}).
+     * Runs the action asynchronously and forgets (returns {@code void}), using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -99,7 +100,8 @@ public final class CompletableFutureUtils {
     ////////////////////////////////////////////////////////////
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails.
+     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -110,7 +112,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails.
+     * Runs all given suppliers concurrently and returns their results as a list, failing fast if any supplier fails,
+     * using the supplied executor.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -128,7 +131,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -140,7 +144,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failures,
+     * using the supplied executor.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -157,7 +162,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -170,7 +176,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work.
+     * Runs all given suppliers concurrently and returns their results as a list, tolerating failed or timed-out work,
+     * using the supplied executor.
      * <p>
      * See the {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[]) mostSuccessResultsOf}
      * documentation for the rules of result computation.
@@ -190,7 +197,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list.
+     * Runs all given suppliers concurrently and returns their results as a list,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -201,7 +209,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently and returns their results as a list.
+     * Runs all given suppliers concurrently and returns their results as a list, using the supplied executor.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -218,7 +226,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that succeeds.
+     * Runs all given suppliers concurrently and returns the first result that succeeds,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -229,7 +238,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that succeeds.
+     * Runs all given suppliers concurrently and returns the first result that succeeds, using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -247,7 +256,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that completes.
+     * Runs all given suppliers concurrently and returns the first result that completes,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -258,7 +268,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given suppliers concurrently, returning the first result that completes.
+     * Runs all given suppliers concurrently and returns the first result that completes, using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -279,7 +289,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, failing fast if any one fails.
+     * Runs all given actions concurrently, failing fast if any one fails, using the default executor of CompletableFuture.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -289,7 +299,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, failing fast if any one fails.
+     * Runs all given actions concurrently, failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -305,7 +315,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, waiting for all of them to complete.
+     * Runs all given actions concurrently, waiting for all of them to complete,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -315,7 +326,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, waiting for all of them to complete.
+     * Runs all given actions concurrently, waiting for all of them to complete, using the supplied executor.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -331,7 +342,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -341,7 +353,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one succeeds.
+     * Runs all given actions concurrently, completing the returned stage when the first one succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -357,7 +370,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one completes.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -367,7 +381,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions concurrently, completing the returned stage when the first one completes.
+     * Runs all given actions concurrently, completing the returned stage when the first one completes,
+     * using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -383,7 +398,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}),
+     * using the default executor of CompletableFuture.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -397,7 +413,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets (returns {@code void}).
+     * Runs all input actions asynchronously and forgets (returns {@code void}), using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1090,7 +1106,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by the given action and forgets the outcome.
+     * Consumes the value of cfThis asynchronously by the given action and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1148,7 +1165,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs the action asynchronously when cfThis completes normally and forgets the outcome.
+     * Runs the action asynchronously when cfThis completes normally and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -1193,7 +1211,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Applies all given functions to the value of cfThis concurrently and returns their results as a list,
-     * failing fast if any application fails.
+     * failing fast if any application fails, using the supplied executor.
      * <p>
      * See the {@link #allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1229,7 +1247,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
-     * tolerating failures.
+     * tolerating failures, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -1242,7 +1260,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
-     * tolerating failures.
+     * tolerating failures, using the supplied executor.
      * <p>
      * See the {@link #allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      * <p>
@@ -1276,7 +1294,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
-     * tolerating failed or timed-out work.
+     * tolerating failed or timed-out work, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #mostSuccessResultsOf(Object, long, TimeUnit, CompletionStage[])
      * mostSuccessResultsOf} documentation for the rules of result computation.
@@ -1291,7 +1309,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
-     * tolerating failed or timed-out work.
+     * tolerating failed or timed-out work, using the supplied executor.
      * <p>
      * See the {@link #mostSuccessResultsOf(Executor, Object, long, TimeUnit, CompletionStage[])
      * mostSuccessResultsOf} documentation for the rules of result computation.
@@ -1321,7 +1339,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently and returns the results as a list.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -1333,7 +1352,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently and returns the results as a list.
+     * Applies all given functions to the value of cfThis concurrently and returns the results as a list,
+     * using the supplied executor.
      * <p>
      * See the {@link #allResultsOf allResultsOf} documentation for the rules of result computation.
      * <p>
@@ -1365,7 +1385,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently, returning the first result that succeeds.
+     * Applies all given functions to the value of cfThis concurrently and returns the first result that succeeds,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1377,7 +1398,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently, returning the first result that succeeds.
+     * Applies all given functions to the value of cfThis concurrently and returns the first result that succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1409,7 +1431,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently, returning the first result that completes.
+     * Applies all given functions to the value of cfThis concurrently and returns the first result that completes,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1421,7 +1444,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Applies all given functions to the value of cfThis concurrently, returning the first result that completes.
+     * Applies all given functions to the value of cfThis concurrently and returns the first result that completes,
+     * using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1458,7 +1482,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails.
+     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1475,7 +1500,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails.
+     * Runs all given actions on the value of cfThis concurrently, failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      * <p>
@@ -1507,7 +1532,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete.
+     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -1524,7 +1550,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete.
+     * Runs all given actions on the value of cfThis concurrently, waiting for all of them to complete,
+     * using the supplied executor.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      * <p>
@@ -1556,8 +1583,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently,
-     * completing the returned stage when the first one succeeds.
+     * Runs all given actions on the value of cfThis concurrently, completing the returned stage
+     * when the first one succeeds, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1574,8 +1601,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently,
-     * completing the returned stage when the first one succeeds.
+     * Runs all given actions on the value of cfThis concurrently, completing the returned stage
+     * when the first one succeeds, using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      * <p>
@@ -1607,8 +1634,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently,
-     * completing the returned stage when the first one completes.
+     * Runs all given actions on the value of cfThis concurrently, completing the returned stage
+     * when the first one completes, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1625,8 +1652,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions on the value of cfThis concurrently,
-     * completing the returned stage when the first one completes.
+     * Runs all given actions on the value of cfThis concurrently, completing the returned stage
+     * when the first one completes, using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      * <p>
@@ -1658,7 +1685,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome.
+     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome,
+     * using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1683,7 +1711,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome.
+     * Consumes the value of cfThis asynchronously by all input actions and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1727,7 +1755,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, failing fast if any one fails.
+     * Runs all given actions after cfThis completes normally, failing fast if any one fails,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -1737,7 +1766,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, failing fast if any one fails.
+     * Runs all given actions after cfThis completes normally, failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link #allFailFastOf allFailFastOf} documentation for the rules of result computation.
      */
@@ -1763,7 +1792,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, waiting for all of them to complete.
+     * Runs all given actions after cfThis completes normally, waiting for all of them to complete,
+     * using the default executor of parameter cfThis.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -1773,7 +1803,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, waiting for all of them to complete.
+     * Runs all given actions after cfThis completes normally, waiting for all of them to complete, using the supplied executor.
      * <p>
      * See the {@link #allOf allOf} documentation for the rules of result computation.
      */
@@ -1799,7 +1829,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one succeeds.
+     * Runs all given actions after cfThis completes normally, completing the returned stage
+     * when the first one succeeds, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1809,7 +1840,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one succeeds.
+     * Runs all given actions after cfThis completes normally, completing the returned stage
+     * when the first one succeeds, using the supplied executor.
      * <p>
      * See the {@link #anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -1835,7 +1867,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one completes.
+     * Runs all given actions after cfThis completes normally, completing the returned stage
+     * when the first one completes, using the default executor of parameter cfThis.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1845,7 +1878,8 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all given actions after cfThis completes normally, completing the returned stage when the first one completes.
+     * Runs all given actions after cfThis completes normally, completing the returned stage
+     * when the first one completes, using the supplied executor.
      * <p>
      * See the {@link #anyOf anyOf} documentation for the rules of result computation.
      */
@@ -1871,7 +1905,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets the outcome.
+     * Runs all input actions asynchronously and forgets the outcome, using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -1888,7 +1922,7 @@ public final class CompletableFutureUtils {
     }
 
     /**
-     * Runs all input actions asynchronously and forgets the outcome.
+     * Runs all input actions asynchronously and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -2125,7 +2159,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the values of cfThis and the other stage asynchronously when both complete normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2239,7 +2273,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when cfThis and the other stage both complete normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2444,7 +2478,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Consumes the value of cfThis or the other stage asynchronously when either completes normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2555,7 +2589,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Runs the action asynchronously when either cfThis or the other stage completes normally,
-     * and forgets the outcome.
+     * and forgets the outcome, using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exception
      * from the action and will not observe a completion event of the action ("fire-and-forget").
      *
@@ -2618,7 +2652,7 @@ public final class CompletableFutureUtils {
     /**
      * Returns a new CompletableFuture that, when the given stage completes exceptionally with the given exceptionType,
      * is executed with the exception from the given stage({@code argument cfThis}) as the argument to the supplied
-     * function, using the default executor of parameter the given stage.
+     * function, using the default executor of parameter cfThis.
      * Otherwise, the returned stage contains the same result as the given stage.
      * <p>
      * <strong>"The exception from the given stage({@code argument cfThis})"</strong> means the cause of
@@ -2644,7 +2678,7 @@ public final class CompletableFutureUtils {
     /**
      * Returns a new CompletableFuture that, when the given stage completes exceptionally with the given exceptionType,
      * is executed with the exception from the given stage({@code argument cfThis}) as the argument to the supplied
-     * function, using the supplied Executor. Otherwise, the returned stage contains the same result as the given stage.
+     * function, using the supplied executor. Otherwise, the returned stage contains the same result as the given stage.
      * <p>
      * <strong>"The exception from the given stage({@code argument cfThis})"</strong> means the cause of
      * the {@link ExecutionException} thrown by {@code get()} or, if {@code get()} throws a different kind
@@ -2699,7 +2733,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Returns a new CompletableFuture that, when the given stage completes exceptionally, is executed with the given
-     * stage's exception as the argument to the supplied function, using the supplied Executor. Otherwise,
+     * stage's exception as the argument to the supplied function, using the supplied executor. Otherwise,
      * if the given stage completes normally, then the returned stage also completes normally with the same value.
      * <p>
      * Just as catching {@code Throwable} is not best practice in general, this method handles the {@code Throwable};
@@ -3019,7 +3053,7 @@ public final class CompletableFutureUtils {
     /**
      * Returns a new CompletionStage that, when the given stage completes exceptionally with the given exceptionType, is composed
      * using the results of the supplied function applied to the exception from the given stage({@code argument cfThis}),
-     * using the default executor of parameter the given stage.
+     * using the default executor of parameter cfThis.
      * <p>
      * <strong>"The exception from the given stage({@code argument cfThis})"</strong> means the cause of
      * the {@link ExecutionException} thrown by {@code get()} or, if {@code get()} throws a different kind
@@ -3044,7 +3078,7 @@ public final class CompletableFutureUtils {
     /**
      * Returns a new CompletionStage that, when the given stage completes exceptionally with the given exceptionType, is composed
      * using the results of the supplied function applied to the exception from the given stage({@code argument cfThis}),
-     * using the supplied Executor.
+     * using the supplied executor.
      * <p>
      * <strong>"The exception from the given stage({@code argument cfThis})"</strong> means the cause of
      * the {@link ExecutionException} thrown by {@code get()} or, if {@code get()} throws a different kind
@@ -3127,7 +3161,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Returns a new CompletableFuture that, when given CompletableFuture completes exceptionally, is composed using
-     * the results of the supplied function applied to the given stage's exception, using the supplied Executor.
+     * the results of the supplied function applied to the given stage's exception, using the supplied executor.
      * <p>
      * Just as catching {@code Throwable} is not best practice in general, this method handles the {@code Throwable};
      * <strong>Strongly recommend</strong> using {@link #catchingComposeAsync(CompletionStage, Class, Function, Executor)}
@@ -3508,7 +3542,7 @@ public final class CompletableFutureUtils {
 
     /**
      * Completes given CompletableFuture with the result of the given Supplier function invoked
-     * from an asynchronous task using the given executor.
+     * from an asynchronous task using the supplied executor.
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
      * @param executor the executor to use for asynchronous execution
@@ -3552,7 +3586,7 @@ public final class CompletableFutureUtils {
 
     /**
      * If not already completed, completes given CompletableFuture with the exception result
-     * of the given Supplier function invoked from an asynchronous task using the given executor.
+     * of the given Supplier function invoked from an asynchronous task using the supplied executor.
      *
      * @param supplier a function returning the value to be used to complete the given CompletableFuture
      * @param executor the executor to use for asynchronous execution

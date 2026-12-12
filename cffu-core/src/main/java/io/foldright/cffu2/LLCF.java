@@ -368,7 +368,7 @@ public final class LLCF {
      * <li>"default execution",
      * <li>default "asynchronous execution" (using methods with suffix async
      * that employ the stage's default asynchronous execution facility),
-     * <li>or custom "asynchronous execution" (via a supplied Executor).
+     * <li>or custom "asynchronous execution" (via a supplied {@link Executor}).
      * </ul>
      * <cite>— the Javadoc of {@link CompletionStage}</cite>
      * </blockquote>
@@ -376,7 +376,7 @@ public final class LLCF {
      * This {@code relayAsync0} method introduces the fourth way "relay async"
      * to arrange execution of a new stage's computations:
      * <ul>
-     * <li>If input cf is COMPLETED when computations execute, use "asynchronous execution" way (via supplied Executor);
+     * <li>If input cf is COMPLETED when computations execute, use "asynchronous execution" way (via the supplied executor);
      * Guarantee that a new stage's computations won't block the sequential codes of caller.
      * <li>Otherwise, use the "default execution" way; Save one thread switching.
      * </ul>

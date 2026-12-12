@@ -100,7 +100,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of this MCffu concurrently and returns the results
-         * as a list, failing fast if any application fails.
+         * as a list, failing fast if any application fails, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of
          * result computation.
@@ -112,7 +112,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list, tolerating failures.
+         * results as a list, tolerating failures, using the default executor.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -123,7 +123,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list, tolerating failures.
+         * results as a list, tolerating failures, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -134,7 +134,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list, tolerating failed or timed-out work.
+         * results as a list, tolerating failed or timed-out work, using the default executor.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -146,7 +146,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list, tolerating failed or timed-out work.
+         * results as a list, tolerating failed or timed-out work, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
          */
@@ -159,7 +159,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list.
+         * results as a list, using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -170,7 +170,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Applies the given function to every element of the result of cfThis concurrently and returns the
-         * results as a list.
+         * results as a list, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -180,8 +180,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Applies the given function to every element of the result of cfThis concurrently, returning the
-         * first result that succeeds.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * first result that succeeds, using the default executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -191,8 +191,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Applies the given function to every element of the result of cfThis concurrently, returning the
-         * first result that succeeds.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * first result that succeeds, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -202,8 +202,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Applies the given function to every element of the result of cfThis concurrently, returning the
-         * first result that completes.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * first result that completes, using the default executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -213,8 +213,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Applies the given function to every element of the result of cfThis concurrently, returning the
-         * first result that completes.
+         * Applies the given function to every element of the result of cfThis concurrently and returns the
+         * first result that completes, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -225,7 +225,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
-         * fails.
+         * fails, using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -236,7 +236,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
-         * fails.
+         * fails, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
          */
@@ -247,7 +247,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
-         * to complete.
+         * to complete, using the default executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -258,7 +258,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
-         * to complete.
+         * to complete, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#allResultsOf allResultsOf} documentation for the rules of result computation.
          */
@@ -269,7 +269,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-         * stage when the first one succeeds.
+         * stage when the first one succeeds, using the default executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -280,7 +280,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-         * stage when the first one succeeds.
+         * stage when the first one succeeds, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anySuccessOf anySuccessOf} documentation for the rules of result computation.
          */
@@ -291,7 +291,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-         * stage when the first one completes.
+         * stage when the first one completes, using the default executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -302,7 +302,7 @@ public final class MCffu<E, T extends Iterable<? extends E>>
 
         /**
          * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-         * stage when the first one completes.
+         * stage when the first one completes, using the supplied executor.
          * <p>
          * See the {@link CffuFactory#anyOf anyOf} documentation for the rules of result computation.
          */
@@ -312,7 +312,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
+         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome,
+         * using the default executor.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          * <p>
@@ -326,7 +327,8 @@ public final class MCffu<E, T extends Iterable<? extends E>>
         }
 
         /**
-         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
+         * Processes elements from the result of parameter cfThis in parallel and forgets the outcome,
+         * using the supplied executor.
          * This method explicitly indicates that the caller will not care about any exceptions
          * from actions and will not wait for the computations to complete ("fire-and-forget").
          * <p>

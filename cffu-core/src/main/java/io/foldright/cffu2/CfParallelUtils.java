@@ -57,7 +57,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * failing fast if any application fails.
+     * failing fast if any application fails, using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
      * the rules of result computation.
@@ -70,7 +70,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * failing fast if any application fails.
+     * failing fast if any application fails, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
      * the rules of result computation.
@@ -95,7 +95,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * tolerating failures.
+     * tolerating failures, using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -107,7 +107,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * tolerating failures.
+     * tolerating failures, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -131,7 +131,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * tolerating failed or timed-out work.
+     * tolerating failed or timed-out work, using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -144,7 +144,7 @@ public final class CfParallelUtils {
 
     /**
      * Applies the given function to every element concurrently and returns the results as a list,
-     * tolerating failed or timed-out work.
+     * tolerating failed or timed-out work, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -169,7 +169,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently and returns the results as a list.
+     * Applies the given function to every element concurrently and returns the results as a list,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -180,7 +181,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently and returns the results as a list.
+     * Applies the given function to every element concurrently and returns the results as a list, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -203,7 +204,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently, returning the first result that succeeds.
+     * Applies the given function to every element concurrently and returns the first result that succeeds,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -214,7 +216,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently, returning the first result that succeeds.
+     * Applies the given function to every element concurrently and returns the first result that succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -237,7 +240,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently, returning the first result that completes.
+     * Applies the given function to every element concurrently and returns the first result that completes,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -248,7 +252,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element concurrently, returning the first result that completes.
+     * Applies the given function to every element concurrently and returns the first result that completes,
+     * using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -277,7 +282,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, failing fast if any one fails.
+     * Runs the given action on every element concurrently, failing fast if any one fails,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -288,7 +294,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, failing fast if any one fails.
+     * Runs the given action on every element concurrently, failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -311,7 +317,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, waiting for all of them to complete.
+     * Runs the given action on every element concurrently, waiting for all of them to complete,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -322,7 +329,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, waiting for all of them to complete.
+     * Runs the given action on every element concurrently, waiting for all of them to complete, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -345,7 +352,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -356,7 +364,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one succeeds,
+     * using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -379,7 +388,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, completing the returned stage when the first one completes.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one completes,
+     * using the default executor of CompletableFuture.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -390,7 +400,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element concurrently, completing the returned stage when the first one completes.
+     * Runs the given action on every element concurrently, completing the returned stage when the first one completes,
+     * using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -413,7 +424,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes multiple input elements in parallel and forgets (returns {@code void}).
+     * Processes multiple input elements in parallel and forgets (returns {@code void}),
+     * using the default executor of CompletableFuture.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -428,7 +440,7 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes multiple input elements in parallel and forgets (returns {@code void}).
+     * Processes multiple input elements in parallel and forgets (returns {@code void}), using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -467,9 +479,8 @@ public final class CfParallelUtils {
     ////////////////////////////////////////////////////////////////////////////////
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns
-     * the results as a list, failing fast if any application fails,
-     * using the default executor of parameter cfThis.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, failing fast if any application fails, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
      * the rules of result computation.
@@ -481,8 +492,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns
-     * the results as a list, failing fast if any application fails.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, failing fast if any application fails, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for
      * the rules of result computation.
@@ -498,8 +509,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list, tolerating failures.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, tolerating failures, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -511,8 +522,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list, tolerating failures.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, tolerating failures, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allSuccessResultsOf allSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -529,8 +540,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list, tolerating failed or timed-out work.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, tolerating failed or timed-out work, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -542,8 +553,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list, tolerating failed or timed-out work.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, tolerating failed or timed-out work, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#mostSuccessResultsOf mostSuccessResultsOf} documentation for the rules of result computation.
      */
@@ -561,8 +572,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -573,8 +584,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently and returns the
-     * results as a list.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the results
+     * as a list, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsOf allResultsOf} documentation for the rules of result computation.
      */
@@ -589,8 +600,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently, returning the
-     * first result that succeeds.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * first result that succeeds, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -601,8 +612,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently, returning the
-     * first result that succeeds.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * first result that succeeds, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -617,8 +628,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently, returning the
-     * first result that completes.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * first result that completes, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -629,8 +640,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Applies the given function to every element of the result of cfThis concurrently, returning the
-     * first result that completes.
+     * Applies the given function to every element of the result of cfThis concurrently and returns the
+     * first result that completes, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -645,8 +656,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
-     * fails.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * failing fast if any one fails, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -657,8 +668,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, failing fast if any one
-     * fails.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * failing fast if any one fails, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation for the rules of result computation.
      */
@@ -674,8 +685,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
-     * to complete.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * waiting for all of them to complete, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -686,8 +697,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, waiting for all of them
-     * to complete.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * waiting for all of them to complete, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#allOf allOf} documentation for the rules of result computation.
      */
@@ -702,8 +713,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-     * stage when the first one succeeds.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * completing the returned stage when the first one succeeds, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -714,8 +725,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-     * stage when the first one succeeds.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * completing the returned stage when the first one succeeds, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anySuccessOf anySuccessOf} documentation for the rules of result computation.
      */
@@ -731,8 +742,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-     * stage when the first one completes.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * completing the returned stage when the first one completes, using the default executor of parameter cfThis.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -743,8 +754,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Runs the given action on every element of the result of cfThis concurrently, completing the returned
-     * stage when the first one completes.
+     * Runs the given action on every element of the result of cfThis concurrently,
+     * completing the returned stage when the first one completes, using the supplied executor.
      * <p>
      * See the {@link CompletableFutureUtils#anyOf anyOf} documentation for the rules of result computation.
      */
@@ -759,7 +770,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
+     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome,
+     * using the default executor of parameter cfThis.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>
@@ -775,7 +787,8 @@ public final class CfParallelUtils {
     }
 
     /**
-     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome.
+     * Processes elements from the result of parameter cfThis in parallel and forgets the outcome,
+     * using the supplied executor.
      * This method explicitly indicates that the caller will not care about any exceptions
      * from actions and will not wait for the computations to complete ("fire-and-forget").
      * <p>

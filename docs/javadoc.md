@@ -56,15 +56,65 @@ sentence carried the implementation. Do not restore them.
 When the name does not imply when the action runs or which executor it uses, that clause belongs in
 the summary sentence, not in a third paragraph.
 
+### The result and the policy
+
+The summary sentence uses two verb forms, for two facts.
+
+- What the caller receives, or deliberately does not receive, is a finite verb coordinated with
+  `and`: `and returns the results as a list`, `and returns the first result that succeeds`,
+  `and returns the first result that completes`, `and forgets`. `and forgets` follows the
+  [`*AndForget`](#andforget) section, including `and forgets (returns {@code void})` when the method
+  returns `void`.
+- How the run completes is a present participle after a comma: `, failing fast`, `, tolerating`,
+  `, waiting`, `, completing the returned stage`. The participle is a circumstance of the run.
+  `and fails` would say the method itself fails.
+
+An Accept method returns no value, so it has no `and returns`. The participle is its second clause.
+
+Order: the action, then `and returns` or `and forgets` when there is one, then the policy participle,
+then [the executor clause](#the-executor-clause).
+
+`, returning` names the result with the participle used for the policy. Write `and returns`.
+
+### The executor clause
+
+The summary sentence **must** name the executor that runs the caller's action. The clause goes at
+the end of that sentence. Compound methods carry no `@param` tags, so this sentence is where the
+reader sees which overload runs where.
+
+| Overload | Static `then*Async`, `thenM*Async`, `thenPar*Async` (stage parameter `cfThis`) | Fluent method (`BaseCffu`, `MCffu`, `CffuFactory`) | Static `m*`, `par*`, `runAsyncAndForget` (no caller stage) |
+| --- | --- | --- | --- |
+| no `Executor` parameter | `using the default executor of parameter cfThis` | `using the default executor`, or `using {@link #defaultExecutor()}` | `using the default executor of CompletableFuture` |
+| with an `Executor` parameter | `using the supplied executor` | `using the supplied executor` | `using the supplied executor` |
+
+A non-async `then*` method (`thenCombineFailFast`, `thenRunAndForget`, `thenAcceptAndForget`) runs
+on the completing thread and carries no executor clause.
+
+A summary sentence that already names the executor is complete. One clause is enough.
+That name is `the supplied executor`, in this clause and wherever else the sentence names that
+parameter (`executor wrapper of the supplied executor`). Lower case: it is the parameter, the same
+noun as `@param executor`. `Executor` is the type name, for a sentence that links the type.
+`the supplied Executor` and `the given executor` name this same fact in the JDK
+`CompletionStage` and `CompletableFuture` Javadoc. This library uses one spelling.
+A quotation of that Javadoc keeps the JDK's words.
+
+`executorWhenTimeout` is a different parameter. The timeout hand-over paragraph names that executor.
+That paragraph stays where it is. See [timeout-handover-rejection.md](timeout-handover-rejection.md).
+
+Container aliases (`Iterable variant of`, `Tuple variant of`) carry the reference and nothing else.
+The referenced method states the executor.
+
 ```java
 /**
- * Applies the given function to every element concurrently and returns the results as a list,
- * failing fast if any application fails.
+ * Applies all given functions to the value of cfThis concurrently and returns their results as a list,
+ * failing fast if any application fails, using the default executor of parameter cfThis.
  * <p>
  * See the {@link CompletableFutureUtils#allResultsFailFastOf allResultsFailFastOf} documentation
  * for the rules of result computation.
  */
 ```
+
+The overload that takes an `Executor` ends that sentence with `using the supplied executor`.
 
 Do not write implementation verbs in the summary: `wraps input suppliers to CompletableFuture by
 supplyAsync`, `wrapping each element's function computation into`, `by runAsync(Runnable)`. They say
@@ -84,12 +134,9 @@ avoid, so a compound method carries none of them:
   a tag to some of them: a partial set reads as though the other methods cannot throw or have a
   different contract, which is worse than a uniform absence.
 - **No statement of result order.** `same order as the input` belongs to the `*Of` contract.
-- **No statement of which pool a `par*` method uses when the `Executor` is omitted.** The class
-  Javadoc of `CfParallelUtils` and the `*Ops` classes is the place for pool choice.
-
-`then*` and `thenPar*` methods are the one exception for the executor: writing `using the default
-executor of the caller stage` is allowed, because the caller cannot infer it from the name and it
-describes behavior rather than construction.
+- **No second name for the executor.** [The executor clause](#the-executor-clause) is the statement.
+  The summary sentence must not also name `ForkJoinPool.commonPool()`, `ASYNC_POOL`, or a screen
+  wrapper. Those describe construction. `executorWhenTimeout` stays in the hand-over paragraph.
 
 ### The container aliases: `IterableOps`, `TupleOps`, `CfIterableUtils`, and `CfTupleUtils`
 
@@ -120,7 +167,8 @@ failing case is fine only for the trigger, never for the result.
 
 Four statements, in this order:
 
-1. **What runs, and what is not returned.** The trigger, then the action.
+1. **What runs, and what is not returned.** The trigger, then the action. This sentence also carries
+   [the executor clause](#the-executor-clause).
 2. **What "forget" drops.** When the method returns `void`, keep the parenthetical
    `and forgets (returns {@code void})`. When it returns the caller's stage, **must not** claim
    `returns {@code void}`: the method returns that stage. State that the action's own result and
@@ -146,12 +194,15 @@ strength of `must` / `should` / `may` / `will` are set by
 
 1. **Place the method.** Its shape follows from its row in
    [api-method-classification.md](api-method-classification.md).
-2. **Write the summary sentence.** Function, not construction. Add the trigger or executor clause if
-   the name does not carry it.
+2. **Write the summary sentence.** Function, not construction. What comes back is `and returns` or
+   `and forgets`. The completion policy is a participle (`, failing`, `, tolerating`, `, waiting`,
+   `, completing`). See [The result and the policy](#the-result-and-the-policy). The sentence must
+   name the executor that runs the action, in the words of [The executor clause](#the-executor-clause).
+   Add the trigger clause when the name does not carry it.
 3. **Add the pointer.** Exactly one `{@link}` to the owning policy method, with no `Shortcut to
    method` prefix.
-4. **Remove what a compound method must not document.** No `@param`, no order, no pool choice. On
-   `par*` and `thenPar*`, nothing but `@since` remains.
+4. **Remove what a compound method must not document.** No `@param`, no order. The executor clause
+   in the summary sentence stays. On `par*` and `thenPar*`, nothing but `@since` remains.
 5. **For `*AndForget`, check the return type** before writing the void parenthetical, state where the
    exception is reported, and add the cost sentence only if the method really allocates less.
 6. **Type parameters** follow [wording.md](wording.md#javadoc-tag-texts-and-links).

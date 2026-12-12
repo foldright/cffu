@@ -4,6 +4,7 @@ import io.foldright.cffu2.LLCF;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ForkJoinPool;
 
 import static io.foldright.test_utils.TestUtils.sleep;
@@ -18,7 +19,7 @@ import static io.foldright.test_utils.TestUtils.sleep;
  * <li>"default execution",
  * <li>default "asynchronous execution" (using methods with suffix async
  * that employ the stage's default asynchronous execution facility),
- * <li>or custom "asynchronous execution" (via a supplied Executor).
+ * <li>or custom "asynchronous execution" (via a supplied {@link Executor}).
  * </ul>
  * <cite>— the Javadoc of {@link CompletionStage}</cite>
  * </blockquote>
@@ -67,7 +68,7 @@ public class RelayAsyncDescriptionAndExample {
         // ================================================================================
         //
         // - if input cf is COMPLETED when create a continuation stage,
-        //   use "asynchronous execution" way (via supplied Executor), won't block sequential code of caller ✅
+        //   use "asynchronous execution" way (via the supplied executor), won't block sequential code of caller ✅
         // - otherwise, use "default execution" way, save one thread switching ✅
         //
         // Let's call this way as "relay async".
@@ -75,7 +76,7 @@ public class RelayAsyncDescriptionAndExample {
         LLCF.relayAsync0(cf, f -> f.thenApply(s -> {
             // a simulating long-running computation...
             sleep(1000);
-            // if input cf is COMPLETED when create a continuation stage (calling `thenApply`), executes via supplied executor
+            // if input cf is COMPLETED when create a continuation stage (calling `thenApply`), executes via the supplied executor
             // if input cf is INCOMPLETE when create a continuation stage (calling `thenApply`), use "default execution" way
 
             return s + s;
