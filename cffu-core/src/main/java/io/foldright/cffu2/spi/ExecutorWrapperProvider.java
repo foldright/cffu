@@ -19,7 +19,7 @@ import java.util.concurrent.Executor;
 @FunctionalInterface
 public interface ExecutorWrapperProvider {
     /**
-     * Returns the executor wrapper of the given executor.
+     * Returns the executor wrapper of the supplied executor.
      */
     @NonNull
     Executor wrap(@NonNull Executor executor);
