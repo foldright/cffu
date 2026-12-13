@@ -7,7 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import static java.util.concurrent.CompletableFuture.completedFuture;
 
 
-@SuppressWarnings("Convert2MethodRef")
+@SuppressWarnings({"Convert2MethodRef", "ResultOfMethodCallIgnored"})
 public class LambdaCompilationErrorSolutionOfMultipleActionsMethodsDemo {
     private static final CompletableFuture<Integer> cf = completedFuture(42);
 

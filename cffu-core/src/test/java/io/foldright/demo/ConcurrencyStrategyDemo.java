@@ -19,7 +19,7 @@ import static io.foldright.cffu2.CompletableFutureUtils.mostSuccessResultsOf;
  * @see AllFastFailDemo
  * @see AnySuccessDemo
  */
-@SuppressWarnings({"ThrowablePrintedToSystemOut", "SameParameterValue"})
+@SuppressWarnings("SameParameterValue")
 public class ConcurrencyStrategyDemo {
     private static final ExecutorService myBizExecutor = Executors.newCachedThreadPool();
     private static final CffuFactory cffuFactory = CffuFactory.builder(myBizExecutor).build();

@@ -1,5 +1,3 @@
-@file:Suppress("BlockingMethodInNonBlockingContext")
-
 package io.foldright.cffu2
 
 import io.foldright.cffu2.CfTupleUtils.mostSuccessTupleOf

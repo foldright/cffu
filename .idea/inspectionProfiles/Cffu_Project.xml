@@ -13,5 +13,8 @@
 		<inspection_tool class="TestOnlyProblems" enabled="true" level="WARNING" enabled_by_default="true">
 			<scope name="Production" level="ERROR" enabled="true" editorAttributes="ERRORS_ATTRIBUTES"/>
 		</inspection_tool>
+		<inspection_tool class="BlockingMethodInNonBlockingContext" enabled="true" level="WARNING" enabled_by_default="true">
+			<scope name="Cffu test code" level="WARNING" enabled="false"/>
+		</inspection_tool>
 	</profile>
 </component>

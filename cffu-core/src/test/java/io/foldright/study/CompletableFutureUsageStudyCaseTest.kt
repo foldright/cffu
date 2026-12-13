@@ -250,7 +250,6 @@ class CompletableFutureUsageStudyCaseTest : FunSpec({
                 "HERE"
             }, testExecutor)
 
-        @Suppress("BlockingMethodInNonBlockingContext")
         f1.get().also {
             mark.get().shouldBeFalse()
             it shouldEndWith "HERE"

@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+	<scope name="Cffu test code" pattern="test:io.foldright..*" />
+</component>
