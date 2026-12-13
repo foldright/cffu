@@ -98,7 +98,7 @@ These cells are empty on both the static side and the fluent side. Each is a rul
 
 ## The timeout executor
 
-On the static side, `mostSuccess*Of` is the only `*Of` group that takes an `Executor`, because it is the only one with a timeout. The parameter is `executorWhenTimeout`. It is used when the timeout fires in `CompletableFuture`'s single delay thread: the completion of the returned stage is handed over to this executor, so the subsequent non-async actions do not run in the delay thread. See `CompletableFutureUtils#cffuOrTimeout`.
+On the static side, `mostSuccess*Of` is the only `*Of` group that takes an `Executor`, because it is the only one with a timeout. The parameter is `executorWhenTimeout`. It is used when the timeout fires in `CompletableFuture`'s single delay thread: on the normal hand-over path, the completion of the returned stage is handed over to this executor, so the subsequent non-async actions do not run in the delay thread. If that executor rejects the hand-over, the returned stage still completes normally with the same list, but in the delay thread, so this rejection path breaks the isolation guarantee to preserve liveness. See [The rejecting executor](#the-rejecting-executor).
 
 | Side | Overloads of `mostSuccess*Of` | Executor used |
 | --- | --- | --- |
@@ -123,7 +123,13 @@ The reasons are the maintainer's. The statement that the default executor adds n
 
 ### The rejecting executor
 
-If the hand-over executor rejects the task, the returned stage is completed exceptionally with the rejection, and the timeout exception is suppressed on it. This is the same for every executor, including an explicit `executorWhenTimeout` on the static side, and for every method built on `cffuOrTimeout` / `cffuCompleteOnTimeout`. The affected paths, the comparison with the JDK, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](timeout-handover-rejection.md).
+If the hand-over executor rejects the task, `LLCF#switchExecutorIfTriggersInCfDelayerThread` completes the hand-over stage exceptionally with the rejection in the delay thread, instead of leaving it incomplete. For `cffuOrTimeout`, the timeout exception is suppressed on that rejection. `cffuCompleteOnTimeout` has no timeout exception to attach. This rejection path breaks the delay-thread isolation guarantee to preserve liveness: subsequent non-async actions that handle the exceptional completion also run in the delay thread.
+
+`cffuOrTimeout`, `cffuCompleteOnTimeout`, and the fluent `orTimeout` / `completeOnTimeout` return that stage, so the caller observes the rejection.
+
+`mostSuccess*Of` does not. It calls `cffuCompleteOnTimeout` and then `handle`, which swallows the rejection and completes normally with the same list or tuple the accepting path returns. That `handle` runs in the delay thread, so the caller-visible stage completes normally there, and subsequent non-async actions also run there. The caller does not observe the rejection.
+
+This holds for every executor choice, including an explicit `executorWhenTimeout` on the static side. The affected paths, the comparison with the JDK, the liveness-versus-isolation trade-off, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](timeout-handover-rejection.md).
 
 ## Known inconsistencies
 

@@ -621,7 +621,9 @@ public class CfParallelDemo {
 - [`CFU#cffuOrTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuOrTimeout(F,long,java.util.concurrent.TimeUnit))
   / [`CFU#cffuCompleteOnTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuCompleteOnTimeout(F,T,long,java.util.concurrent.TimeUnit))
 
-保证业务逻辑不会在`CF`的单线程延迟调度器中执行。
+超时发生时，这些方法会把完成动作移交（hand-over）给 executor 执行。当 executor 接受该移交任务时，这些方法保证业务逻辑不会在`CF`的单线程延迟调度器中执行。
+
+如果 executor 拒绝该移交，这条拒绝路径会**为了保证活性而破坏延迟调度线程隔离保证**：返回的 stage 会在延迟调度线程中以拒绝异常完成，因此处理该异常完成的后续非 async action 也会在该线程执行。这避免了返回的 stage 永久未完成。在拒绝路径上，活性优先于延迟调度线程隔离。详见[超时移交（hand-over）：executor 拒绝](timeout-handover-rejection.md)。
 
 更多说明参见：
 

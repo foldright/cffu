@@ -1805,11 +1805,16 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * <strong>CAUTION:</strong> This method returns a new Cffu instead of this Cffu to avoid the subsequent usage of
      * CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is DIFFERENT from the original CF
-     * method {@link CompletableFuture#orTimeout CompletableFuture#orTimeout} and its backport method {@link #unsafeOrTimeout unsafeOrTimeout}.
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#orTimeout
+     * CompletableFuture#orTimeout} and its backport method {@link #unsafeOrTimeout unsafeOrTimeout}.
      * For more information, see the Javadoc of {@link #unsafeOrTimeout unsafeOrTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If the default executor rejects the hand-over task, the returned Cffu is completed exceptionally
+     * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
+     * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
+     * also run in that thread.
      *
      * @param timeout how long to wait before completing exceptionally with a TimeoutException, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
@@ -1870,12 +1875,16 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * <strong>CAUTION:</strong> This method returns a new Cffu instead of this Cffu to avoid the subsequent usage
      * of CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is DIFFERENT from
-     * the original CF method {@link CompletableFuture#completeOnTimeout CompletableFuture#completeOnTimeout}
-     * and its backport method {@link #unsafeCompleteOnTimeout unsafeCompleteOnTimeout}.
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#completeOnTimeout
+     * CompletableFuture#completeOnTimeout} and its backport method {@link #unsafeCompleteOnTimeout unsafeCompleteOnTimeout}.
      * For more information, see the Javadoc of {@link #unsafeCompleteOnTimeout unsafeCompleteOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If the default executor rejects the hand-over task, the returned Cffu is completed exceptionally
+     * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
+     * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
+     * also run in that thread.
      *
      * @param value   the value to use upon timeout
      * @param timeout how long to wait before completing normally with the given value, in units of {@code unit}

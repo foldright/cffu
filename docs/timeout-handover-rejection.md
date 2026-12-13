@@ -6,11 +6,11 @@ Found by reading the code; not reproduced in cffu before the fix.
 ## Summary
 
 When a timeout fires in `CompletableFuture`'s delay thread, cffu hands the completion of the returned stage over to an executor.
-If that executor rejects the task, the exception is caught and logged at ERROR, and nothing else completes the returned stage.
+If that executor rejects the task, the hand-over cannot complete the returned stage through the executor.
 
-Before the fix, the returned stage could stay incomplete forever.
+Before the fix, the rejection was caught and logged at ERROR, and the returned stage could stay incomplete forever.
 Now it is completed exceptionally with the rejection, the way `CompletableFuture` completes an `*Async` dependent whose executor rejects the task.
-The timeout exception is attached to the rejection as a suppressed exception.
+For `cffuOrTimeout`, the timeout exception is attached to the rejection as a suppressed exception.
 
 ## Where
 
@@ -24,34 +24,80 @@ The timeout exception is attached to the rejection as a suppressed exception.
 
 | Situation | Result of the returned stage |
 | --- | --- |
-| The executor accepts the hand-over task | the timeout result: a `TimeoutException` for `orTimeout`, the given value for `completeOnTimeout` (unchanged) |
-| The executor rejects the hand-over task | completed exceptionally with the rejection; the timeout exception is suppressed on it |
+| The executor accepts the hand-over task | the timeout result: a `TimeoutException` for `cffuOrTimeout`, the given value for `cffuCompleteOnTimeout` (unchanged) |
+| The executor rejects the hand-over task | completed exceptionally with the rejection; for `cffuOrTimeout`, the timeout exception is suppressed on it |
 | The executor accepts the task and silently never runs it | the returned stage can stay incomplete; not detectable without a watchdog, and not handled |
 
 The returned stage completes exactly once even if an executor both submits the task and throws:
 every path goes through `CompletableFuture#complete` / `#completeExceptionally`, an atomic CAS.
 
-When the hand-over is rejected, the subsequent non-async actions still run in the delay thread, because no other thread is available.
-They now observe a failed stage instead of waiting forever.
+The normal hand-over path preserves the delay-thread isolation guarantee: subsequent non-async actions do not run in the delay thread.
+The rejection path deliberately breaks this guarantee to preserve liveness. With only the rejecting executor available, the choices are:
 
-The rejection is delivered through the stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](exception-handling.md).
+- Leave the returned stage incomplete: preserve delay-thread isolation, but lose liveness because callers can wait forever.
+- Complete the returned stage in the delay thread: preserve liveness, but break delay-thread isolation because subsequent non-async actions that handle the exceptional completion also run there.
+
+The implementation chooses liveness over delay-thread isolation on the rejection path. Actions attached to the hand-over stage now observe a failed stage instead of waiting forever.
+The result carried by that completion is a separate choice. See [Why the result is the rejection](#why-the-result-is-the-rejection).
+
+The failed stage is the one returned by `switchExecutorIfTriggersInCfDelayerThread`. `cffuOrTimeout`, `cffuCompleteOnTimeout`, and the fluent `orTimeout` / `completeOnTimeout` return that stage, so the caller observes the rejection.
+
+`mostSuccess*Of` does not return that stage. It calls `cffuCompleteOnTimeout` and then `handle`. The `handle` discards the rejection and reads the inputs with `getSuccessNow`, the same read the accepting path performs, so the caller receives the same list or tuple and does not observe the rejection. `completeOnTimeout` has already completed its own future before the hand-over is attempted, so that read does not depend on the hand-over succeeding. The `handle` runs in the delay thread and completes the caller-visible stage there, so subsequent non-async actions of that stage also run in the delay thread. If the hand-over stage were left incomplete, the `handle` would not run, and the caller-visible stage would stay incomplete too.
+
+The rejection is delivered through the hand-over stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](exception-handling.md).
+
+## Why the result is the rejection
+
+Completing the returned stage in the delay thread still leaves a choice of result. `execute` has already thrown, so no other thread is available. Either result breaks delay-thread isolation the same way: subsequent non-async actions of that stage run in the delay thread. Either result leaves the hand-over undone.
+
+- The rejection: `completeCf0(ret, null, e1)`. `cffuOrTimeout`, `cffuCompleteOnTimeout`, and the fluent `orTimeout` / `completeOnTimeout` complete with `RejectedExecutionException`. For `cffuOrTimeout`, the `TimeoutException` is suppressed on it. The caller observes a scheduling failure.
+- The timeout result, with no hand-over: `completeCf0(ret, v, ex)`, the completion the hand-over task would have run. `cffuOrTimeout` completes with `TimeoutException`. `cffuCompleteOnTimeout` completes normally with the given value. The caller observes the same timeout result a successful hand-over produces, and the rejection is absent from that result.
+
+The implementation completes with the rejection.
+
+A rejection means the executor cannot accept the task, e.g. a saturated pool, a shut-down executor, or `ConcurrencyLimitExecutor` with all slots held by synchronous runners. The hand-over exists so that the normal timeout continuation stays off `CompletableFuture`'s single delay thread. Completing with the timeout result makes that continuation what the non-async actions observe, so it runs in the delay thread at the moment the executor is already unable to take the task.
+
+Completing with the rejection runs, in the delay thread, the non-async actions that handle this exceptional completion. The normal timeout continuation of the returned stage stays off that thread, and the caller observes the rejection.
+
+If the subsequent action is asynchronous and its executor accepts the task, the action stays off the delay thread for either result. The delay thread performs only the completion. The remaining difference is visibility:
+
+- A shut-down executor. The timeout result lets the chain proceed during shutdown. The rejection fails the chain.
+- A pool that rejects with `AbortPolicy`. The timeout result leaves the failed hand-over unreported. The rejection reports it.
+
+The rejection result costs the timeout contract of the methods that return the hand-over stage:
+
+- A `cffuOrTimeout` caller that handles only `TimeoutException` observes this rejection as the primary exception. The `TimeoutException` is attached as a suppressed exception.
+- A `cffuCompleteOnTimeout` caller receives `RejectedExecutionException` in place of the given value.
+
+`mostSuccess*Of` stands outside this choice. Its `handle` discards the rejection and returns the timeout list or tuple, and that `handle` runs in the delay thread. Completing the hand-over stage with the timeout result would produce that same list or tuple.
+
+JDK `*Async` completes a dependent stage exceptionally when its executor rejects the task. The rejected task here is the transfer `completeCf0(ret, v, ex)`; the dependents of `ret` then run on the completing thread. The implementation keeps the rejection because of those dependents and the visibility above. The decision is recorded in [exception-handling.md](exception-handling.md).
 
 ## Paths
 
-The path is shared, so the behavior is the same for every executor choice. An explicit executor on the static side does not differ.
+The hand-over path is shared, so the executor choice does not change the behavior above. An explicit executor on the static side does not differ.
 
 | Path | Executor handed to |
 | --- | --- |
 | `CompletableFutureUtils#cffuOrTimeout`, `cffuCompleteOnTimeout` (static) | the `executorWhenTimeout` argument, or `defaultExecutor(cfThis)` when not given |
-| `CompletableFutureUtils#mostSuccess*Of`, `CfIterableUtils`, `CfTupleUtils` (static) | `executorWhenTimeout`, or `ASYNC_POOL` when not given; they call `cffuCompleteOnTimeout` |
-| `CffuFactory`, `IterableOps`, `TupleOps` `mostSuccess*Of` (fluent) | the factory default executor |
+| `CompletableFutureUtils#mostSuccess*Of`, `CfIterableUtils`, `CfTupleUtils` (static) | `executorWhenTimeout`, or `ASYNC_POOL` when not given; they call `cffuCompleteOnTimeout`, then `handle` (a rejected hand-over is swallowed; see above) |
+| `CffuFactory`, `IterableOps`, `TupleOps` `mostSuccess*Of` (fluent) | the factory default executor; same `handle` as the static methods |
 | `BaseCffu#orTimeout`, `BaseCffu#completeOnTimeout` (fluent) | the factory default executor (`fac.defaultExecutor`); they call `cffuOrTimeout` / `cffuCompleteOnTimeout` |
 
 `BaseCffu#unsafeOrTimeout` and `#unsafeCompleteOnTimeout` do not hand over; they call the backport methods directly and were never affected.
 
 ## Comparison with the JDK
 
-`CompletableFuture.orTimeout` does not hand over at all: it completes the same future in the delay thread, so this path does not exist there.
+The JDK timeout methods do not hand over:
+
+- `CompletableFuture#orTimeout` completes the same future exceptionally with a `TimeoutException` in the delay thread.
+- `CompletableFuture#completeOnTimeout` completes the same future normally with the given value in the delay thread.
+
+Neither method takes an executor, so neither has a hand-over rejection path
+nor attaches a `TimeoutException` to a `RejectedExecutionException` as a suppressed exception.
+In contrast, `cffuOrTimeout` and `cffuCompleteOnTimeout` return a new future and hand over its completion
+when the timeout fires in the delay thread. If that hand-over is rejected, only `cffuOrTimeout` has a timeout exception to attach to the rejection;
+`cffuCompleteOnTimeout` has completed its intermediate future normally.
 
 The comparable JDK mechanism is `*Async`: the dependent stage is submitted to the executor, and a rejection completes the dependent stage exceptionally.
 Checked in the source of JDK 11, 17, 21 and 25:
@@ -74,7 +120,8 @@ So the defect was in cffu, not in the executor: a call that may legally fail was
 - `cffuOrTimeout` and `cffuCompleteOnTimeout` with a rejecting executor: the returned stage completes with the rejection.
 - The fluent `Cffu` timeout methods with a rejecting factory executor.
 - The accepting executor: the returned stage still completes with the timeout result, and the executor runs the hand-over once.
-- The rejection carries the timeout exception as a suppressed exception.
+- For `cffuOrTimeout`, the rejection carries the timeout exception as a suppressed exception.
+- `mostSuccessResultsOf` with a rejecting executor: the returned stage completes normally with the timeout list, and that completion runs in the delay thread.
 
 Every wait is bounded, so a regression fails the tests instead of hanging the build.
 

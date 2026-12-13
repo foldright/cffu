@@ -2,6 +2,7 @@ package io.foldright.cffu2
 
 import io.foldright.cffu2.CompletableFutureUtils.cffuCompleteOnTimeout
 import io.foldright.cffu2.CompletableFutureUtils.cffuOrTimeout
+import io.foldright.cffu2.CompletableFutureUtils.mostSuccessResultsOf
 import io.foldright.test_utils.SHORT_WAIT_MS
 import io.foldright.test_utils.incompleteCf
 import io.foldright.test_utils.n
@@ -10,6 +11,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 import java.util.concurrent.RejectedExecutionException
@@ -24,6 +26,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * Before the fix, `executor.execute(...)` was called inside the `peek0` action, whose
  * `safePeekAction` catches and logs every `Throwable`; nothing completed the returned stage afterwards, so it
  * stayed incomplete forever. Every method built on `cffuOrTimeout` / `cffuCompleteOnTimeout` was affected.
+ * `mostSuccess*Of` still completes normally: its `handle` swallows the rejection and returns the timeout list,
+ * and that completion runs in the delay thread.
  *
  * Each wait is bounded, so a regression fails these tests instead of hanging the build.
  *
@@ -71,6 +75,20 @@ class TimeoutHandoverRejectionTest : FunSpec({
         shouldThrow<ExecutionException> { ret.get(2, SECONDS) }
             .cause.shouldBeInstanceOf<TimeoutException>()
         calls.get() shouldBe 1
+    }
+
+    test("mostSuccessResultsOf keeps the timeout list and completes it in the delay thread when the hand-over is rejected") {
+        val done = CompletableFuture.completedFuture(1)
+        val ret = mostSuccessResultsOf(
+            rejectingExecutor, n, SHORT_WAIT_MS, MILLISECONDS, done, incompleteCf<Int>()
+        ).handle { v, ex ->
+            ex shouldBe null
+            v shouldBe listOf(1, n)
+            Delayer.atCfDelayerThread() shouldBe true
+            v
+        }
+
+        ret.get(2, SECONDS) shouldBe listOf(1, n)
     }
 
     test("the rejection carries the source timeout exception as suppressed") {

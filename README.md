@@ -728,7 +728,9 @@ The `cffu` library provides timeout-safe new implementation methods:
 - [`CFU#cffuOrTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuOrTimeout(F,long,java.util.concurrent.TimeUnit))
   / [`CFU#cffuCompleteOnTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuCompleteOnTimeout(F,T,long,java.util.concurrent.TimeUnit))
 
-Ensuring business logic won't execute in `CF`'s single-thread delay scheduler.
+When the hand-over executor accepts the completion task, these methods ensure that business logic won't execute in `CF`'s single-thread delay scheduler.
+
+If the executor rejects the hand-over, this rejection path **breaks the delay-thread isolation guarantee to preserve liveness**: the returned stage is completed exceptionally with the rejection in the delay thread, so subsequent non-async actions that handle the exceptional completion also run there. This prevents the returned stage from remaining incomplete forever, deliberately choosing liveness over delay-thread isolation on the rejection path. See [Timeout hand-over: rejecting executor](docs/timeout-handover-rejection.md).
 
 For more information, see:
 

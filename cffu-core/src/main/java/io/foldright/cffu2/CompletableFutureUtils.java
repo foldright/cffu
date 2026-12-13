@@ -507,6 +507,9 @@ public final class CompletableFutureUtils {
      * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
      * CompletableFuture is handed over to the default executor of CompletableFuture, so the subsequent non-async
      * actions do not run in that thread.
+     * If the default executor rejects the hand-over task, this rejection path breaks that isolation
+     * guarantee to preserve liveness: the returned CompletableFuture still completes normally with the same
+     * list, but in the delay thread, so subsequent non-async actions also run there.
      *
      * @param valueIfNotSuccess the value used as the result if the input stage not completed normally
      * @param timeout           how long to wait in units of {@code unit}
@@ -537,6 +540,9 @@ public final class CompletableFutureUtils {
      * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
      * CompletableFuture is handed over to {@code executorWhenTimeout}, so the subsequent non-async actions
      * do not run in that thread.
+     * If {@code executorWhenTimeout} rejects the hand-over task, this rejection path breaks that isolation
+     * guarantee to preserve liveness: the returned CompletableFuture still completes normally with the same
+     * list, but in the delay thread, so subsequent non-async actions also run there.
      *
      * @param executorWhenTimeout the executor to use for asynchronous execution when timeout
      * @param valueIfNotSuccess   the value used as the result if the input stage not completed normally
@@ -2778,11 +2784,16 @@ public final class CompletableFutureUtils {
      * <strong>CAUTION:</strong> This method returns a new CompletableFuture instead of {@code cfThis} to avoid
      * the subsequent usage of CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is
-     * DIFFERENT from the original CF method {@link CompletableFuture#orTimeout CompletableFuture#orTimeout} and its backport
-     * method {@link #orTimeout orTimeout}. For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#orTimeout
+     * CompletableFuture#orTimeout} and its backport method {@link #orTimeout orTimeout}.
+     * For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If the default executor rejects the hand-over task, the returned CompletableFuture is completed exceptionally
+     * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
+     * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
+     * also run in that thread.
      *
      * @param timeout how long to wait before completing exceptionally with a TimeoutException, in units of {@code unit}
      * @param unit    a {@code TimeUnit} determining how to interpret the {@code timeout} parameter
@@ -2801,15 +2812,18 @@ public final class CompletableFutureUtils {
      * <strong>CAUTION:</strong> This method returns a new CompletableFuture instead of {@code cfThis} to avoid
      * the subsequent usage of CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is
-     * DIFFERENT from the original CF method {@link CompletableFuture#orTimeout CompletableFuture#orTimeout} and its backport
-     * method {@link #orTimeout orTimeout}. For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#orTimeout
+     * CompletableFuture#orTimeout} and its backport method {@link #orTimeout orTimeout}.
+     * For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
      * <p>
      * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
      * exceptionally with the {@link RejectedExecutionException}; the {@link TimeoutException} is suppressed on it.
      * The returned CompletableFuture does not stay incomplete.
+     * This rejection path breaks the normal delay-thread isolation guarantee to preserve liveness:
+     * the returned CompletableFuture is completed in the delay thread, so subsequent non-async actions
+     * that handle the exceptional completion also run there.
      *
      * @param timeout             how long to wait before completing exceptionally with a TimeoutException,
      *                            in units of {@code unit}
@@ -2894,12 +2908,16 @@ public final class CompletableFutureUtils {
      * <strong>CAUTION:</strong> This method returns a new CompletableFuture instead of {@code cfThis} to avoid
      * the subsequent usage of CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is
-     * DIFFERENT from the original CF method {@link CompletableFuture#completeOnTimeout CompletableFuture#completeOnTimeout}
-     * and its backport method {@link #completeOnTimeout completeOnTimeout}.
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#completeOnTimeout
+     * CompletableFuture#completeOnTimeout} and its backport method {@link #completeOnTimeout completeOnTimeout}.
      * For more information, see the Javadoc of {@link #completeOnTimeout completeOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * If the default executor rejects the hand-over task, the returned CompletableFuture is completed exceptionally
+     * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
+     * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
+     * also run in that thread.
      *
      * @param value   the value to use upon timeout
      * @param timeout how long to wait before completing normally with the given value, in units of {@code unit}
@@ -2921,9 +2939,8 @@ public final class CompletableFutureUtils {
      * <strong>CAUTION:</strong> This method returns a new CompletableFuture instead of {@code cfThis} to avoid
      * the subsequent usage of CompletableFuture's internal <strong>SINGLE-thread</strong> delay scheduler thread
      * (a {@code ScheduledThreadPoolExecutor} before Java 25, the {@code ForkJoinPool} common pool's delay scheduler
-     * since Java 25); This behavior is
-     * DIFFERENT from the original CF method {@link CompletableFuture#completeOnTimeout CompletableFuture#completeOnTimeout}
-     * and its backport method {@link #completeOnTimeout completeOnTimeout}.
+     * since Java 25); This behavior is DIFFERENT from the original CF method {@link CompletableFuture#completeOnTimeout
+     * CompletableFuture#completeOnTimeout} and its backport method {@link #completeOnTimeout completeOnTimeout}.
      * For more information, see the Javadoc of {@link #completeOnTimeout completeOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
@@ -2931,6 +2948,9 @@ public final class CompletableFutureUtils {
      * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
      * exceptionally with the {@link RejectedExecutionException}; the given value is not used, and the returned
      * CompletableFuture does not stay incomplete.
+     * This rejection path breaks the normal delay-thread isolation guarantee to preserve liveness:
+     * the returned CompletableFuture is completed in the delay thread, so subsequent non-async actions
+     * that handle the exceptional completion also run there.
      *
      * @param value               the value to use upon timeout
      * @param timeout             how long to wait before completing normally with the given value, in units of {@code unit}
