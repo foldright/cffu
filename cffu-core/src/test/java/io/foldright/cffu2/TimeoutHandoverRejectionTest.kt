@@ -1,8 +1,12 @@
+@file:Suppress("BlockingMethodInNonBlockingContext")
+
 package io.foldright.cffu2
 
+import io.foldright.cffu2.CfTupleUtils.mostSuccessTupleOf
 import io.foldright.cffu2.CompletableFutureUtils.cffuCompleteOnTimeout
 import io.foldright.cffu2.CompletableFutureUtils.cffuOrTimeout
 import io.foldright.cffu2.CompletableFutureUtils.mostSuccessResultsOf
+import io.foldright.cffu2.tuple.Tuple2
 import io.foldright.test_utils.SHORT_WAIT_MS
 import io.foldright.test_utils.incompleteCf
 import io.foldright.test_utils.n
@@ -89,6 +93,33 @@ class TimeoutHandoverRejectionTest : FunSpec({
         }
 
         ret.get(2, SECONDS) shouldBe listOf(1, n)
+    }
+
+    test("mostSuccessResultsOf with a single stage keeps the timeout list and completes it in the delay thread when the hand-over is rejected") {
+        val ret = mostSuccessResultsOf(
+            rejectingExecutor, n, SHORT_WAIT_MS, MILLISECONDS, incompleteCf<Int>()
+        ).handle { v, ex ->
+            ex shouldBe null
+            v shouldBe listOf(n)
+            Delayer.atCfDelayerThread() shouldBe true
+            v
+        }
+
+        ret.get(2, SECONDS) shouldBe listOf(n)
+    }
+
+    test("mostSuccessTupleOf keeps the timeout tuple and completes it in the delay thread when the hand-over is rejected") {
+        val done = CompletableFuture.completedFuture(1)
+        val ret = mostSuccessTupleOf(
+            rejectingExecutor, SHORT_WAIT_MS, MILLISECONDS, done, incompleteCf<String>()
+        ).handle { v, ex ->
+            ex shouldBe null
+            v shouldBe Tuple2.of(1, null)
+            Delayer.atCfDelayerThread() shouldBe true
+            v
+        }
+
+        ret.get(2, SECONDS) shouldBe Tuple2.of(1, null)
     }
 
     test("the rejection carries the source timeout exception as suppressed") {
