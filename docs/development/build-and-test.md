@@ -66,10 +66,16 @@ Code must pass SpotBugs. Run the following command to reach the `lint` profile o
 The `gen-git-properties` profile checks for a clean working tree. For a local lint run with
 uncommitted changes, append `'-P!gen-git-properties'`. Keep the check enabled for release builds.
 
+`-DperformRelease` also activates [`gen-api-doc`](../../pom.xml), which writes the apidocs that
+[`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh) reads.
+[`scripts/integration_test`](../../scripts/integration_test) generates the same reports during
+`clean install` with `-DperformRelease`. `./mvnw test` does not generate them.
+
 Run the relevant checks before finishing. CI runs all three:
 
 - [`scripts/check_forbidden_classes.sh`](../../scripts/check_forbidden_classes.sh): [annotation and import rules](code-style.md).
-- [`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh): fails on Javadoc `invalid reference` in generated apidocs.
+- [`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh): fails on Javadoc `invalid reference`
+  in the aggregated apidocs. Generate Javadoc first.
 - [`scripts/run_api_checker.sh`](../../scripts/run_api_checker.sh): binary/API compatibility against released versions (needs network).
 
 ## Full multi-JDK build
