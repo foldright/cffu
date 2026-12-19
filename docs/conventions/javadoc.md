@@ -2,9 +2,7 @@
 
 How to write the Javadoc of a public method: what the summary sentence says, what a method defers to
 another method instead of restating, and what it **must not** document.
-`must` / `must not` below are requirements.
-`should` is a recommendation: a legal alternative exists.
-See [wording.md](wording.md) for those strengths and for the choice of words.
+See [wording.md](wording.md) for the strength of `must` and `should` and the choice of words.
 
 Read this before rewriting a method's Javadoc.
 The classification of the orchestration methods is in
@@ -63,8 +61,7 @@ The summary sentence uses two verb forms, for two facts.
 - What the caller receives, or deliberately does not receive, is a finite verb coordinated with
   `and`: `and returns the results as a list`, `and returns the first result that succeeds`,
   `and returns the first result that completes`, `and forgets`. `and forgets` follows the
-  [`*AndForget`](#andforget) section, including `and forgets (returns {@code void})` when the method
-  returns `void`.
+  [`*AndForget`](#andforget) section.
 - How the run completes is a present participle after a comma: `, failing fast`, `, tolerating`,
   `, waiting`, `, completing the returned stage`. The participle is a circumstance of the run.
   `and fails` would say the method itself fails.
@@ -122,7 +119,7 @@ The overload that takes an `Executor` ends that sentence with `using the supplie
 Do not write implementation verbs in the summary: `wraps input suppliers to CompletableFuture by
 supplyAsync`, `wrapping each element's function computation into`, `by runAsync(Runnable)`. They say
 how the method is built. Use them only where the mechanism is itself the contract, such as the
-hand-over paragraph in [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
+hand-over paragraph for `executorWhenTimeout`.
 
 #### What a compound method must not document
 
@@ -130,8 +127,7 @@ These facts have an owner elsewhere. Repeating them here is the duplication this
 avoid, so a compound method carries none of them:
 
 - **No `@param` tag of any kind, the `Executor` parameter included.** Parameter text lives on the
-  policy method. This includes the type parameters, as
-  [wording.md](wording.md#javadoc-tag-texts-and-links) already required.
+  policy method. This includes the [type parameters](#type-parameters).
 - **Only `@since` on `par*` and `thenPar*`.** These methods carry no `@param`, `@throws`, `@return`,
   or `@see` tag — not even for the `Executor` parameter or the `null` arguments they reject. Do not add
   a tag to some of them: a partial set reads as though the other methods cannot throw or have a
@@ -150,32 +146,32 @@ container; expanding it would copy the compound method's text into a second clas
 these blocks into a full description, and do not append a cost sentence to an `*AndForget` alias: the
 alias carries the reference and nothing else.
 
-One exception, because the referenced method cannot cover it. A tuple `AllSuccess` or `MostSuccess`
-method has no `valueIfFailed` or `valueIfNotSuccess` parameter: the positions have different types,
-so `null` is the only value a failed position can take. That is not visible from the referenced
-method, and it is not obvious, so these blocks keep one extra paragraph stating that a failed
-position contains `null`. Keep it there and nowhere else.
+One exception: tuple `AllSuccess` and `MostSuccess` blocks keep one extra paragraph stating
+that a failed position contains `null`. The [tuple rule](../design/api-method-classification.md#combinations-that-do-not-exist)
+is not visible from the referenced method. Keep that paragraph there and nowhere else.
 
 The reason to choose one container over another is in
 [api-method-classification.md](../design/api-method-classification.md#combinations-that-do-not-exist) and in
-section 3.2 of the README, not here.
+[Choose by input](../guide/orchestration.md#choose-by-input), not here.
 
 ### `*AndForget`
 
 **Self-contained. Must not reference a policy method.**
 
 The policy methods document what the returned stage contains on failure. A `*AndForget` does not
-return that stage, so the reference would send the reader to rules that do not apply. Reference the
-failing case is fine only for the trigger, never for the result.
+return that stage, so the reference would send the reader to rules that do not apply. Mention the
+failure case only for the trigger, never for the result.
 
 Four statements, in this order:
 
 1. **What runs, and what is not returned.** The trigger, then the action. This sentence also carries
    [the executor clause](#the-executor-clause).
 2. **What "forget" drops.** When the method returns `void`, keep the parenthetical
-   `and forgets (returns {@code void})`. When it returns the caller's stage, **must not** claim
-   `returns {@code void}`: the method returns that stage. State that the action's own result and
-   completion event are dropped instead.
+   `and forgets (returns {@code void})`. The subject is the method; both verbs are third person
+   singular. Do not write `(the action's result is {@code void})` or `(return {@code void})`.
+   When the method returns the caller's stage, it **must not** claim `returns {@code void}`:
+   that would contradict its own `@return`. State that the action's own result and completion
+   event are dropped instead.
 3. **Where the exception goes.** The action's exception does not disappear. The library reports it
    through the swallowed-exception handler at WARN. A reader must be able to tell "forget" from
    "fail silently".
@@ -187,9 +183,31 @@ Four statements, in this order:
    benefit, and do not turn the note into a recommendation. Which family gets which sentence is in
    [api-design.md](../design/api-design.md#cost).
 
+## Type parameters
+
+Method type parameters (`@param <X>`) are documented on public user API methods only.
+Do not add them to `private` or package-private methods: non-public methods do not
+appear in the published Javadoc and do not need them.
+
+Visibility decides, not naming. `LLCF` methods are public user API for library
+writers — the `f_` prefix and `0` suffix are a deliberate naming convention,
+explained in the `LLCF` class Javadoc — and document type parameters like other
+public methods. `BaseCffu` public methods are user API too (users call them
+through `Cffu` and `MCffu`). Methods of the `internal` package are not public API.
+
+Public API methods that do not document type parameters:
+
+- [Compound methods](#what-a-compound-method-must-not-document) and methods with reference-style
+  Javadoc (`X variant of Y` / `Shortcut to method Y`) defer the parameter documentation to the
+  referenced method and carry no `@param` tags at all, type parameters included.
+- Simple methods whose type parameters are self-evident: the `Tuple2`..`Tuple5`
+  `of` factories and the `nonExSwallowed*` function wrappers.
+
+Regular `@param` tags come first, then type parameters `@param <X>`, in declaration order.
+
 ## Wording that the rest of the library already fixes
 
-Link labels, tag description case, `@param` ordering, the type-parameter wording table, and the
+Link labels, tag description case, the type-parameter wording table, and the
 strength of `must` / `should` / `may` / `will` are set by
 [wording.md](wording.md#javadoc-tag-texts-and-links). Do not restate them here; follow them there.
 
@@ -202,12 +220,12 @@ strength of `must` / `should` / `may` / `will` are set by
    `, completing`). See [The result and the policy](#the-result-and-the-policy). The sentence must
    name the executor that runs the action, in the words of [The executor clause](#the-executor-clause).
    Add the trigger clause when the name does not carry it.
-3. **Add the pointer.** Exactly one `{@link}` to the owning policy method, with no `Shortcut to
+3. **For a compound method, add the pointer.** Exactly one `{@link}` to the owning policy method, with no `Shortcut to
    method` prefix.
 4. **Remove what a compound method must not document.** No `@param`, no order. The executor clause
    in the summary sentence stays. On `par*` and `thenPar*`, nothing but `@since` remains.
 5. **For `*AndForget`, check the return type** before writing the void parenthetical, state where the
    exception is reported, and add the cost sentence only if the method really allocates less.
-6. **Type parameters** follow [wording.md](wording.md#javadoc-tag-texts-and-links).
+6. **Type parameters** follow [the rules above](#type-parameters) and [wording.md](wording.md#javadoc-tag-texts-and-links).
 7. **Build the docs and check the links.** `doclint` runs with `-reference` disabled, so a broken
-   `{@link}` does not fail the build. `scripts/check_api_docs.sh` is what catches it.
+   `{@link}` does not fail the build. [`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh) is what catches it.

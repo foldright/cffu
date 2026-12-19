@@ -1,3 +1,8 @@
+# `LLCF.relayAsync0` 判断 action 同步执行的充要条件
+
+下文的 `finishAttach` 对应 [`LLCF.relayAsync0`](../../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java)
+中标记 `cffuInternalPeek0` 已返回的 `returnedFromPeek0[0]`。
+
 $$
 同步调用action \Rightarrow action在Caller线程中执行 \land action执行在CF挂载action调用返回之前 \tag{0}
 $$
@@ -9,9 +14,9 @@ $$
 令
 
 - 「同步调用action」为命题 $S$ (Sync)
-- 「action在Caller线程中执行」为命题 $C$  
+- 「action在Caller线程中执行」为命题 $C$\
   (action execution is in Caller thread)
-- 「action执行在CF挂载action调用返回之前」为命题 $B$  
+- 「action执行在CF挂载action调用返回之前」为命题 $B$\
   (action execution is Before action attach finished)
 
 则命题 $(0)$，可以表述成：
@@ -36,7 +41,7 @@ $$
 
 对命题 $(3)$ 进行分情况证明：
 
-case 1: $\neg C$，action不在Caller线程执行执行
+case 1: $\neg C$，action不在Caller线程执行
 
 $$
 \neg C \land \neg S \Rightarrow \neg C \lor \neg B
@@ -44,7 +49,7 @@ $$
 
 这个Case 1显然成立；只需证明下面的Case 2。
 
-case 2: $C$，action执行在Caller线程执行
+case 2: $C$，action在Caller线程执行
 
 $$
 C \land \neg S \Rightarrow \neg C \lor \neg B \tag{4}
@@ -60,7 +65,7 @@ $$
 
 异步执行Action 且 Action在Caller线程执行，说明
 
-业务Caller线程完成业务操作并归还到线程池后，只有才能再异步执行Action。  
+业务Caller线程完成业务操作并归还到线程池后，才能再异步执行Action。\
 业务操作 包含 挂载操作、设置好了`finishAttach`标志。
 
 ## 注意

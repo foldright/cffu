@@ -33,7 +33,7 @@ Read only the entries that apply, before starting the corresponding work.
   (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`), read [API method classification](docs/design/api-method-classification.md).
 - Before adding or moving a `*AndForget` method or adding another API design decision,
   read [API design](docs/design/api-design.md). For `*AndForget`, also check
-  [`@Contract` limits](docs/design/api-design.md#contract).
+  [`@Contract` limits](docs/conventions/check-return-value.md#contract).
 - Before adding a stage-completing action to `peek0` / `peekAsync0`, adding a catch-all or changing a report message,
   read [Exception handling](docs/design/exception-handling.md) for the two fire-and-forget reports,
   completion responsibility, catch scope, exception naming and suppressed exceptions.

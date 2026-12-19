@@ -1,11 +1,9 @@
 # `@CheckReturnValue`
 
 Rules for `edu.umd.cs.findbugs.annotations.CheckReturnValue` on public methods that return a stage.
-`must` / `must not` below are requirements.
-`should` is a recommendation: a legal alternative exists, and the following text says what it costs.
-See [wording.md](wording.md) for those strengths.
+See [wording.md](wording.md#choose-the-strength-first) for the strength of `must` and `should`.
 
-Read this document before adding, removing, or rewriting `@CheckReturnValue`.
+Read this document before adding, removing, or rewriting `@CheckReturnValue` or changing a [return identity contract](#contract).
 The shape of the method Javadoc that carries the annotation is in [javadoc.md](javadoc.md).
 
 ## Two checkers, two annotations
@@ -33,18 +31,14 @@ Ignoring the return drops that completion, and drops any exception the stage wou
 
 ## `*AndForget`
 
-The API design rules for these methods (method shape, placement, ordering, section comments, and `@Contract`) are in [api-design.md](../design/api-design.md).
+See [api-design.md](../design/api-design.md#andforget) for the semantics, placement, ordering, and section comments.
 
-A `*AndForget` method says the caller does not care about the computed value (`T`) and does not care about the completion event. A method that returns `CompletableFuture<Void>` or `Cffu<Void>` still returns that event. It is not `*AndForget`, and it still has `@CheckReturnValue`.
-
-**Must not** put `@CheckReturnValue` on a `*AndForget` method.
-
-- `mRunAsyncAndForget`, `parAcceptAsyncAndForget`, and `runAsyncAndForget` return `void`. There is no return to check.
-- Every `then*AndForget` returns the original stage so the caller can keep chaining. The new work is unobserved on purpose. Annotating that method warns on the call that is supposed to forget the new work.
+**Must not** put `@CheckReturnValue` on a `*AndForget` method. A `void` method has no return to check.
+For methods returning the original stage, the annotation would warn on the very call intended to forget the new work.
 
 ### The annotation on the siblings
 
-The siblings in the table **must** have `@CheckReturnValue`. The explanation names the `*AndForget` in the same row. A method that returns `Void` is included: that return is still a completion event.
+The siblings in the table **must** have `@CheckReturnValue`. The explanation names the `*AndForget` in the same row. This includes `CompletableFuture<Void>` and `Cffu<Void>`: they still carry a completion event.
 
 ```text
 should use the returned <Type>; otherwise, use method `<AndForget>`
@@ -74,6 +68,23 @@ Every explanation that names another method uses `use method`. Do not write `pre
 | the `Async` overloads of those four | `acceptEitherAsyncAndForget` |
 | `runAfterEither`, `runAfterEitherSuccess` | `runAfterEitherAndForget` |
 | `runAfterEitherAsync`, `runAfterEitherSuccessAsync` | `runAfterEitherAsyncAndForget` |
+
+Existing tuple `m*` and `thenM*` explanations sometimes qualify the name (`CFU#mRunAsyncAndForget`
+in `CfTupleUtils`, `CffuFactory#mRunAsyncAndForget` in `CffuFactory.TupleOps`) and sometimes do not.
+This is a harmless text difference; leave it alone.
+
+### `@Contract`
+
+For a `*AndForget` that returns the input stage, express that identity with `@Contract` where possible:
+
+- A static method uses `-> param1`. The first parameter is the input stage.
+- An instance method of `BaseCffu` uses `-> this`.
+
+A `void` `*AndForget` has no such contract. Neither does a fluent method nested in `*Ops`, even when its static counterpart has one.
+
+**Must not** put `@Contract("... -> this")` on a method nested in `*Ops` (`IterableOps`, `ParOps`, `TupleOps`).
+
+JetBrains `@Contract` return values are fixed tokens: `this`, `new`, `paramN`, and the other tokens in the [Contract](https://javadoc.io/doc/org.jetbrains/annotations/latest/org/jetbrains/annotations/Contract.html) documentation. `this` is defined as the qualifier value of the annotated method. It is the receiver of that method. There is no `Outer.this` token. On an `*Ops` method, `this` means the `*Ops` instance, not the enclosing `Cffu`, `MCffu`, or `CffuFactory`. This limit applies to every method nested in `*Ops`, not only to `*AndForget`.
 
 ## `*Of` methods
 
@@ -120,10 +131,6 @@ SpotBugs does not warn when the caller drops the return of a `pure` method.
 should use the returned <Type>; otherwise, the new stage is discarded
 ```
 
-`<Type>` is the declared return type: `CompletableFuture`, `CompletionStage`, `Cffu`, or `MCffu`.
-`copy`, `withDefaultExecutor`, and `withCffuFactory` on `BaseCffu` return the type parameter `F`.
-That method is `Cffu` on a `Cffu` and `MCffu` on an `MCffu`, so the explanation says `returned stage`.
-
 **Must not** write `otherwise, the result data is discarded` here.
 These methods do not aggregate input results. `newIncompleteCffu` and `newIncompleteFuture` have no result yet.
 `copy`, `toCffu`, `asCffu`, and `withDefaultExecutor` leave the original stage with the caller. The lost object is the new stage.
@@ -157,16 +164,16 @@ Executor and factory objects. The return is not a stage:
 
 **Must** name the type the method actually returns: `CompletableFuture`, `CompletionStage`, `Cffu`, `MCffu`, or `stage` when the declared return is the type parameter `F`.
 
+`copy`, `withDefaultExecutor`, and `withCffuFactory` on `BaseCffu` return `F`.
+That is `Cffu` on a `Cffu` and `MCffu` on an `MCffu`, so the explanation says `returned stage`.
+
 `MCffu` does not extend `Cffu`. A method that returns `MCffu` **must not** say `returned Cffu`.
 The `Iterable` overloads already say `returned MCffu`. A varargs overload of the same method uses the same word.
 
 ## Shape
 
-```text
-should use the returned <Type>; otherwise, …
-```
+Choose the `explanation` template by what the caller loses:
 
-- A named method is the right call when the caller does not want the result or the completion event: `otherwise, use method \`<method>\``. This includes `*AndForget` and `peek` / `peekAsync`. Do not write `prefer method`.
-- No such method exists, and the return holds aggregated result data (`*Of` other than `allOf` and `allFailFastOf`): `otherwise, the result data is discarded`.
-- The return is a new stage or a rewrap (the table in "Stage factories and rewraps"): `otherwise, the new stage is discarded`.
-- The return is `Void` and the call exists to be awaited: `forget to call its \`join()\` method?`
+- There is a [named alternative](#the-annotation-on-the-siblings), including `peek` / `peekAsync`.
+- The call [aggregates results or exists to be awaited](#of-methods).
+- The call [creates or rewraps a stage](#stage-factories-and-rewraps).

@@ -3,9 +3,7 @@
 Coverage is evidence that a reachable, observable behavior has an assertion.
 A lit line is a side effect of that assertion. An uncovered line is not, by itself, a defect.
 
-`must` / `must not` below are requirements.
-`should` is a recommendation: a legal alternative exists, and the following text says what it costs.
-See [wording.md](../conventions/wording.md) for those strengths.
+See [wording.md](../conventions/wording.md#choose-the-strength-first) for the strength of `must` and `should`.
 
 Read this document before adding a test for an uncovered line, or before deciding to leave a line uncovered.
 
@@ -22,16 +20,13 @@ Read this document before adding a test for an uncovered line, or before decidin
 
 **Must** add a behavior test for a line a caller can reach.
 
-**Must** leave an unreachable line uncovered and record why, in a new note in `docs/`
-or in an existing explanation such as [execution-helpers-raw-result.md](../internals/execution-helpers-raw-result.md).
+**Must** leave an unreachable line uncovered and record why, in a new note in [`docs/internals/`](../internals/)
+or in an existing explanation.
 
 Reason: a test that only forces the line to run does not protect a behavior.
 The report can stay below 100%. That is an acceptable result.
 
-A test that constructs a `ForkJoinTask` and calls `getRawResult` turns the line green.
-It still passes if `completeAsync` stops completing the future.
-The behavior worth holding a test for is already the future's outcome.
-The tradeoff is a red line on the coverage report against a test that cannot fail for a real break.
+For a worked example, see [why a direct `getRawResult` test would miss a broken `completeAsync`](../internals/execution-helpers-raw-result.md#why-we-should-not-add-a-test).
 
 ### Assert a result the caller can see
 
@@ -69,7 +64,8 @@ try {
 ```
 
 Example: [`LLCF.relayAsync0`](../../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java)
-completes directly when the input completes on the caller thread after `peek0` has returned.
+completes directly when the input completes on the caller thread after `cffuInternalPeek0` has returned
+(see the [synchronous execution proof](../internals/relay-async-proof.md)).
 Count executor hops. After `relayAsync0` returns, complete the input on the caller thread
 and assert the hop count is 0 and the relayed stage has the computed value.
 
@@ -205,7 +201,7 @@ That drop is the goal of the deletion, not a regression to restore.
 
 1. Name the uncovered line and which of the three classes above it belongs to.
 2. For a reachable line, add the assertion a caller can see. Run `./mvnw test -pl cffu-core -Dtest=...`.
-3. For an unreachable line, add no test. Point at the existing note, or write a new note in `docs/`.
+3. For an unreachable line, add no test. Point at the existing note, or write a new note in [`docs/internals/`](../internals/).
 4. For a once-per-process arm, extend the JVM that [`scripts/integration_test`](../../scripts/integration_test)
    already starts with the property set on the command line.
    Assert the arm inside the test. Do not set the property after the JVM is up.

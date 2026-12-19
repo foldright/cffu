@@ -1,6 +1,6 @@
 # Timeout hand-over: rejecting executor
 
-Status: fixed, with a test.
+Status: fixed, with a test (2026-12).
 Found by reading the code; not reproduced in cffu before the fix.
 
 ## Summary
@@ -44,7 +44,7 @@ The failed stage is the one returned by `switchExecutorIfTriggersInCfDelayerThre
 
 `mostSuccess*Of` does not return that stage. It calls `cffuCompleteOnTimeout` and then `handle`. The `handle` discards the rejection and reads the inputs with `getSuccessNow`, the same read the accepting path performs, so the caller receives the same list or tuple and does not observe the rejection. `completeOnTimeout` has already completed its own future before the hand-over is attempted, so that read does not depend on the hand-over succeeding. The `handle` runs in the delay thread and completes the caller-visible stage there, so subsequent non-async actions of that stage also run in the delay thread. If the hand-over stage were left incomplete, the `handle` would not run, and the caller-visible stage would stay incomplete too.
 
-The rejection is delivered through the hand-over stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](../design/exception-handling.md).
+The rejection is delivered through the hand-over stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [Completion responsibility](../design/exception-handling.md#completion-responsibility).
 
 ## Why the result is the rejection
 
@@ -71,7 +71,7 @@ The rejection result costs the timeout contract of the methods that return the h
 
 `mostSuccess*Of` stands outside this choice. Its `handle` discards the rejection and returns the timeout list or tuple, and that `handle` runs in the delay thread. Completing the hand-over stage with the timeout result would produce that same list or tuple.
 
-JDK `*Async` completes a dependent stage exceptionally when its executor rejects the task. The rejected task here is the transfer `completeCf0(ret, v, ex)`; the dependents of `ret` then run on the completing thread. The implementation keeps the rejection because of those dependents and the visibility above. The decision is recorded in [exception-handling.md](../design/exception-handling.md).
+This choice matches [JDK `*Async`](#comparison-with-the-jdk). The rejected task here is the transfer `completeCf0(ret, v, ex)`; the dependents of `ret` then run on the completing thread. The implementation keeps the rejection because of those dependents and the visibility above.
 
 ## Paths
 
@@ -115,7 +115,7 @@ So the defect was in cffu, not in the executor: a call that may legally fail was
 
 ## Tests
 
-`TimeoutHandoverRejectionTest.kt` covers:
+[`TimeoutHandoverRejectionTest.kt`](../../cffu-core/src/test/java/io/foldright/cffu2/TimeoutHandoverRejectionTest.kt) covers:
 
 - `cffuOrTimeout` and `cffuCompleteOnTimeout` with a rejecting executor: the returned stage completes with the rejection.
 - The fluent `Cffu` timeout methods with a rejecting factory executor.
@@ -130,10 +130,8 @@ Every wait is bounded, so a regression fails the tests instead of hanging the bu
 An executor that accepts the task and never runs it still leaves the returned stage incomplete.
 This cannot be detected without a watchdog, and is left as is.
 
-`LLCF#relayAsync0` had the same shape and follows the same rule: a rejected relay completes its promise
-exceptionally with the rejection.
-
 ## Related
 
-- [api-method-classification.md](../design/api-method-classification.md), section The timeout executor: why the fluent `mostSuccess*Of` has no executor overload, and why that adds no risk compared with passing an executor explicitly.
-- `ConcurrencyLimitExecutorRejectionTest.kt`: tests the executor's own rejection, not this path.
+- [The timeout executor](../design/api-method-classification.md#the-timeout-executor): why the fluent `mostSuccess*Of` has no executor overload, and why that adds no risk compared with passing an executor explicitly.
+- [Executor rejection is a legal failure](../design/exception-handling.md#executor-rejection-is-a-legal-failure): the same rule applies to `LLCF#relayAsync0`.
+- [`ConcurrencyLimitExecutorRejectionTest.kt`](../../cffu-core/src/test/java/io/foldright/cffu2/ConcurrencyLimitExecutorRejectionTest.kt): tests the executor's own rejection, not this path.

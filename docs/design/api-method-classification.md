@@ -3,9 +3,9 @@
 How the orchestration methods are classified, where each group lives, and why some combinations do not exist.
 
 Read this document before adding, removing, renaming, or moving an orchestration method: `m*`, `thenM*`, `par*`, `thenPar*`, and `*Of`, in their static, `Iterable`, `Tuple`, and fluent forms.
-The `*AndForget` rules are in [api-design.md](api-design.md). The `@CheckReturnValue` text is in [check-return-value.md](../conventions/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
+The `*AndForget` rules are in [api-design.md](api-design.md#andforget). The annotation rules are in [check-return-value.md](../conventions/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
 
-Every gap and exception below states its reason. The reasons come from the code, the README, and the maintainer.
+Every gap and exception below states its reason. The reasons come from the code, the user guide, and the maintainer.
 
 ## Dimensions
 
@@ -86,19 +86,19 @@ These cells are empty on both the static side and the fluent side. Each is a rul
 
 | Rule | Reason | Source |
 | --- | --- | --- |
-| Multiple data (`par*`, `thenPar*`) take an `Iterable` only. There is no varargs overload. | Keep the method count down: the library already has many methods, and every extra overload adds to what users must learn. `Arrays.asList(...)` converts an array to a collection concisely and efficiently. | maintainer; the README says the library no longer provides varargs variants |
+| Multiple data (`par*`, `thenPar*`) take an `Iterable` only. There is no varargs overload. | Keep the method count down: the library already has many methods, and every extra overload adds to what users must learn. `Arrays.asList(...)` converts an array to a collection concisely and efficiently. | maintainer; [Choose by input](../guide/orchestration.md#choose-by-input) |
 | Stages that are already running have `*Of` only. There is no `then*Of`. | A `then*` method is a follow-up that this stage triggers. A `CompletableFuture` already carries its own result, which is the idea of a future. `*Of` starts no action, so a `then` dimension has no meaning for it. The JDK `CompletableFuture` has no such method either (supporting evidence only). | maintainer |
 | `Run` does not appear on multiple data. | There is no input element to feed. Running one `Runnable` many times with no difference between runs is meaningless and complicates the logic. | maintainer |
 | Start-now multiple actions have `Supply` and `Run`, and no `Accept`. | No previous value exists to consume. | code: there is no `mAccept*` |
 | `Tuple` keeps `Supply` / `Apply` only. There is no `Run`, `Accept`, `Any`, `AnySuccess`, or `AndForget`. | A `Tuple` returns several results of different types. `Run` and `Accept` produce no result to build it from. `Any` and `AnySuccess` collapse the inputs into one result, not several. | maintainer |
 | `Tuple` `AllSuccess` and `MostSuccess` always use `null` as the value for a failed position. They take no `valueIfFailed` or `valueIfNotSuccess` parameter. | The positions have different types, so one default value cannot fit them all. | maintainer; code: `mSupplyAllSuccessTupleAsync` has no such parameter |
 | `AllSuccess` and `MostSuccess` exist only on methods that return a value. | Both policies fill a failed or timed-out slot with a default value. `Run` and `Accept` have no value to fill, so `parAccept*`, `thenParAccept*`, `mRun*`, `thenMRun*`, and `thenMAccept*` have `FailFast`, `All`, `AnySuccess`, `Any`, and `AndForget` only. | maintainer |
-| `AndForget` exists only on `Run` and `Accept`, and not per policy. | The caller drops both the value and the completion event. See [api-design.md](api-design.md). | `api-design.md` |
+| `AndForget` exists only on `Run` and `Accept`, and not per policy. | The caller drops both the value and the completion event. | [One method per action shape](api-design.md#one-method-per-action-shape) |
 | `thenPar*` exists on `MCffu` only, not on `Cffu` or `BaseCffu`. | `Cffu<T>` guarantees a single value, so there are no multiple elements to process in parallel. `MCffu<E, T>` holds an `Iterable` of elements. `thenM*` is on `BaseCffu` because several actions need only one value. | maintainer |
 
 ## The timeout executor
 
-On the static side, `mostSuccess*Of` is the only `*Of` group that takes an `Executor`, because it is the only one with a timeout. The parameter is `executorWhenTimeout`. It is used when the timeout fires in `CompletableFuture`'s single delay thread: on the normal hand-over path, the completion of the returned stage is handed over to this executor, so the subsequent non-async actions do not run in the delay thread. If that executor rejects the hand-over, the returned stage still completes normally with the same list, but in the delay thread, so this rejection path breaks the isolation guarantee to preserve liveness. See [The rejecting executor](#the-rejecting-executor).
+On the static side, `mostSuccess*Of` is the only `*Of` group that takes an `Executor`, because it is the only one with a timeout. The `executorWhenTimeout` parameter is for handing completion off the delay thread, not for running a user action.
 
 | Side | Overloads of `mostSuccess*Of` | Executor used |
 | --- | --- | --- |
@@ -115,21 +115,11 @@ The fluent side has no overload with an executor. That is deliberate, not a miss
 
 1. **Fewer methods, one shape.** Every `CffuFactory.*Of` strategy is one method. An executor overload on one strategy would break that, and it adds to what users must learn.
 2. **Safety.** The library treats safety as a core goal, so the argument is stated in full.
-   - A static method without an executor falls back to `ASYNC_POOL`, which is `ForkJoinPool.commonPool()`. That pool has about as many threads as CPUs. A timeout can trigger business IO in the dependent stages, so running it there is risky. See the README section 2.4 and the Javadoc of `cffuOrTimeout` / `orTimeout`.
+   - A static method without an executor falls back to `ASYNC_POOL`. A timeout can trigger business IO in the dependent stages, so running it there is risky. See [Default executor](../guide/features.md#default-executor) and the Javadoc of `cffuOrTimeout` / `orTimeout`.
    - The default executor of a `CffuFactory` is the pool the application chose for its business work. A timeout hands over to that pool. It adds no new pool and no new blocking point, and many timeouts at once land on a pool that already runs the application's work.
-   - So, compared with passing an executor explicitly, the default executor adds no risk. It does not make the timeout path risk-free: see the next section.
+   - So, compared with passing an executor explicitly, the default executor adds no risk. Either executor can reject the hand-over: see [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md#behavior-after-the-fix) for the effect on `mostSuccess*Of` and delay-thread isolation.
 
 The reasons are the maintainer's. The statement that the default executor adds no new pool or blocking point was checked against `LLCF#switchExecutorIfTriggersInCfDelayerThread`: the hand-over happens only when the completion runs in the delay thread, and the executor is screened.
-
-### The rejecting executor
-
-If the hand-over executor rejects the task, `LLCF#switchExecutorIfTriggersInCfDelayerThread` completes the hand-over stage exceptionally with the rejection in the delay thread, instead of leaving it incomplete. For `cffuOrTimeout`, the timeout exception is suppressed on that rejection. `cffuCompleteOnTimeout` has no timeout exception to attach. This rejection path breaks the delay-thread isolation guarantee to preserve liveness: subsequent non-async actions that handle the exceptional completion also run in the delay thread.
-
-`cffuOrTimeout`, `cffuCompleteOnTimeout`, and the fluent `orTimeout` / `completeOnTimeout` return that stage, so the caller observes the rejection.
-
-`mostSuccess*Of` does not. It calls `cffuCompleteOnTimeout` and then `handle`, which swallows the rejection and completes normally with the same list or tuple the accepting path returns. That `handle` runs in the delay thread, so the caller-visible stage completes normally there, and subsequent non-async actions also run there. The caller does not observe the rejection.
-
-This holds for every executor choice, including an explicit `executorWhenTimeout` on the static side. The affected paths, the comparison with the JDK, the liveness-versus-isolation trade-off, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 ## Known inconsistencies
 
@@ -139,8 +129,6 @@ These differences are published or harmless. They are recorded so that nobody "f
 | --- | --- | --- |
 | `CfTupleUtils.mostSuccessTupleOf` (2 to 5 elements) | The `Executor` parameter comes first. Every other `CfTupleUtils` method with an `Executor` takes it last. | By design, not to be fixed: it matches `CompletableFutureUtils.mostSuccessResultsOf(Executor, ...)`. See [The executor is an overload](#the-executor-is-an-overload). |
 | `m*Async` supply methods | The static methods name the element type `<T>`. The fluent methods name it `<E>` and return `MCffu<E, List<E>>`. | Naming only. No behavior difference. |
-| `@CheckReturnValue` explanation of the tuple `m*` and `thenM*` methods | The `*AndForget` name is written with a class prefix in some places (`CFU#mRunAsyncAndForget` in `CfTupleUtils`, `CffuFactory#mRunAsyncAndForget` in `CffuFactory.TupleOps`) and without one in others. | Text only. [check-return-value.md](../conventions/check-return-value.md) says to name the method with `use method`. |
-| `*AndForget` on `*Ops` | The static method has `@Contract`. The fluent method nested in `*Ops` does not. | Required, not an inconsistency: see `@Contract` in [api-design.md](api-design.md). |
 
 ## Checklist for a new or changed orchestration method
 
@@ -149,10 +137,10 @@ These differences are published or harmless. They are recorded so that nobody "f
 3. **Place it by the table.** Use the class given in [Where a method lives](#where-a-method-lives). Keep the policy order inside one action.
 4. **Name it by the rules.** Follow [Policy words in names](#policy-words-in-names). Do not rename published methods.
 5. **Take the executor from the rule.** A fluent method takes an explicit `Executor` only if it runs a user action. A timeout callback uses the default executor: see [The timeout executor](#the-timeout-executor).
-6. **Annotate.** `@CheckReturnValue` follows [check-return-value.md](../conventions/check-return-value.md). `*Of` and the stage factories also have `@Contract(pure = true)`. Do not write `@Contract("... -> this")` on a method nested in `*Ops`.
+6. **Annotate.** Follow [check-return-value.md](../conventions/check-return-value.md), including the [`@Contract` rules for `*Ops`](../conventions/check-return-value.md#contract).
 7. **`*AndForget`.** Follow [api-design.md](api-design.md).
 8. **Wording and Javadoc shape.** Javadoc and comments follow [wording.md](../conventions/wording.md).
    The summary sentence, the reference to the owning policy method, and the tags that must not be
    repeated follow [javadoc.md](../conventions/javadoc.md).
 9. **Update the counts.** If the number of names in a class changes, update the counts in [Where a method lives](#where-a-method-lives).
-10. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the lower-JDK run described in `AGENTS.md`.
+10. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the [lower-JDK run](../development/build-and-test.md#run-tests-on-a-lower-jdk-without-recompiling).

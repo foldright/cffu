@@ -1,16 +1,14 @@
 # API design
 
 Decisions for the public API.
-`must` / `must not` below are requirements.
-`should` is a recommendation: a legal alternative exists.
-See [wording.md](../conventions/wording.md) for those strengths.
+See [wording.md](../conventions/wording.md#choose-the-strength-first) for the strength of `must` and `should`.
 
 The current decision is `*AndForget`. Add later decisions as new sections.
 The classification of all orchestration methods, and where each one lives, is in [api-method-classification.md](api-method-classification.md).
 
 ## `*AndForget`
 
-`@CheckReturnValue` text for the sibling methods is in [check-return-value.md](../conventions/check-return-value.md).
+The `@CheckReturnValue` and `@Contract` rules are in [check-return-value.md](../conventions/check-return-value.md#andforget).
 The Javadoc text of these methods is in [javadoc.md](../conventions/javadoc.md#andforget).
 
 Read this section before adding or moving a `*AndForget` method.
@@ -21,7 +19,11 @@ A `*AndForget` method says the caller does not care about the computed value (`T
 
 A method that returns `CompletableFuture<Void>` or `Cffu<Void>` still returns that event. It is not `*AndForget`. The caller who keeps that stage can wait for the action and can see its exception. The caller who drops it loses the event without saying so.
 
-The forgotten work is a stage the method does not return. That stage is the return of the matching non-forget call (`runAsync`, `thenAccept`, `thenRun`, `thenAcceptBoth`, `runAfterBoth`, `acceptEither`, `runAfterEither`, or the existing multi-action and parallel calls). Pass that stage to `handleAllSwallowedExceptions`, then return the input stage. A method with no input stage returns `void`. Do not hide that pair behind another helper. Pass the action through when its type already matches the non-forget call.
+The forgotten work is a stage the method does not return. For one action, use the matching non-forget call (`runAsync`, `thenAccept`, `thenRun`, `thenAcceptBoth`, `runAfterBoth`, `acceptEither`, or `runAfterEither`). For multi-action and parallel calls, use the individual stages without building an aggregate (see [Cost](#cost)).
+
+Pass the forgotten stages to `handleAllSwallowedExceptions`, then return the input stage if there is one. Do not hide that pair behind another helper. Pass the action through when its type already matches the non-forget call. The default swallowed-exception handler reports action failures at WARN.
+
+`runAsyncAndForget`, `mRunAsyncAndForget`, and `parAcceptAsyncAndForget` have no input stage and return `void`. Methods with an input stage return that original stage so the caller can keep chaining.
 
 ### Cost
 
@@ -45,16 +47,6 @@ It reports the exceptions that the forgotten actions throw, which the plain meth
 That is a reporting benefit, and it is the work the caller would otherwise write. Do not count it as
 a performance loss.
 
-None of these differences is a reason to prefer `*AndForget`.
-Choose it when the caller does not want the value or the completion event, or when the signature
-should say so.
-
-Only a method that really allocates less carries the cost sentence in its Javadoc, and it names the
-benefit before the detail: `Compared with {@code X}, this method has a small performance benefit: it
-allocates no …`. The single-stage `CompletableFutureUtils` methods in the table save nothing, so they
-carry no cost sentence; the reader is not given a sentence that only lists what is missing.
-The Javadoc shape is in [javadoc.md](../conventions/javadoc.md#andforget).
-
 ### One method per action shape
 
 One `*AndForget` per action shape, not per completion policy. FailFast, AllSuccess, MostSuccess, Any, AnySuccess, and EitherSuccess do not get their own method. Those policies are visible only on the returned stage. `*AndForget` does not return that stage. The action still runs on the successful trigger of the plain method: the actions run, both stages succeeded, or the first completed stage completed normally.
@@ -69,24 +61,13 @@ A value-producing method points at the side-effect `*AndForget` of the same fami
 
 `*Of` methods compose stages that are already running. They have no `*AndForget`.
 
-Tuple methods have no tuple `*AndForget`. They keep pointing at `mRunAsyncAndForget` or `thenMAcceptAsyncAndForget`.
+Tuple methods have no tuple `*AndForget`. See the [sibling table](../conventions/check-return-value.md#the-annotation-on-the-siblings) for the exact targets, including the tuple forms.
 
 ### Where a method lives
 
-The static method and the fluent method match.
-
-| Methods | Static | Fluent |
-| --- | --- | --- |
-| `runAsyncAndForget` | `CompletableFutureUtils` | `CffuFactory` |
-| `mRunAsyncAndForget` | `CompletableFutureUtils`, `CfIterableUtils` | `CffuFactory`, `CffuFactory.IterableOps` |
-| `thenM*AndForget` | `CompletableFutureUtils`, `CfIterableUtils` | `BaseCffu`, `BaseCffu.IterableOps` |
-| `parAcceptAsyncAndForget` | `CfParallelUtils` | `CffuFactory.ParOps` |
-| `thenParAcceptAsyncAndForget` | `CfParallelUtils` | `MCffu.ParOps` |
-| single-action, `thenBoth*`, and `thenEither*` `*AndForget` | `CompletableFutureUtils` | `BaseCffu` |
-
-`Cffu` and `MCffu` inherit the `BaseCffu` methods.
-
-`runAsyncAndForget`, `mRunAsyncAndForget`, and `parAcceptAsyncAndForget` return `void`. Every `then*AndForget` returns the original stage.
+For `m*`, `thenM*`, `par*`, and `thenPar*`, follow the [static and fluent placement table](api-method-classification.md#where-a-method-lives).
+The single-action methods live in `CompletableFutureUtils` on the static side. On the fluent side,
+`runAsyncAndForget` lives in `CffuFactory`; the others, including the Both and Either forms, live in `BaseCffu`.
 
 ### Order
 
@@ -99,16 +80,3 @@ Variants of one action stay together. `*AndForget` is the last variant of that a
 A section comment names the action shapes in that section. It includes a shape whose methods this class does not declare, because `CompletableFuture` or `CompletionStage` already has them. The return type in the comment is the type that class returns. `CompletableFutureUtils` says `CompletableFuture`. `BaseCffu` and `CffuFactory` say `Cffu`.
 
 The comment stays on the action-shape dimension. Do not add a second line for `*AndForget`. Two dimensions in one list are hard to read.
-
-### `@Contract`
-
-A `then*AndForget` that returns the input stage has `@Contract` when the annotated method's receiver is that stage.
-
-- A static method uses `-> param1`. The first parameter is the input stage.
-- An instance method of `BaseCffu` uses `-> this`.
-
-A `void` `*AndForget` has no such contract.
-
-**Must not** put `@Contract("... -> this")` on a method nested in `*Ops` (`IterableOps`, `ParOps`, `TupleOps`).
-
-JetBrains `@Contract` return values are fixed tokens: `this`, `new`, `paramN`, and the other tokens in the [Contract](https://javadoc.io/doc/org.jetbrains/annotations/latest/org/jetbrains/annotations/Contract.html) documentation. `this` is defined as the qualifier value of the annotated method. It is the receiver of that method. There is no `Outer.this` token. On an `*Ops` method, `this` means the `*Ops` instance, not the enclosing `Cffu`, `MCffu`, or `CffuFactory`. This limit applies to every method nested in `*Ops`, not only to `*AndForget`.
