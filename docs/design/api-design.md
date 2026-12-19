@@ -11,7 +11,7 @@ The classification of all orchestration methods, and where each one lives, is in
 The `@CheckReturnValue` and `@Contract` rules are in [check-return-value.md](../development/check-return-value.md#andforget).
 The Javadoc text of these methods is in [javadoc.md](../development/javadoc.md#andforget).
 
-Read this section before adding or moving a `*AndForget` method.
+Read this section before adding, moving, or changing the behavior of a `*AndForget` method.
 
 ### What the name means
 
@@ -39,13 +39,24 @@ The gain depends on the family, because each method delegates to the simplest ca
 | `CompletableFutureUtils.mRunAsyncAndForget`, `CfParallelUtils.parAcceptAsyncAndForget` | `mRunAsync`, `parAcceptAsync` | The plain method must build an `allOf`-style aggregate stage, and `handleSwallowedExceptions` adds one mirror stage per input. `*AndForget` builds neither: it runs the actions and attaches `handleAllSwallowedExceptions` to them directly. |
 | `CffuFactory.mRunAsyncAndForget`, `CffuFactory.ParOps.parAcceptAsyncAndForget` | the same names on `CffuFactory` | As above, and no `Cffu` or `MCffu` wrapper object. |
 | `CompletableFutureUtils.thenAcceptAndForget`, `thenRunAndForget`, and their `Async` forms | `thenAccept`, `thenRun`, and their `Async` forms | The implementation is that call itself, which is the simplest available. No allocation is saved. |
-| `CompletableFutureUtils.thenM*AndForget`, `CfParallelUtils.thenParAcceptAsyncAndForget` | `thenMAccept*`, `thenMApply*`, `thenParAccept*` | The plain methods wrap the work in `thenCompose`, which allocates a dependent `CompletableFuture` and then flattens it. `*AndForget` uses `thenAccept` on the input stage and builds neither that stage nor an aggregate. |
+| `CompletableFutureUtils.thenMAcceptAsyncAndForget`, `thenMRunAsyncAndForget`, `CfParallelUtils.thenParAcceptAsyncAndForget` | `thenMAccept*`, `thenMApply*`, `thenMRun*`, `thenParAccept*` | The plain methods wrap the work in `thenCompose`, which allocates a dependent `CompletableFuture` and then flattens it. `*AndForget` attaches a dependent action on the input stage and builds neither that composed stage nor an aggregate. The trigger of each family is in [Trigger of `thenM*AndForget`](#trigger-of-thenmandforget). |
 | `BaseCffu`, `CffuFactory`, and `MCffu` `then*AndForget` | the same names on the fluent side | As above, and no `Cffu` or `MCffu` wrapper object. |
 
 `handleAllSwallowedExceptions` is not a cost that `*AndForget` introduces.
 It reports the exceptions that the forgotten actions throw, which the plain method reports too.
 That is a reporting benefit, and it is the work the caller would otherwise write. Do not count it as
 a performance loss.
+
+### Trigger of `thenM*AndForget`
+
+`thenMAcceptAsyncAndForget` and `thenParAcceptAsyncAndForget` trigger with `thenAccept`.
+`thenMRunAsyncAndForget` triggers with `thenRun`.
+The trigger runs on the completing thread, then submits the user actions on the supplied executor.
+
+**Must not** insert an extra async hop on the trigger, such as `thenRunAsync` or `thenAcceptAsync`
+without the supplied executor. The trigger only submits the actions. An extra hop uses
+`cfThis.defaultExecutor()`, can delay submission until after the method returns, and a rejected
+trigger drops the actions without a report.
 
 ### One method per action shape
 

@@ -1953,7 +1953,7 @@ public final class CompletableFutureUtils {
         requireArrayAndEleNonNull("action", actions);
 
         final Runnable[] copy = defensiveCopy ? actions.clone() : actions;
-        cfThis.thenRunAsync(() -> {
+        cfThis.thenRun(() -> {
             CompletableFuture<Void>[] inputs = wrapRunnables0(executor, copy);
             handleAllSwallowedExceptions("thenMRunAsyncAndForget", inputs);
         });

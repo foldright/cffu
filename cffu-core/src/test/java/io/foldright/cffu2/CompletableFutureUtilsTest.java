@@ -816,6 +816,23 @@ class CompletableFutureUtilsTest {
 
         sleep(MEDIAN_WAIT_MS);
         assertEquals(4, counter.get());
+
+        // Already-complete input: actions must be submitted on the supplied executor
+        // before thenMRunAsyncAndForget returns. An extra thenRunAsync hop would return first.
+        final CountDownLatch ran = new CountDownLatch(2);
+        final AtomicInteger submissions = new AtomicInteger();
+        final Executor countingExecutor = command -> {
+            submissions.incrementAndGet();
+            testExecutor.execute(command);
+        };
+        assertSame(completed, thenMRunAsyncAndForget(completed, countingExecutor, ran::countDown, ran::countDown));
+        assertEquals(2, submissions.get());
+        assertTrue(ran.await(LONG_WAIT_MS, MILLISECONDS));
+
+        final AtomicInteger failedCounter = new AtomicInteger();
+        thenMRunAsyncAndForget(failedFuture(rte), testExecutor, failedCounter::incrementAndGet);
+        sleep(MEDIAN_WAIT_MS);
+        assertEquals(0, failedCounter.get());
     }
 
     @Test
