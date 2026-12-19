@@ -16,6 +16,8 @@ cffu is a concurrency library: correctness, reliability and high performance are
   New features need comprehensive, relevant tests.
 - Before finishing, run [SpotBugs and the relevant quality checks](docs/development/build-and-test.md#static-analysis-and-quality-checks).
   `./mvnw test` does not run `lint`.
+- When Javadoc, tests and source disagree about external behavior, follow
+  [When sources disagree](docs/conventions/documentation.md#when-sources-disagree).
 
 ## Required reading by task
 
@@ -29,20 +31,30 @@ Read only the entries that apply, before starting the corresponding work.
   Never hand-edit `CffuApiCompatibilityTest.java`; [regenerate it](docs/development/build-and-test.md#generated-compatibility-test) after editing its source.
 - Before editing tests for coverage or deciding to leave a line uncovered,
   read [Writing tests for coverage](docs/development/writing-tests-for-coverage.md).
-- Before adding, removing, renaming or moving a static or fluent orchestration method
+- Before adding, removing, renaming, moving, or changing the behavior of a static or fluent orchestration method
   (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`), read [API method classification](docs/design/api-method-classification.md).
-- Before adding or moving a `*AndForget` method, changing `state()` or `cffuState()`,
+  When changing existing orchestration behavior, also read the [orchestration user guide](docs/guide/orchestration.md).
+  Keep the Chinese guide aligned as described in [Documentation conventions](docs/conventions/documentation.md#languages).
+- Before adding, moving, or changing the behavior of a `*AndForget` method, changing `state()` or `cffuState()`,
   or adding another API design decision, read [API design](docs/design/api-design.md). For `*AndForget`, also check
   [`@Contract` limits](docs/development/check-return-value.md#contract).
-- Before adding a stage-completing action to `peek0` / `peekAsync0`, adding a catch-all or changing a report message,
-  read [Exception handling](docs/design/exception-handling.md) for the two fire-and-forget reports,
-  completion responsibility, catch scope, exception naming and suppressed exceptions.
+- Before changing a method's return identity, read
+  [`@Contract` limits](docs/development/check-return-value.md#contract).
+- Before adding or changing an internal callback (`LLCF#peek0`, `LLCF#peekAsync0`, or
+  `CommonUtils#cffuInternalPeek0`), a unique completion path, executor-rejection handling, a catch-all,
+  or a report message, read [Exception handling](docs/design/exception-handling.md), including
+  [completion responsibility](docs/design/exception-handling.md#completion-responsibility),
+  for the two fire-and-forget reports, catch scope, exception naming and suppressed exceptions.
+  If the change is timeout hand-over, also read
+  [timeout hand-over rejection](docs/internals/timeout-handover-rejection.md).
 - Before changing `must` / `should` / `may`, `i.e.` / `e.g.`, fixed terms such as `minimal stage` or type-parameter
   `@param <X>` docs in code or documentation, read [Wording](docs/conventions/wording.md).
   Do not rewrite text it says to leave alone.
-- Before rewriting a method's Javadoc or changing its type-parameter tags, read [Javadoc](docs/development/javadoc.md)
+- Before adding a public method, rewriting a method's Javadoc or changing its type-parameter tags,
+  read [Javadoc](docs/development/javadoc.md)
   for the summary sentence, what to reference instead of restating and what not to document.
 - Before adding, removing or rewriting `@CheckReturnValue`, read the
   [placement and `explanation` rules](docs/development/check-return-value.md).
 - Before editing Markdown, read [Documentation conventions](docs/conventions/documentation.md)
-  and run the checks there before finishing.
+  and run the checks there before finishing. When a page has a translation, follow
+  [Languages](docs/conventions/documentation.md#languages).

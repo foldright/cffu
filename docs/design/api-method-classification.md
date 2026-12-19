@@ -2,7 +2,7 @@
 
 How the orchestration methods are classified, where each group lives, and why some combinations do not exist.
 
-Read this document before adding, removing, renaming, or moving an orchestration method: `m*`, `thenM*`, `par*`, `thenPar*`, and `*Of`, in their static, `Iterable`, `Tuple`, and fluent forms.
+Read this document before adding, removing, renaming, moving, or changing the behavior of an orchestration method: `m*`, `thenM*`, `par*`, `thenPar*`, and `*Of`, in their static, `Iterable`, `Tuple`, and fluent forms.
 The `*AndForget` rules are in [api-design.md](api-design.md#andforget). The annotation rules are in [check-return-value.md](../development/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
 
 Every gap and exception below states its reason. The reasons come from the code, the user guide, and the maintainer.
@@ -59,7 +59,7 @@ The static class and the fluent class match method by method. The fluent `thenM*
 | `CfTupleUtils`: `thenM*` | `BaseCffu.TupleOps` |
 | `CfParallelUtils`: `thenPar*` | `MCffu.ParOps` |
 
-`Cffu` and `MCffu` inherit the `BaseCffu` methods. `CompletableFutureUtils` and `CfIterableUtils` each have 35 orchestration names, the same names in the same order. `CfParallelUtils` has 22 (11 `par*`, 11 `thenPar*`). `CfTupleUtils` has 12.
+`Cffu` and `MCffu` inherit the `BaseCffu` methods.
 
 ### Order
 
@@ -108,7 +108,9 @@ On the static side, `mostSuccess*Of` is the only `*Of` group that takes an `Exec
 The fluent side has no overload with an executor. That is deliberate, not a missing method. The rule behind it:
 
 - A fluent method takes an explicit `Executor` only when it runs a user action (`m*`, `thenM*`, `par*`, `thenPar*`).
-- A timeout callback always uses the default executor. The `Cffu` timeout methods (`orTimeout`, `completeOnTimeout`) follow the same rule: they have no executor overload.
+- Fluent `mostSuccess*Of` and the fluent timeout methods (`Cffu#orTimeout`, `Cffu#completeOnTimeout`) use the factory default executor for the timeout hand-over. They have no executor overload.
+- A fluent method that runs a user action may take an explicit `Executor`. `CffuFactory#mSupplyMostSuccessAsync(Executor, ...)` passes that executor into both the actions and the timeout hand-over (`CompletableFutureUtils#mSupplyMostSuccessAsync`).
+- Static `mostSuccess*Of` uses `executorWhenTimeout` when given, otherwise `ASYNC_POOL`.
 - Each `*Of` strategy has exactly one method on `CffuFactory`.
 
 ### Reasons
@@ -132,15 +134,14 @@ These differences are published or harmless. They are recorded so that nobody "f
 
 ## Checklist for a new or changed orchestration method
 
-1. **Find the cell.** Locate the method in the [dimensions](#dimensions). If the combination is listed in [Combinations that do not exist](#combinations-that-do-not-exist), do not add it. To change such a rule, change the table and its reason first.
-2. **Add both sides.** Add the static method and the fluent method together, with the same name, the same overloads, and the same declaration order (see [Where a method lives](#where-a-method-lives)). A method that runs an action has the default and the explicit `Executor` overload.
+1. **Find the cell.** Locate the method in the [dimensions](#dimensions). If the combination is listed in [Combinations that do not exist](#combinations-that-do-not-exist), do not add it. To record a change to such a rule, change the table and its reason first. Adding a forbidden API, or any API addition that changes published combinations, compatibility, thread choice, exception, or cancellation semantics, needs a maintainer decision.
+2. **Add both sides.** Add the static method and the fluent method together, with the same name, the same overloads, and the same declaration order (see [Where a method lives](#where-a-method-lives)). A method that runs an action has the default and the explicit `Executor` overload. Fluent `mostSuccess*Of` is the documented exception: it has no executor overload. See [The timeout executor](#the-timeout-executor).
 3. **Place it by the table.** Use the class given in [Where a method lives](#where-a-method-lives). Keep the policy order inside one action.
 4. **Name it by the rules.** Follow [Policy words in names](#policy-words-in-names). Do not rename published methods.
-5. **Take the executor from the rule.** A fluent method takes an explicit `Executor` only if it runs a user action. A timeout callback uses the default executor: see [The timeout executor](#the-timeout-executor).
+5. **Take the executor from the rule.** A fluent method takes an explicit `Executor` only if it runs a user action. Fluent timeout methods and fluent `mostSuccess*Of` use the factory default executor for timeout hand-over: see [The timeout executor](#the-timeout-executor).
 6. **Annotate.** Follow [check-return-value.md](../development/check-return-value.md), including the [`@Contract` rules for `*Ops`](../development/check-return-value.md#contract).
 7. **`*AndForget`.** Follow [api-design.md](api-design.md).
 8. **Wording and Javadoc shape.** Javadoc and comments follow [wording.md](../conventions/wording.md).
    The summary sentence, the reference to the owning policy method, and the tags that must not be
    repeated follow [javadoc.md](../development/javadoc.md).
-9. **Update the counts.** If the number of names in a class changes, update the counts in [Where a method lives](#where-a-method-lives).
-10. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the [lower-JDK run](../development/build-and-test.md#run-tests-on-a-lower-jdk-without-recompiling).
+9. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the [lower-JDK run](../development/build-and-test.md#run-tests-on-a-lower-jdk-without-recompiling).

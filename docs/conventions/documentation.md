@@ -3,8 +3,29 @@
 ## Principles
 
 - **Single source of truth.** Explain each topic in one place. Summarize and link to it elsewhere.
+  - **Keep implementation details in the code.** Especially local details
+    that the code and its comments already explain. Do not restate the local mechanism.
 - **Organize by reader task.** Give users, contributors and agents a clear starting point for what they need to do.
 - **Progressive disclosure.** Put the main points first. Lead readers to details and rationale as needed.
+
+## When sources disagree
+
+A page can mix four kinds of statement. Keep them distinct.
+
+- **Published contract.** What a caller of the target version may rely on.
+- **Current implementation.** How the library does that today. An internals note records this.
+- **Design decision.** A maintainer choice, including a combination that does not exist and the reason it does not.
+- **Historical analysis.** How a defect was found or fixed. It explains the past.
+
+Build facts come from the POM, scripts and CI. External behavior of the target version comes from
+Javadoc, tests and source.
+
+When Javadoc, tests and source disagree, produce a minimal counterexample and stop. Leave the
+disagreement for the maintainer. A decision about compatibility, thread choice, exception or
+cancellation semantics goes to the maintainer.
+
+Keep a single source of truth, keep existing language versions aligned, and lead with the main points.
+An ordinary reference still does not require reading every linked page recursively.
 
 ## When to extend, split or merge a page
 
