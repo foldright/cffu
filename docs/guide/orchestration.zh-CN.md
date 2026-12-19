@@ -7,6 +7,7 @@
 
 - [根据输入选择编排方法](#%E6%A0%B9%E6%8D%AE%E8%BE%93%E5%85%A5%E9%80%89%E6%8B%A9%E7%BC%96%E6%8E%92%E6%96%B9%E6%B3%95)
 - [已有 `CompletableFuture` 的异常报告](#%E5%B7%B2%E6%9C%89-completablefuture-%E7%9A%84%E5%BC%82%E5%B8%B8%E6%8A%A5%E5%91%8A)
+- [完成、取消与异常报告](#%E5%AE%8C%E6%88%90%E5%8F%96%E6%B6%88%E4%B8%8E%E5%BC%82%E5%B8%B8%E6%8A%A5%E5%91%8A)
 - [返回所有结果](#%E8%BF%94%E5%9B%9E%E6%89%80%E6%9C%89%E7%BB%93%E6%9E%9C)
 - [快速失败：`AllFailFast`](#%E5%BF%AB%E9%80%9F%E5%A4%B1%E8%B4%A5allfailfast)
 - [首个成功结果：`AnySuccess`](#%E9%A6%96%E4%B8%AA%E6%88%90%E5%8A%9F%E7%BB%93%E6%9E%9Canysuccess)
@@ -45,6 +46,33 @@
 > 在关键业务逻辑中，使用这些方法注意实现好异常报告逻辑（尤其是不要吞异常）：
 > - 如何实现可以参考`cffu`实现代码，如`CompletableFutureUtils.mSupplyFailFastAsync()`
 > - `cffu`库提供了实现编排异常报告的支持工具类[`SwallowedExceptionHandleUtils`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/eh/SwallowedExceptionHandleUtils.html)
+
+## 完成、取消与异常报告
+
+返回的 `CF` 完成，并不表示其它输入任务已经停止。
+[`allResultsFailFastOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#allResultsFailFastOf(java.util.concurrent.CompletionStage...))
+在一个输入失败时完成返回的 `CF`，
+[`anySuccessOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#anySuccessOf(java.util.concurrent.CompletionStage...))
+在一个输入成功时完成返回的 `CF`。其余输入会继续运行。
+[`mostSuccessResultsOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#mostSuccessResultsOf(java.lang.Object,long,java.util.concurrent.TimeUnit,java.util.concurrent.CompletionStage...))
+可以在超时时完成返回的 `CF`，尚未完成的输入会继续运行。
+参见 [`AllFastFailDemo.java`](../../cffu-core/src/test/java/io/foldright/demo/AllFastFailDemo.java)。
+
+取消返回的 `CF` 不会取消输入 `CF`。
+[`Cffu.cancel`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/Cffu.html#cancel(boolean))
+用 `CancellationException` 完成该 `CF`。编排方法根据输入构造新的返回 `CF`，不会对输入调用 `cancel`。
+JDK 的 `allOf` / `anyOf` 也是如此。
+实现见 [`allFailFastOf0`](../../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java)
+和 [`anySuccessOf0`](../../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java)。
+
+返回的 `CF` 未携带的异常由谁报告：
+
+- `*Of` 方法接收已有的 `CF`。返回的 `CF` 至多携带一个异常。
+  其它输入异常仍留在输入 `CF` 上，库不会报告它们。
+  需要检查这些 `CF`，或使用 [`SwallowedExceptionHandleUtils`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/eh/SwallowedExceptionHandleUtils.html)。
+- `m*`、`thenM*`、`par*` 和 `thenPar*` 方法会创建输入任务。默认通过
+  `SwallowedExceptionHandleUtils` 以 WARN 日志报告返回的 `CF` 未携带的异常。
+  参见 [直接运行多个 `Action`](#%E7%9B%B4%E6%8E%A5%E8%BF%90%E8%A1%8C%E5%A4%9A%E4%B8%AA-action)。
 
 ## 返回所有结果
 
@@ -189,7 +217,8 @@ cffuFactory.completedFuture("task").thenMAcceptAsync(
 ## 异步并行处理集合数据
 
 对于多个数据进行异步并行处理是业务常见需求，但使用`CompletableFuture`实现会比较繁琐复杂；
-也模糊了业务流程，且简单实现**会吞异常**❗
+也模糊了业务流程，且简单实现**可能吞异常**❗
+返回的 `CF` 至多携带一个异常；其它失败若实现未报告，可能无人报告。
 
 `cffu`提供了异步并行处理的方法，解决上述问题。
 

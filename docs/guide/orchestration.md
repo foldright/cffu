@@ -7,6 +7,7 @@
 
 - [Choose by input](#choose-by-input)
 - [Reporting exceptions from existing stages](#reporting-exceptions-from-existing-stages)
+- [Completion, cancellation and exception reporting](#completion-cancellation-and-exception-reporting)
 - [Collect all results](#collect-all-results)
 - [Fail fast: `AllFailFast`](#fail-fast-allfailfast)
 - [First success: `AnySuccess`](#first-success-anysuccess)
@@ -55,6 +56,33 @@ Compared to the above method groups (multiple `Action`s/multiple data), these me
 > - For implementation reference, see `cffu` implementation code, such as `CompletableFutureUtils.mSupplyFailFastAsync()`
 > - The `cffu` library provides support utility class [`SwallowedExceptionHandleUtils`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/eh/SwallowedExceptionHandleUtils.html)
     for implementing orchestration exception reporting
+
+## Completion, cancellation and exception reporting
+
+Completing the returned stage does not mean the other input tasks have stopped.
+[`allResultsFailFastOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#allResultsFailFastOf(java.util.concurrent.CompletionStage...))
+completes the returned stage when one input fails, and
+[`anySuccessOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#anySuccessOf(java.util.concurrent.CompletionStage...))
+completes it when one input succeeds. Remaining inputs keep running.
+[`mostSuccessResultsOf`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#mostSuccessResultsOf(java.lang.Object,long,java.util.concurrent.TimeUnit,java.util.concurrent.CompletionStage...))
+can complete the returned stage at timeout while unfinished inputs continue.
+See [`AllFastFailDemo.java`](../../cffu-core/src/test/java/io/foldright/demo/AllFastFailDemo.java).
+
+Cancellation of the returned stage does not cancel the input stages.
+[`Cffu.cancel`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/Cffu.html#cancel(boolean))
+completes that stage with a `CancellationException`. Orchestration methods build a new returned
+stage from the inputs and do not call `cancel` on those inputs. JDK `allOf` / `anyOf` behave the same way.
+Implementation: [`allFailFastOf0`](../../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java)
+and [`anySuccessOf0`](../../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java).
+
+Who reports exceptions that the returned stage does not carry:
+
+- `*Of` methods take existing stages. The returned stage carries at most one exception.
+  Other input exceptions stay on the input stages. The library does not report them.
+  Inspect those stages, or use [`SwallowedExceptionHandleUtils`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/eh/SwallowedExceptionHandleUtils.html).
+- `m*`, `thenM*`, `par*` and `thenPar*` methods create the input work. By default they report
+  exceptions not carried by the returned stage through `SwallowedExceptionHandleUtils` (WARN log).
+  See [Run multiple actions](#run-multiple-actions).
 
 ## Collect all results
 
@@ -229,6 +257,8 @@ cffuFactory.completedFuture("task").thenMAcceptAsync(
 Async parallel processing of multiple data items is a common business requirement,
 but implementing it via the `CompletableFuture` is cumbersome and complex,
 also obscures the business logic, and a simple implementation **may swallow exceptions**❗
+A returned stage carries at most one exception; other failures may stay unreported unless the
+implementation reports them.
 
 `cffu` provides methods for async parallel data processing to solve these problems.
 
