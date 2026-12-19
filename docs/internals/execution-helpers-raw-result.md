@@ -1,6 +1,6 @@
 # Why `getRawResult` and `setRawResult` are not tested
 
-Codecov shows four lines in [`ExecutionHelpers.java`](../cffu-core/src/main/java/io/foldright/cffu2/ExecutionHelpers.java) as uncovered: `getRawResult` and `setRawResult` on `CfCompleterBySupplier` and `CfExCompleterBySupplier`.
+Codecov shows four lines in [`ExecutionHelpers.java`](../../cffu-core/src/main/java/io/foldright/cffu2/ExecutionHelpers.java) as uncovered: `getRawResult` and `setRawResult` on `CfCompleterBySupplier` and `CfExCompleterBySupplier`.
 
 No code change, and no new test. Those lines stay uncovered.
 
@@ -25,7 +25,7 @@ This shape comes from JDK `CompletableFuture.AsyncSupply` and `AsyncRun`. The cl
 
 ## Who creates the tasks
 
-The only callers are in [`CompletableFutureUtils`](../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java):
+The only callers are in [`CompletableFutureUtils`](../../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java):
 
 - `completeAsync` builds a `CfCompleterBySupplier` only on Java 8. On Java 9 and newer it calls `CompletableFuture.completeAsync`, so this class is not created.
 - `completeExceptionallyAsync` builds a `CfExCompleterBySupplier` on every supported JDK.
@@ -82,7 +82,7 @@ The difference only changes the `ForkJoinTask` status. On Java 8, a `true` retur
 
 ## Why the existing tests do not reach them
 
-[`CompletableFutureUtilsTest.test_write`](../cffu-core/src/test/java/io/foldright/cffu2/CompletableFutureUtilsTest.java) is the test for `completeAsync` and `completeExceptionallyAsync`. It checks the `CompletableFuture`: success, a supplier that throws, and a future that is already complete. It never sees the `ForkJoinTask`.
+[`CompletableFutureUtilsTest.test_write`](../../cffu-core/src/test/java/io/foldright/cffu2/CompletableFutureUtilsTest.java) is the test for `completeAsync` and `completeExceptionallyAsync`. It checks the `CompletableFuture`: success, a supplier that throws, and a future that is already complete. It never sees the `ForkJoinTask`.
 
 ```mermaid
 flowchart TD

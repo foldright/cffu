@@ -44,7 +44,7 @@ The failed stage is the one returned by `switchExecutorIfTriggersInCfDelayerThre
 
 `mostSuccess*Of` does not return that stage. It calls `cffuCompleteOnTimeout` and then `handle`. The `handle` discards the rejection and reads the inputs with `getSuccessNow`, the same read the accepting path performs, so the caller receives the same list or tuple and does not observe the rejection. `completeOnTimeout` has already completed its own future before the hand-over is attempted, so that read does not depend on the hand-over succeeding. The `handle` runs in the delay thread and completes the caller-visible stage there, so subsequent non-async actions of that stage also run in the delay thread. If the hand-over stage were left incomplete, the `handle` would not run, and the caller-visible stage would stay incomplete too.
 
-The rejection is delivered through the hand-over stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](exception-handling.md).
+The rejection is delivered through the hand-over stage and is not logged separately: it is a legal failure of `Executor#execute`, so reporting it as an escaped cffu-internal exception from the fire-and-forget action would mislead. See [exception-handling.md](../design/exception-handling.md).
 
 ## Why the result is the rejection
 
@@ -71,7 +71,7 @@ The rejection result costs the timeout contract of the methods that return the h
 
 `mostSuccess*Of` stands outside this choice. Its `handle` discards the rejection and returns the timeout list or tuple, and that `handle` runs in the delay thread. Completing the hand-over stage with the timeout result would produce that same list or tuple.
 
-JDK `*Async` completes a dependent stage exceptionally when its executor rejects the task. The rejected task here is the transfer `completeCf0(ret, v, ex)`; the dependents of `ret` then run on the completing thread. The implementation keeps the rejection because of those dependents and the visibility above. The decision is recorded in [exception-handling.md](exception-handling.md).
+JDK `*Async` completes a dependent stage exceptionally when its executor rejects the task. The rejected task here is the transfer `completeCf0(ret, v, ex)`; the dependents of `ret` then run on the completing thread. The implementation keeps the rejection because of those dependents and the visibility above. The decision is recorded in [exception-handling.md](../design/exception-handling.md).
 
 ## Paths
 
@@ -135,5 +135,5 @@ exceptionally with the rejection.
 
 ## Related
 
-- [api-method-classification.md](api-method-classification.md), section The timeout executor: why the fluent `mostSuccess*Of` has no executor overload, and why that adds no risk compared with passing an executor explicitly.
+- [api-method-classification.md](../design/api-method-classification.md), section The timeout executor: why the fluent `mostSuccess*Of` has no executor overload, and why that adds no risk compared with passing an executor explicitly.
 - `ConcurrencyLimitExecutorRejectionTest.kt`: tests the executor's own rejection, not this path.

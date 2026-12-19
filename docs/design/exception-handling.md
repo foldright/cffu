@@ -1,7 +1,7 @@
 # Exception handling: practices and rules
 
 Status: convention.
-Worked example: the timeout hand-over rejection fix (2026-12), see [timeout-handover-rejection.md](timeout-handover-rejection.md).
+Worked example: the timeout hand-over rejection fix (2026-12), see [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 ## Principles
 
@@ -119,6 +119,6 @@ Kept so that they are not re-litigated. The date is the month of the decision.
 
 ## Related
 
-- [timeout-handover-rejection.md](timeout-handover-rejection.md)
+- [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md)
 - [api-method-classification.md](api-method-classification.md), section The timeout executor
-- [wording.md](wording.md)
+- [wording.md](../conventions/wording.md)

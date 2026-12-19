@@ -417,7 +417,7 @@ public final class LLCF {
                 } catch (Throwable e1) {
                     // The executor rejected the task. The promise is the only completer of the returned stage,
                     // so complete it exceptionally with the rejection instead of leaving the stage incomplete;
-                    // this follows the same rule as the timeout hand-over, see docs/exception-handling.md.
+                    // this follows the same rule as the timeout hand-over, see docs/design/exception-handling.md.
                     safeAddSuppressedEx(ex, e1);
                     completeCf0(promise, null, e1);
                 }
@@ -463,7 +463,7 @@ public final class LLCF {
                     // with the rejection, the way CompletableFuture completes an *Async dependent whose
                     // executor rejects the task.
                     // Do not rethrow to cffuInternalPeek0: the failure is handled and delivered through ret,
-                    // so reporting it as an uncaught exception would mislead (see docs/exception-handling.md).
+                    // so reporting it as an uncaught exception would mislead (see docs/design/exception-handling.md).
                     // A pathological executor that submits and then throws races with the submitted task;
                     // both paths go through CompletableFuture#complete/#completeExceptionally (an atomic
                     // CAS), so ret still completes exactly once.

@@ -3,7 +3,7 @@
 How the orchestration methods are classified, where each group lives, and why some combinations do not exist.
 
 Read this document before adding, removing, renaming, or moving an orchestration method: `m*`, `thenM*`, `par*`, `thenPar*`, and `*Of`, in their static, `Iterable`, `Tuple`, and fluent forms.
-The `*AndForget` rules are in [api-design.md](api-design.md). The `@CheckReturnValue` text is in [check-return-value.md](check-return-value.md). The strength of `must` / `should` is in [wording.md](wording.md).
+The `*AndForget` rules are in [api-design.md](api-design.md). The `@CheckReturnValue` text is in [check-return-value.md](../conventions/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
 
 Every gap and exception below states its reason. The reasons come from the code, the README, and the maintainer.
 
@@ -129,7 +129,7 @@ If the hand-over executor rejects the task, `LLCF#switchExecutorIfTriggersInCfDe
 
 `mostSuccess*Of` does not. It calls `cffuCompleteOnTimeout` and then `handle`, which swallows the rejection and completes normally with the same list or tuple the accepting path returns. That `handle` runs in the delay thread, so the caller-visible stage completes normally there, and subsequent non-async actions also run there. The caller does not observe the rejection.
 
-This holds for every executor choice, including an explicit `executorWhenTimeout` on the static side. The affected paths, the comparison with the JDK, the liveness-versus-isolation trade-off, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](timeout-handover-rejection.md).
+This holds for every executor choice, including an explicit `executorWhenTimeout` on the static side. The affected paths, the comparison with the JDK, the liveness-versus-isolation trade-off, and the remaining limitation (an executor that accepts the task and never runs it) are in [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 ## Known inconsistencies
 
@@ -139,7 +139,7 @@ These differences are published or harmless. They are recorded so that nobody "f
 | --- | --- | --- |
 | `CfTupleUtils.mostSuccessTupleOf` (2 to 5 elements) | The `Executor` parameter comes first. Every other `CfTupleUtils` method with an `Executor` takes it last. | By design, not to be fixed: it matches `CompletableFutureUtils.mostSuccessResultsOf(Executor, ...)`. See [The executor is an overload](#the-executor-is-an-overload). |
 | `m*Async` supply methods | The static methods name the element type `<T>`. The fluent methods name it `<E>` and return `MCffu<E, List<E>>`. | Naming only. No behavior difference. |
-| `@CheckReturnValue` explanation of the tuple `m*` and `thenM*` methods | The `*AndForget` name is written with a class prefix in some places (`CFU#mRunAsyncAndForget` in `CfTupleUtils`, `CffuFactory#mRunAsyncAndForget` in `CffuFactory.TupleOps`) and without one in others. | Text only. [check-return-value.md](check-return-value.md) says to name the method with `use method`. |
+| `@CheckReturnValue` explanation of the tuple `m*` and `thenM*` methods | The `*AndForget` name is written with a class prefix in some places (`CFU#mRunAsyncAndForget` in `CfTupleUtils`, `CffuFactory#mRunAsyncAndForget` in `CffuFactory.TupleOps`) and without one in others. | Text only. [check-return-value.md](../conventions/check-return-value.md) says to name the method with `use method`. |
 | `*AndForget` on `*Ops` | The static method has `@Contract`. The fluent method nested in `*Ops` does not. | Required, not an inconsistency: see `@Contract` in [api-design.md](api-design.md). |
 
 ## Checklist for a new or changed orchestration method
@@ -149,10 +149,10 @@ These differences are published or harmless. They are recorded so that nobody "f
 3. **Place it by the table.** Use the class given in [Where a method lives](#where-a-method-lives). Keep the policy order inside one action.
 4. **Name it by the rules.** Follow [Policy words in names](#policy-words-in-names). Do not rename published methods.
 5. **Take the executor from the rule.** A fluent method takes an explicit `Executor` only if it runs a user action. A timeout callback uses the default executor: see [The timeout executor](#the-timeout-executor).
-6. **Annotate.** `@CheckReturnValue` follows [check-return-value.md](check-return-value.md). `*Of` and the stage factories also have `@Contract(pure = true)`. Do not write `@Contract("... -> this")` on a method nested in `*Ops`.
+6. **Annotate.** `@CheckReturnValue` follows [check-return-value.md](../conventions/check-return-value.md). `*Of` and the stage factories also have `@Contract(pure = true)`. Do not write `@Contract("... -> this")` on a method nested in `*Ops`.
 7. **`*AndForget`.** Follow [api-design.md](api-design.md).
-8. **Wording and Javadoc shape.** Javadoc and comments follow [wording.md](wording.md).
+8. **Wording and Javadoc shape.** Javadoc and comments follow [wording.md](../conventions/wording.md).
    The summary sentence, the reference to the owning policy method, and the tags that must not be
-   repeated follow [javadoc.md](javadoc.md).
+   repeated follow [javadoc.md](../conventions/javadoc.md).
 9. **Update the counts.** If the number of names in a class changes, update the counts in [Where a method lives](#where-a-method-lives).
 10. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the lower-JDK run described in `AGENTS.md`.

@@ -1,4 +1,4 @@
-# <div align="center"><a href="#dummy"><img src="https://github.com/foldright/cffu/assets/1063891/124658cd-025f-471e-8da1-7eea0e482915" alt="🦝 CompletableFuture-Fu(CF-Fu)"></a></div>
+# <div align="center"><img src="https://github.com/foldright/cffu/assets/1063891/124658cd-025f-471e-8da1-7eea0e482915" alt="🦝 CompletableFuture-Fu(CF-Fu)"></div>
 
 <p align="center">
 <a href="https://github.com/foldright/cffu/actions/workflows/fast_ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/foldright/cffu/fast_ci.yaml?branch=2.x-dev&logo=github&logoColor=white&label=fast%20ci" alt="Fast Build CI"></a>
@@ -28,7 +28,7 @@ usage experience and reduces misuse, enabling more convenient, efficient, and sa
 
 Welcome 👏💖
 
-<a href="#dummy"><img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="23%" align="right" alt="shifu" /></a>
+<img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="23%" align="right" alt="shifu" />
 
 - For suggestions and questions, [submit an Issue](https://github.com/foldright/cffu/issues/new)
 - For contributions and improvements, play [fork](https://github.com/foldright/cffu/fork) and pull request dance
@@ -730,7 +730,7 @@ The `cffu` library provides timeout-safe new implementation methods:
 
 When the hand-over executor accepts the completion task, these methods ensure that business logic won't execute in `CF`'s single-thread delay scheduler.
 
-If the executor rejects the hand-over, this rejection path **breaks the delay-thread isolation guarantee to preserve liveness**: the returned stage is completed exceptionally with the rejection in the delay thread, so subsequent non-async actions that handle the exceptional completion also run there. This prevents the returned stage from remaining incomplete forever, deliberately choosing liveness over delay-thread isolation on the rejection path. See [Timeout hand-over: rejecting executor](docs/timeout-handover-rejection.md).
+If the executor rejects the hand-over, this rejection path **breaks the delay-thread isolation guarantee to preserve liveness**: the returned stage is completed exceptionally with the rejection in the delay thread, so subsequent non-async actions that handle the exceptional completion also run there. This prevents the returned stage from remaining incomplete forever, deliberately choosing liveness over delay-thread isolation on the rejection path. See [Timeout hand-over: rejecting executor](docs/internals/timeout-handover-rejection.md).
 
 For more information, see:
 
@@ -857,7 +857,7 @@ Corresponding to three groups of variant methods:
   - Corresponding method group `CfTupleUtils.*TupleOf`
 
 For the full classification of the orchestration methods, including the combinations that do not exist and the reasons,
-see [api-method-classification.md](docs/api-method-classification.md).
+see [api-method-classification.md](docs/design/api-method-classification.md).
 
 ### 3.2 best practices for selecting orchestration methods 🏆
 
@@ -1001,4 +1001,4 @@ Compared to the above method groups (multiple `Action`s/multiple data), these me
 
 Yes, it may remind you of the cute raccoon shifu from "Kung Fu Panda"~ 🦝
 
-<a href="#dummy"><img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="40%" alt="shifu" /></a>
+<img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="40%" alt="shifu" />

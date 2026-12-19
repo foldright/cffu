@@ -5,7 +5,7 @@ A lit line is a side effect of that assertion. An uncovered line is not, by itse
 
 `must` / `must not` below are requirements.
 `should` is a recommendation: a legal alternative exists, and the following text says what it costs.
-See [wording.md](wording.md) for those strengths.
+See [wording.md](../conventions/wording.md) for those strengths.
 
 Read this document before adding a test for an uncovered line, or before deciding to leave a line uncovered.
 
@@ -23,7 +23,7 @@ Read this document before adding a test for an uncovered line, or before decidin
 **Must** add a behavior test for a line a caller can reach.
 
 **Must** leave an unreachable line uncovered and record why, in a new note in `docs/`
-or in an existing explanation such as [execution-helpers-raw-result.md](execution-helpers-raw-result.md).
+or in an existing explanation such as [execution-helpers-raw-result.md](../internals/execution-helpers-raw-result.md).
 
 Reason: a test that only forces the line to run does not protect a behavior.
 The report can stay below 100%. That is an acceptable result.
@@ -45,7 +45,7 @@ Reason: the test then locks the contract.
 Renaming a field or splitting a private method keeps the test green when the behavior stays the same.
 
 Example: caller-thread reuse in
-[`ConcurrencyLimitExecutor`](../cffu-core/src/main/java/io/foldright/cffu2/ConcurrencyLimitExecutor.java).
+[`ConcurrencyLimitExecutor`](../../cffu-core/src/main/java/io/foldright/cffu2/ConcurrencyLimitExecutor.java).
 `execute` treats the run as synchronous only when the task runs on the caller thread and `execute` has not returned yet.
 A later reuse of that same thread is asynchronous and drains the queue.
 A single-thread pool calls `execute` twice and returns; that same thread later runs the worker.
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Example: [`LLCF.relayAsync0`](../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java)
+Example: [`LLCF.relayAsync0`](../../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java)
 completes directly when the input completes on the caller thread after `peek0` has returned.
 Count executor hops. After `relayAsync0` returns, complete the input on the caller thread
 and assert the hop count is 0 and the relayed stage has the computed value.
@@ -90,7 +90,7 @@ On Java 19 and newer the same test runs the JDK default methods.
 
 **Must** cover each arm of a `static final` choice in a JVM that was started with that choice already latched.
 
-[`LLCF.ASYNC_POOL`](../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java) is the case.
+[`LLCF.ASYNC_POOL`](../../cffu-core/src/main/java/io/foldright/cffu2/LLCF.java) is the case.
 Java 9 and newer call `CompletableFuture.defaultExecutor()` and do not evaluate the inner ternary.
 On Java 8 the field is:
 
@@ -103,7 +103,7 @@ USE_COMMON_POOL ? ForkJoinPool.commonPool() : new ThreadPerTaskExecutor()
 which runs before any test can call `System.setProperty`.
 One JVM therefore executes exactly one arm.
 
-[`scripts/integration_test`](../scripts/integration_test) already runs Java 8 twice:
+[`scripts/integration_test`](../../scripts/integration_test) already runs Java 8 twice:
 
 - `parallelism=1` takes `ThreadPerTaskExecutor`
 - a second JVM with `parallelism=2` takes `ForkJoinPool.commonPool()`
@@ -156,7 +156,7 @@ These lines stay uncovered for that reason:
   The log runs only after that invariant has already failed.
 - `CfCompleterBySupplier` / `CfExCompleterBySupplier` `getRawResult` and `setRawResult`,
   and a second `run()` after `dep` or `fn` is already null.
-  The full reason for the raw-result methods is [execution-helpers-raw-result.md](execution-helpers-raw-result.md).
+  The full reason for the raw-result methods is [execution-helpers-raw-result.md](../internals/execution-helpers-raw-result.md).
   `completeAsync` (Java 8) and `completeExceptionallyAsync` submit the task once as a `Runnable`.
   `ForkJoinPool` calls `exec()`, which calls `run()` once.
   Success, a supplier exception, and an already completed future stay covered by `CompletableFutureUtilsTest`.
@@ -178,7 +178,7 @@ The assertion reads `ForkJoinPool.getCommonPoolParallelism()` and compares the e
 
 Production and test comments state the version branch: Java 9 and newer use `defaultExecutor()`;
 the inner ternary is Java 8 only; this JVM asserts the arm it was started with. How the second JVM is launched,
-and how JaCoCo merges the two runs, stays in [`scripts/integration_test`](../scripts/integration_test).
+and how JaCoCo merges the two runs, stays in [`scripts/integration_test`](../../scripts/integration_test).
 
 Reason: a reader of `LLCF` needs the branch. The launch command changes.
 Putting it in a source comment welds a CI detail into the implementation note.
@@ -206,7 +206,7 @@ That drop is the goal of the deletion, not a regression to restore.
 1. Name the uncovered line and which of the three classes above it belongs to.
 2. For a reachable line, add the assertion a caller can see. Run `./mvnw test -pl cffu-core -Dtest=...`.
 3. For an unreachable line, add no test. Point at the existing note, or write a new note in `docs/`.
-4. For a once-per-process arm, extend the JVM that [`scripts/integration_test`](../scripts/integration_test)
+4. For a once-per-process arm, extend the JVM that [`scripts/integration_test`](../../scripts/integration_test)
    already starts with the property set on the command line.
    Assert the arm inside the test. Do not set the property after the JVM is up.
 5. Re-read the comment. It names the Java version branch. The script names the extra JVM.

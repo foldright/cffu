@@ -1,4 +1,4 @@
-# <div align="center"><a href="#dummy"><img src="https://github.com/foldright/cffu/assets/1063891/124658cd-025f-471e-8da1-7eea0e482915" alt="🦝 CompletableFuture-Fu(CF-Fu)"></a></div>
+# <div align="center"><img src="https://github.com/foldright/cffu/assets/1063891/124658cd-025f-471e-8da1-7eea0e482915" alt="🦝 CompletableFuture-Fu(CF-Fu)"></div>
 
 <p align="center">
 <a href="https://github.com/foldright/cffu/actions/workflows/fast_ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/foldright/cffu/fast_ci.yaml?branch=2.x-dev&logo=github&logoColor=white&label=fast%20ci" alt="Fast Build CI"></a>
@@ -26,7 +26,7 @@
 
 欢迎 👏 💖
 
-<a href="#dummy"><img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="23%" align="right" alt="shifu" /></a>
+<img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="23%" align="right" alt="shifu" />
 
 - 建议和提问，[提交 Issue](https://github.com/foldright/cffu/issues/new)
 - 贡献和改进，[Fork 后提通过 Pull Request 贡献代码](https://github.com/foldright/cffu/fork)
@@ -623,7 +623,7 @@ public class CfParallelDemo {
 
 超时发生时，这些方法会把完成动作移交（hand-over）给 executor 执行。当 executor 接受该移交任务时，这些方法保证业务逻辑不会在`CF`的单线程延迟调度器中执行。
 
-如果 executor 拒绝该移交，这条拒绝路径会**为了保证活性而破坏延迟调度线程隔离保证**：返回的 stage 会在延迟调度线程中以拒绝异常完成，因此处理该异常完成的后续非 async action 也会在该线程执行。这避免了返回的 stage 永久未完成。在拒绝路径上，活性优先于延迟调度线程隔离。详见[超时移交（hand-over）：executor 拒绝](timeout-handover-rejection.md)。
+如果 executor 拒绝该移交，这条拒绝路径会**为了保证活性而破坏延迟调度线程隔离保证**：返回的 stage 会在延迟调度线程中以拒绝异常完成，因此处理该异常完成的后续非 async action 也会在该线程执行。这避免了返回的 stage 永久未完成。在拒绝路径上，活性优先于延迟调度线程隔离。详见[超时移交（hand-over）：executor 拒绝](internals/timeout-handover-rejection.md)。
 
 更多说明参见：
 
@@ -728,7 +728,7 @@ public class CfParallelDemo {
 - 输入异质的不同类型，输入类型是`Tuple`
   - 对应方法分组`CfTupleUtils.*TupleOf`
 
-编排方法的完整分类（包括不存在的组合及其原因）参见 [api-method-classification.md](api-method-classification.md)（英文）。
+编排方法的完整分类（包括不存在的组合及其原因）参见 [api-method-classification.md](design/api-method-classification.md)（英文）。
 
 ### 3.2 编排方法选用的最佳实践 🏆
 
@@ -860,4 +860,4 @@ public class CfParallelDemo {
 
 嗯嗯，想到了《功夫熊猫》里可爱的小浣熊师傅吧～ 🦝
 
-<a href="#dummy"><img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="40%" alt="shifu" /></a>
+<img src="https://user-images.githubusercontent.com/1063891/230850403-87ff74de-1acb-4aff-b9b4-632e4e51e225.png" width="40%" alt="shifu" />

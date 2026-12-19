@@ -41,7 +41,7 @@ public class CffuDemo {
 }
 ```
 
-> \# 完整可运行的Demo代码参见[`CffuDemo.java`](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu/CffuDemo.java)。
+> \# 完整可运行的Demo代码参见[`CffuDemo.java`](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu2/CffuDemo.java)。
 
 ### 2) `CompletableFutureUtils`工具类
 
@@ -82,4 +82,4 @@ public class CompletableFutureUtilsDemo {
 }
 ```
 
-> \# 完整可运行的Demo代码参见[`CompletableFutureUtilsDemo.java`](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu/CompletableFutureUtilsDemo.java)。
+> \# 完整可运行的Demo代码参见[`CompletableFutureUtilsDemo.java`](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu2/CompletableFutureUtilsDemo.java)。

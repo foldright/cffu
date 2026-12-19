@@ -3,15 +3,15 @@
 Decisions for the public API.
 `must` / `must not` below are requirements.
 `should` is a recommendation: a legal alternative exists.
-See [wording.md](wording.md) for those strengths.
+See [wording.md](../conventions/wording.md) for those strengths.
 
 The current decision is `*AndForget`. Add later decisions as new sections.
 The classification of all orchestration methods, and where each one lives, is in [api-method-classification.md](api-method-classification.md).
 
 ## `*AndForget`
 
-`@CheckReturnValue` text for the sibling methods is in [check-return-value.md](check-return-value.md).
-The Javadoc text of these methods is in [javadoc.md](javadoc.md#andforget).
+`@CheckReturnValue` text for the sibling methods is in [check-return-value.md](../conventions/check-return-value.md).
+The Javadoc text of these methods is in [javadoc.md](../conventions/javadoc.md#andforget).
 
 Read this section before adding or moving a `*AndForget` method.
 
@@ -53,7 +53,7 @@ Only a method that really allocates less carries the cost sentence in its Javado
 benefit before the detail: `Compared with {@code X}, this method has a small performance benefit: it
 allocates no …`. The single-stage `CompletableFutureUtils` methods in the table save nothing, so they
 carry no cost sentence; the reader is not given a sentence that only lists what is missing.
-The Javadoc shape is in [javadoc.md](javadoc.md#andforget).
+The Javadoc shape is in [javadoc.md](../conventions/javadoc.md#andforget).
 
 ### One method per action shape
 

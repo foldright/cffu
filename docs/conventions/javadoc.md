@@ -8,8 +8,8 @@ See [wording.md](wording.md) for those strengths and for the choice of words.
 
 Read this before rewriting a method's Javadoc.
 The classification of the orchestration methods is in
-[api-method-classification.md](api-method-classification.md).
-The `*AndForget` design decisions and their cost are in [api-design.md](api-design.md).
+[api-method-classification.md](../design/api-method-classification.md).
+The `*AndForget` design decisions and their cost are in [api-design.md](../design/api-design.md).
 
 ## Why the text is not written per method
 
@@ -102,7 +102,7 @@ noun as `@param executor`. `Executor` is the type name, for a sentence that link
 A quotation of that Javadoc keeps the JDK's words.
 
 `executorWhenTimeout` is a different parameter. The timeout hand-over paragraph names that executor.
-That paragraph stays where it is. See [timeout-handover-rejection.md](timeout-handover-rejection.md).
+That paragraph stays where it is. See [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 Container aliases (`Iterable variant of`, `Tuple variant of`) carry the reference and nothing else.
 The referenced method states the executor.
@@ -122,7 +122,7 @@ The overload that takes an `Executor` ends that sentence with `using the supplie
 Do not write implementation verbs in the summary: `wraps input suppliers to CompletableFuture by
 supplyAsync`, `wrapping each element's function computation into`, `by runAsync(Runnable)`. They say
 how the method is built. Use them only where the mechanism is itself the contract, such as the
-hand-over paragraph in [timeout-handover-rejection.md](timeout-handover-rejection.md).
+hand-over paragraph in [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 #### What a compound method must not document
 
@@ -157,7 +157,7 @@ method, and it is not obvious, so these blocks keep one extra paragraph stating 
 position contains `null`. Keep it there and nowhere else.
 
 The reason to choose one container over another is in
-[api-method-classification.md](api-method-classification.md#combinations-that-do-not-exist) and in
+[api-method-classification.md](../design/api-method-classification.md#combinations-that-do-not-exist) and in
 section 3.2 of the README, not here.
 
 ### `*AndForget`
@@ -185,7 +185,7 @@ Four statements, in this order:
    A method that delegates straight to the matching JDK call saves no allocation, so it carries no
    cost sentence at all. Do not write a sentence that only lists what is missing without naming the
    benefit, and do not turn the note into a recommendation. Which family gets which sentence is in
-   [api-design.md](api-design.md#cost).
+   [api-design.md](../design/api-design.md#cost).
 
 ## Wording that the rest of the library already fixes
 
@@ -196,7 +196,7 @@ strength of `must` / `should` / `may` / `will` are set by
 ## Checklist
 
 1. **Place the method.** Its shape follows from its row in
-   [api-method-classification.md](api-method-classification.md).
+   [api-method-classification.md](../design/api-method-classification.md).
 2. **Write the summary sentence.** Function, not construction. What comes back is `and returns` or
    `and forgets`. The completion policy is a participle (`, failing`, `, tolerating`, `, waiting`,
    `, completing`). See [The result and the policy](#the-result-and-the-policy). The sentence must

@@ -33,7 +33,7 @@ Ignoring the return drops that completion, and drops any exception the stage wou
 
 ## `*AndForget`
 
-The API design rules for these methods (method shape, placement, ordering, section comments, and `@Contract`) are in [api-design.md](api-design.md).
+The API design rules for these methods (method shape, placement, ordering, section comments, and `@Contract`) are in [api-design.md](../design/api-design.md).
 
 A `*AndForget` method says the caller does not care about the computed value (`T`) and does not care about the completion event. A method that returns `CompletableFuture<Void>` or `Cffu<Void>` still returns that event. It is not `*AndForget`, and it still has `@CheckReturnValue`.
 
