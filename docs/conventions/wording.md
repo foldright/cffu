@@ -7,7 +7,7 @@ Read this before changing `must` / `should` / `may`, `i.e.` / `e.g.`, or a fixed
 The last section lists text that already has the right strength. Leave it.
 
 The shape of a method's Javadoc — what the summary sentence says, what it defers to another method,
-and what it must not document — is in [javadoc.md](javadoc.md).
+and what it must not document — is in [javadoc.md](../development/javadoc.md).
 
 Chinese text uses the same distinctions: `即` = `i.e.`, `如` = `e.g.`, `尤其是` = `in particular`, `应该` = `should`, `必须` / `不得` = `must` / `must not`. `即使` is not `即`.
 
@@ -108,7 +108,7 @@ but `runs the action asynchronously`. Do not use `async` as an adverb.
 ## Javadoc tag texts and links
 
 For which methods document type parameters and the order of `@param` tags, see
-[javadoc.md](javadoc.md#type-parameters).
+[javadoc.md](../development/javadoc.md#type-parameters).
 
 Tag descriptions start lower case, and the style is the same throughout the library:
 `@param <T> the type of the value`, not `The type of the value`.
@@ -140,7 +140,7 @@ calls the supplier "a function returning the value", the wording matches the JDK
 (`CompletableFuture#supplyAsync`), and one spelling keeps the library consistent.
 Do not split it into a `Supplier` variant.
 
-For the `*AndForget` return clause, see [javadoc.md](javadoc.md#andforget).
+For the `*AndForget` return clause, see [javadoc.md](../development/javadoc.md#andforget).
 
 A Javadoc link to a method carries an explicit short label: `{@link #foo foo}`.
 The label is not redundant: without it, the generated link text is the full method signature.
@@ -153,7 +153,7 @@ Changing these makes the contract less accurate, or it edits a quotation.
 | --- | --- |
 | `Errors should never pass silently. Unless explicitly silenced.` | Quotation from Python PEP 20. |
 | `whenComplete`: the supplied action `should not throw` | The next sentences define the result if it throws. `must not` would contradict them. This matches the JDK. |
-| `@CheckReturnValue`: `should use the returned ...; otherwise, use ...` | There is a named alternative, so `should` is the right strength. Which methods get the annotation, and the other `explanation` shapes, are in [check-return-value.md](check-return-value.md). |
+| `@CheckReturnValue`: `should use the returned ...; otherwise, use ...` | There is a named alternative, so `should` is the right strength. Which methods get the annotation, and the other `explanation` shapes, are in [check-return-value.md](../development/check-return-value.md). |
 | User guide advice: handle specific exceptions, prefer collections to arrays, treat multi-`CompletableFuture` methods as lower-level | Recommendations, not prohibitions. |
 | `locking[0]` is true `iff` the caller still holds the lock (`i.e.` `syncRun()` has not run) | The two sides are the same condition. |
 | Default log format `i.e. ExceptionLogFormat.FULL` | The `i.e.` names that enum constant. |

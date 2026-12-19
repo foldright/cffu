@@ -1,7 +1,7 @@
 # `@CheckReturnValue`
 
 Rules for `edu.umd.cs.findbugs.annotations.CheckReturnValue` on public methods that return a stage.
-See [wording.md](wording.md#choose-the-strength-first) for the strength of `must` and `should`.
+See [wording.md](../conventions/wording.md#choose-the-strength-first) for the strength of `must` and `should`.
 
 Read this document before adding, removing, or rewriting `@CheckReturnValue` or changing a [return identity contract](#contract).
 The shape of the method Javadoc that carries the annotation is in [javadoc.md](javadoc.md).

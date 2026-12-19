@@ -8,8 +8,8 @@ The classification of all orchestration methods, and where each one lives, is in
 
 ## `*AndForget`
 
-The `@CheckReturnValue` and `@Contract` rules are in [check-return-value.md](../conventions/check-return-value.md#andforget).
-The Javadoc text of these methods is in [javadoc.md](../conventions/javadoc.md#andforget).
+The `@CheckReturnValue` and `@Contract` rules are in [check-return-value.md](../development/check-return-value.md#andforget).
+The Javadoc text of these methods is in [javadoc.md](../development/javadoc.md#andforget).
 
 Read this section before adding or moving a `*AndForget` method.
 
@@ -61,7 +61,7 @@ A value-producing method points at the side-effect `*AndForget` of the same fami
 
 `*Of` methods compose stages that are already running. They have no `*AndForget`.
 
-Tuple methods have no tuple `*AndForget`. See the [sibling table](../conventions/check-return-value.md#the-annotation-on-the-siblings) for the exact targets, including the tuple forms.
+Tuple methods have no tuple `*AndForget`. See the [sibling table](../development/check-return-value.md#the-annotation-on-the-siblings) for the exact targets, including the tuple forms.
 
 ### Where a method lives
 

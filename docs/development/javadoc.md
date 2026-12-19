@@ -2,7 +2,7 @@
 
 How to write the Javadoc of a public method: what the summary sentence says, what a method defers to
 another method instead of restating, and what it **must not** document.
-See [wording.md](wording.md) for the strength of `must` and `should` and the choice of words.
+See [wording.md](../conventions/wording.md) for the strength of `must` and `should` and the choice of words.
 
 Read this before rewriting a method's Javadoc.
 The classification of the orchestration methods is in
@@ -209,7 +209,7 @@ Regular `@param` tags come first, then type parameters `@param <X>`, in declarat
 
 Link labels, tag description case, the type-parameter wording table, and the
 strength of `must` / `should` / `may` / `will` are set by
-[wording.md](wording.md#javadoc-tag-texts-and-links). Do not restate them here; follow them there.
+[wording.md](../conventions/wording.md#javadoc-tag-texts-and-links). Do not restate them here; follow them there.
 
 ## Checklist
 
@@ -226,6 +226,6 @@ strength of `must` / `should` / `may` / `will` are set by
    in the summary sentence stays. On `par*` and `thenPar*`, nothing but `@since` remains.
 5. **For `*AndForget`, check the return type** before writing the void parenthetical, state where the
    exception is reported, and add the cost sentence only if the method really allocates less.
-6. **Type parameters** follow [the rules above](#type-parameters) and [wording.md](wording.md#javadoc-tag-texts-and-links).
+6. **Type parameters** follow [the rules above](#type-parameters) and [wording.md](../conventions/wording.md#javadoc-tag-texts-and-links).
 7. **Build the docs and check the links.** `doclint` runs with `-reference` disabled, so a broken
    `{@link}` does not fail the build. [`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh) is what catches it.

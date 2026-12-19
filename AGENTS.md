@@ -33,16 +33,16 @@ Read only the entries that apply, before starting the corresponding work.
   (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`), read [API method classification](docs/design/api-method-classification.md).
 - Before adding or moving a `*AndForget` method or adding another API design decision,
   read [API design](docs/design/api-design.md). For `*AndForget`, also check
-  [`@Contract` limits](docs/conventions/check-return-value.md#contract).
+  [`@Contract` limits](docs/development/check-return-value.md#contract).
 - Before adding a stage-completing action to `peek0` / `peekAsync0`, adding a catch-all or changing a report message,
   read [Exception handling](docs/design/exception-handling.md) for the two fire-and-forget reports,
   completion responsibility, catch scope, exception naming and suppressed exceptions.
 - Before changing `must` / `should` / `may`, `i.e.` / `e.g.`, fixed terms such as `minimal stage` or type-parameter
   `@param <X>` docs in code or documentation, read [Wording](docs/conventions/wording.md).
   Do not rewrite text it says to leave alone.
-- Before rewriting a method's Javadoc or changing its type-parameter tags, read [Javadoc](docs/conventions/javadoc.md)
+- Before rewriting a method's Javadoc or changing its type-parameter tags, read [Javadoc](docs/development/javadoc.md)
   for the summary sentence, what to reference instead of restating and what not to document.
 - Before adding, removing or rewriting `@CheckReturnValue`, read the
-  [placement and `explanation` rules](docs/conventions/check-return-value.md).
-
-- When editing Markdown, follow the [documentation checks](docs/development/build-and-test.md#documentation).
+  [placement and `explanation` rules](docs/development/check-return-value.md).
+- Before editing Markdown, read [Documentation conventions](docs/conventions/documentation.md)
+  and run the checks there before finishing.

@@ -7,7 +7,7 @@ line endings, final newlines and trailing whitespace.
 
 - Use `edu.umd.cs.findbugs.annotations` for `@Nullable`, `@NonNull` and `@CheckReturnValue`.
   Before adding, removing or rewriting `@CheckReturnValue`, see the
-  [placement and `explanation` rules](../conventions/check-return-value.md).
+  [placement and `explanation` rules](check-return-value.md).
 - For non-null parameters by default, use `@edu.umd.cs.findbugs.annotations.DefaultAnnotationForParameters(NonNull.class)`.
   `package-info.java` may keep `javax.annotation.ParametersAreNonnullByDefault`.
 - Other `javax.annotation` and `org.jetbrains.annotations` types are allowed, including

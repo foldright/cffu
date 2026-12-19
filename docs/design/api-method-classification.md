@@ -3,7 +3,7 @@
 How the orchestration methods are classified, where each group lives, and why some combinations do not exist.
 
 Read this document before adding, removing, renaming, or moving an orchestration method: `m*`, `thenM*`, `par*`, `thenPar*`, and `*Of`, in their static, `Iterable`, `Tuple`, and fluent forms.
-The `*AndForget` rules are in [api-design.md](api-design.md#andforget). The annotation rules are in [check-return-value.md](../conventions/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
+The `*AndForget` rules are in [api-design.md](api-design.md#andforget). The annotation rules are in [check-return-value.md](../development/check-return-value.md). The strength of `must` / `should` is in [wording.md](../conventions/wording.md).
 
 Every gap and exception below states its reason. The reasons come from the code, the user guide, and the maintainer.
 
@@ -137,10 +137,10 @@ These differences are published or harmless. They are recorded so that nobody "f
 3. **Place it by the table.** Use the class given in [Where a method lives](#where-a-method-lives). Keep the policy order inside one action.
 4. **Name it by the rules.** Follow [Policy words in names](#policy-words-in-names). Do not rename published methods.
 5. **Take the executor from the rule.** A fluent method takes an explicit `Executor` only if it runs a user action. A timeout callback uses the default executor: see [The timeout executor](#the-timeout-executor).
-6. **Annotate.** Follow [check-return-value.md](../conventions/check-return-value.md), including the [`@Contract` rules for `*Ops`](../conventions/check-return-value.md#contract).
+6. **Annotate.** Follow [check-return-value.md](../development/check-return-value.md), including the [`@Contract` rules for `*Ops`](../development/check-return-value.md#contract).
 7. **`*AndForget`.** Follow [api-design.md](api-design.md).
 8. **Wording and Javadoc shape.** Javadoc and comments follow [wording.md](../conventions/wording.md).
    The summary sentence, the reference to the owning policy method, and the tags that must not be
-   repeated follow [javadoc.md](../conventions/javadoc.md).
+   repeated follow [javadoc.md](../development/javadoc.md).
 9. **Update the counts.** If the number of names in a class changes, update the counts in [Where a method lives](#where-a-method-lives).
 10. **Test.** Run `./mvnw test`. A change to an orchestration method also needs the [lower-JDK run](../development/build-and-test.md#run-tests-on-a-lower-jdk-without-recompiling).

@@ -22,6 +22,8 @@
 - [Build and test](development/build-and-test.md) — JDKs, generated tests and quality checks.
 - [Writing tests for coverage](development/writing-tests-for-coverage.md) — when to test and when to document a gap.
 - [Code style](development/code-style.md) — formatting, imports and annotations.
+- [Method Javadoc](development/javadoc.md) — what to explain and what to reference.
+- [`@CheckReturnValue`](development/check-return-value.md) — placement and explanations.
 
 ### Design
 
@@ -31,9 +33,8 @@
 
 ### Conventions
 
+- [Documentation](conventions/documentation.md) — page organization, maintenance and link checks.
 - [Wording](conventions/wording.md) — contract strength, terminology and Javadoc tags.
-- [Method Javadoc](conventions/javadoc.md) — what to explain and what to reference.
-- [`@CheckReturnValue`](conventions/check-return-value.md) — placement and explanations.
 
 ### Implementation notes
 
