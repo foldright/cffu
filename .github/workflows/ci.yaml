@@ -86,6 +86,11 @@ jobs:
           npm install -g doctoc
           npm list -g --depth=0
           scripts/update_md_toc.sh
+      - name: Check local Markdown links and headings
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --offline --include-fragments --no-progress './*.md' './cffu-*/README.md' './docs/**/*.md'
+          output: ${{ runner.temp }}/lychee-report.md
       - name: Check API docs
         run: scripts/check_api_docs.sh
       - name: Check forbidden classes

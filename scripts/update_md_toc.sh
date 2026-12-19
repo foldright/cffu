@@ -14,13 +14,13 @@ cd "$PROJECT_ROOT"
 
 readonly doctoc_start='<!-- START doctoc generated TOC '
 
-update_toc() {
-  local f md_files_contained_toc=()
-  for f; do
-    ! rg -Fq "$doctoc_start" "$f" && continue
-    md_files_contained_toc=(${md_files_contained_toc[@]:+"${md_files_contained_toc[@]}"} "$f")
-  done
-  cu::log_then_run doctoc --notitle "${md_files_contained_toc[@]}"
-}
+# Include new guides before they are staged, but not build output or submodules.
+files=()
+while IFS= read -r -d '' file; do
+  [[ -f "$file" ]] && rg -Fq "$doctoc_start" "$file" || continue
+  files+=("$file")
+done < <(git ls-files -z --cached --others --exclude-standard -- '*.md')
 
-update_toc ./*.md ./*/*.md
+if ((${#files[@]})); then
+  cu::log_then_run doctoc --notitle "${files[@]}"
+fi

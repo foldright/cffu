@@ -72,6 +72,22 @@ Run the relevant checks before finishing. CI runs all three:
 - [`scripts/check_api_docs.sh`](../../scripts/check_api_docs.sh): fails on Javadoc `invalid reference` in generated apidocs.
 - [`scripts/run_api_checker.sh`](../../scripts/run_api_checker.sh): binary/API compatibility against released versions (needs network).
 
+## Documentation
+
+Link from the [documentation index](../README.md) to the page that owns a topic.
+Keep runnable examples in Java source and use short excerpts in the guides.
+When moving a page, check relative links, headings and references in source comments.
+
+With the `scripts/bash-buddy` submodule initialized and `rg`, `doctoc` and `lychee` on `PATH`, run:
+
+```bash
+scripts/update_md_toc.sh
+lychee --offline --include-fragments --no-progress './*.md' './cffu-*/README.md' './docs/**/*.md'
+```
+
+Only files with a `START doctoc` marker get a generated table of contents.
+[Strong CI](../../.github/workflows/ci.yaml) checks local links and fails if regeneration changes the tree.
+
 ## Full multi-JDK build
 
 Use the slow "Strong CI" build for release-level verification, not routine iteration.

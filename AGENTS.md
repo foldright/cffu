@@ -44,3 +44,5 @@ Read only the entries that apply, before starting the corresponding work.
   for the summary sentence, what to reference instead of restating and what not to document.
 - Before adding, removing or rewriting `@CheckReturnValue`, read the
   [placement and `explanation` rules](docs/conventions/check-return-value.md).
+
+- When editing Markdown, follow the [documentation checks](docs/development/build-and-test.md#documentation).
