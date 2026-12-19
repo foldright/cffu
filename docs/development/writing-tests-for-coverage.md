@@ -122,6 +122,9 @@ if (!LLCF.IS_JAVA9_PLUS) {
 
 In CI, `jacoco:prepare-agent` uses `append=true`, so the second JVM's data merges into `jacoco.exec`.
 A later JDK's `jacoco:report` is what Codecov uploads.
+A normal local `./mvnw test` does not enable JaCoCo. How to produce a local report, and the two
+Java 8 commands that pin both arms, are in [Build and test](build-and-test.md#local-coverage-reports)
+and [Cover both `LLCF.ASYNC_POOL` arms on Java 8](build-and-test.md#cover-both-llcfasync_pool-arms-on-java-8).
 
 Reason: the branch really is chosen once per process. A second process matches that fact.
 Rewriting the `static final` from a test does not.
