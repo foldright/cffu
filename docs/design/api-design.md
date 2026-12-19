@@ -3,7 +3,7 @@
 Decisions for the public API.
 See [wording.md](../conventions/wording.md#choose-the-strength-first) for the strength of `must` and `should`.
 
-The current decision is `*AndForget`. Add later decisions as new sections.
+The current decisions are `*AndForget`, and `state()` with `cffuState()`. Add later decisions as new sections.
 The classification of all orchestration methods, and where each one lives, is in [api-method-classification.md](api-method-classification.md).
 
 ## `*AndForget`
@@ -80,3 +80,24 @@ Variants of one action stay together. `*AndForget` is the last variant of that a
 A section comment names the action shapes in that section. It includes a shape whose methods this class does not declare, because `CompletableFuture` or `CompletionStage` already has them. The return type in the comment is the type that class returns. `CompletableFutureUtils` says `CompletableFuture`. `BaseCffu` and `CffuFactory` say `Cffu`.
 
 The comment stays on the action-shape dimension. Do not add a second line for `*AndForget`. Two dimensions in one list are hard to read.
+
+## `state()` and `cffuState()`
+
+`Cffu` is the equivalent class of `CompletableFuture`. Java 19 added `Future#state()`, which returns `Future.State`.
+`Cffu#state()` is that equivalent method. The [compatibility test](../../cffu-core/src/test/java/io/foldright/compatibility_test/CffuApiCompatibilityTest.java)
+checks it on Java 19 and newer.
+
+`resultNow()` and `exceptionNow()` return types that already existed, so those methods can run on Java 8.
+`state()` returns `Future.State`, a type introduced in Java 19. A `Cffu` wrapper cannot provide that same
+signature on Java 8. Compiling on a newer JDK without `--release` does not reject that call.
+The method Javadoc of [`Cffu#state()`](../../cffu-core/src/main/java/io/foldright/cffu2/BaseCffu.java)
+already states this limit and points to `cffuState()`. Do not restate that Javadoc here.
+
+The Java 8 compatible entry points are `Cffu#cffuState()` and `CompletableFutureUtils#state(Future)`.
+Both return [`CffuState`](../../cffu-core/src/main/java/io/foldright/cffu2/CffuState.java), the Java 8 stand-in for `Future.State`.
+The user guide names those methods for Java 18 and earlier: [Java 8 backports](../guide/features.md#java-8-backports).
+
+Do not deprecate `state()`. Deprecation means the method remains legal but callers should move to a replacement.
+On Java 19 and newer, `state()` is the `Future` method. `cffuState()` returns `CffuState`, so it is not a drop-in
+replacement at every call site. Deprecating `state()` would warn Java 19 callers and break the `CompletableFuture`
+equivalence. Keep `state()` as the Java 19 method, and keep `cffuState()` as the compatible method.

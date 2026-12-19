@@ -31,8 +31,8 @@ Read only the entries that apply, before starting the corresponding work.
   read [Writing tests for coverage](docs/development/writing-tests-for-coverage.md).
 - Before adding, removing, renaming or moving a static or fluent orchestration method
   (`m*`, `thenM*`, `par*`, `thenPar*`, `*Of`), read [API method classification](docs/design/api-method-classification.md).
-- Before adding or moving a `*AndForget` method or adding another API design decision,
-  read [API design](docs/design/api-design.md). For `*AndForget`, also check
+- Before adding or moving a `*AndForget` method, changing `state()` or `cffuState()`,
+  or adding another API design decision, read [API design](docs/design/api-design.md). For `*AndForget`, also check
   [`@Contract` limits](docs/development/check-return-value.md#contract).
 - Before adding a stage-completing action to `peek0` / `peekAsync0`, adding a catch-all or changing a report message,
   read [Exception handling](docs/design/exception-handling.md) for the two fire-and-forget reports,

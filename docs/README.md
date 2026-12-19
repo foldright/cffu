@@ -28,7 +28,7 @@
 ### Design
 
 - [API method classification](design/api-method-classification.md) — orchestration families, names, placement and missing combinations.
-- [API design](design/api-design.md) — `*AndForget` semantics, signatures and cost.
+- [API design](design/api-design.md) — `*AndForget` semantics, signatures and cost; `state()` and `cffuState()`.
 - [Exception handling](design/exception-handling.md) — completion responsibility, reporting and suppression.
 
 ### Conventions

@@ -95,7 +95,7 @@ Cffu<Integer> result = factory.supplyAsync(() -> 21).thenApplyAsync(n -> n * 2);
 
 ## Java 8 的 Backport
 
-`Java 9+`高版本的所有`CF`新功能方法在`Java 8`低版本直接可用。
+`Java 9+`的`CompletableFuture`方法可通过 cffu 在`Java 8`使用。
 
 其中重要的`backport`功能有：
 
@@ -103,7 +103,8 @@ Cffu<Integer> result = factory.supplyAsync(() -> 21).thenApplyAsync(n -> n * 2);
 - 延迟执行：`delayedExecutor`
 - 工厂方法：`failedFuture` / `completedStage` / `failedStage`
 - 处理操作：`completeAsync` / `exceptionallyAsync` / `exceptionallyCompose` / `copy`
-- 非阻塞读：`resultNow` / `exceptionNow` / `state`
+- 非阻塞读：`resultNow` / `exceptionNow`
+- Java 18 及更早版本的计算状态：`cffuState()`，或静态方法`CompletableFutureUtils.state(...)`。
 
 ## 其他操作
 

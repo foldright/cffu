@@ -120,7 +120,7 @@ it's like `cf.get(timeout, unit)` compared to `cf.get()`.
 
 ## Java 8 backports
 
-All new `CF` methods from `Java 9+` higher versions are directly available in `Java 8` lower versions.
+`Java 9+` `CompletableFuture` methods are available on `Java 8` through cffu.
 
 Important `backport` features include:
 
@@ -128,7 +128,8 @@ Important `backport` features include:
 - Delayed execution: `delayedExecutor`
 - Factory methods: `failedFuture` / `completedStage` / `failedStage`
 - Processing operations: `completeAsync` / `exceptionallyAsync` / `exceptionallyCompose` / `copy`
-- Non-blocking reads: `resultNow` / `exceptionNow` / `state`
+- Non-blocking reads: `resultNow` / `exceptionNow`
+- Computation state on Java 18 and earlier: `cffuState()`, or static `CompletableFutureUtils.state(...)`.
 
 ## Other operations
 
