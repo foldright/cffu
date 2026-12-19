@@ -12,6 +12,21 @@
 Integrate [`TransmittableThreadLocal`](https://github.com/alibaba/transmittable-thread-local),
 auto wrap cffu executor by `TtlExecutors.getTtlExecutor(...)`.
 
+## When wrapping applies
+
+This module is a runtime SPI. [`CffuFactoryBuilder`](../cffu-core/src/main/java/io/foldright/cffu2/CffuFactoryBuilder.java)
+loads `ExecutorWrapperProvider` implementations with `ServiceLoader` when the class initializes.
+
+Wrapping applies when a [`CffuFactory`](../cffu-core/src/main/java/io/foldright/cffu2/CffuFactory.java) is constructed
+(`CffuFactory.builder(executor)`) and when a `Cffu` or `CffuFactory` method wraps an executor through
+`cffuScreened` or `cffuUnscreened`. `CffuFactory.defaultExecutor()` still returns the original executor
+passed to the builder; async work on that factory uses the wrapped executor.
+
+Adding this runtime dependency does not wrap every static
+[`CompletableFutureUtils`](../cffu-core/src/main/java/io/foldright/cffu2/CompletableFutureUtils.java) call.
+Those methods use the executor they are given and do not go through the factory SPI.
+See [architecture](../docs/development/architecture.md#spi-extension).
+
 ## 🍪 Dependency
 
 This dependency should only be used at `Runtime`.
