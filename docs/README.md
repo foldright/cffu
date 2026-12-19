@@ -9,7 +9,7 @@
 - [Migration](guide/migration.md) · [迁移指南](guide/migration.zh-CN.md) — adapting existing `CompletableFuture` code.
 - [Orchestration](guide/orchestration.md) · [编排方法与最佳实践](guide/orchestration.zh-CN.md) — choose a method by input, failure policy and timeout.
 - [Features](guide/features.md) · [其他功能](guide/features.zh-CN.md) — executors, exception handling, timeouts and Java 8 backports.
-- Runnable examples: [usage modes](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu2/) and [individual features](../cffu-core/src/test/java/io/foldright/demo/).
+- Runnable examples: [Quick Start](../cffu-core/src/test/java/io/foldright/demo/QuickStart.java), [usage modes](../demos/cffu-demo/src/main/java/io/foldright/demo/cffu2/) and [individual features](../cffu-core/src/test/java/io/foldright/demo/).
 
 ## CompletableFuture
 

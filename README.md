@@ -59,6 +59,9 @@ public class QuickStart {
 }
 ```
 
+> Complete runnable source:
+> [`QuickStart.java`](cffu-core/src/test/java/io/foldright/demo/QuickStart.java).
+
 ## 🔧 Features
 
 - Collect results in input order with `allResultsOf`, or fail early with `allResultsFailFastOf`.

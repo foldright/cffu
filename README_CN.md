@@ -57,6 +57,9 @@ public class QuickStart {
 }
 ```
 
+> 完整可运行源码参见
+> [`QuickStart.java`](cffu-core/src/test/java/io/foldright/demo/QuickStart.java)。
+
 ## 🔧 功能
 
 - `allResultsOf` 按输入顺序返回多个结果，`allResultsFailFastOf` 支持快速失败。
