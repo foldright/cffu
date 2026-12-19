@@ -72,8 +72,10 @@
 ### `allOf`/`anyOf`静态工厂方法 (x2)
 
 - `allOf(CompletableFuture<?>... cfs)`：返回`CF<Void>`
-  - 返回的`CF`，当多个输入`CF`全部成功完成时，才成功完成；
-  - 如果输入`CF`有一个失败的，则返回的`CF`立即失败，不再需要依赖其它`CF`完成的状态
+  - 返回的`CF`在**所有**输入`CF`都完成之后才完成；输入可以成功完成，也可以失败完成
+  - 当多个输入`CF`全部成功完成时，返回的`CF`才成功完成
+  - 如果有输入`CF`失败，返回的`CF`仍等待其余输入完成，然后才失败完成
+  - 判定例子：一个输入已经失败、另一个输入尚未完成时，JDK `allOf`尚未完成
 - `anyOf(CompletableFuture<?>... cfs)`：返回`CF<Object>`
   - 返回的`CF`，当多个输入`CF`有任一个完成（无论成功完成还是失败完成），返回这个完成的输入`CF`的结果，不会关注后续输入`CF`的完成情况
   - 赛马模式
@@ -93,13 +95,12 @@
 
 ----------------------------------------
 
-> `anyOf`方法的赛马模式，任一个失败完成的输入`CF`也会导致返回`CF`失败完成，即使后续有成功完成的输入`CF`，这样的效果可能不是业务希望的 😔
+> JDK `allOf`会等待所有输入完成，即使其中已有失败。需要在有输入失败时快速失败，使用`cffu`的`allResultsFailFastOf`。
+> 判定例子：一个输入已经失败、另一个输入尚未完成时，JDK `allOf`尚未完成；`cffu`的`allResultsFailFastOf`已经失败完成。
 >
-> 业务会希望有这样的赛马模式：
+> `anyOf`方法的赛马模式，任一个失败完成的输入`CF`也会导致返回`CF`失败完成，即使后续有成功完成的输入`CF`。业务往往需要首个成功结果：当有任一个输入成功完成时返回该结果，仅当所有输入都失败时才失败。`cffu`已提供`anySuccessOf`。
 >
-> - 当多个输入`CF`有任一个成功完成，返回这个完成的输入`CF`的结果
-> - 否则当所有的输入`CF`都失败时，返回失败
-> - 在`cffu`库中，可以考虑是否要提供这种赛马模式的支持 💗
+> 编排方法的选择与示例见[编排方法与最佳实践](../guide/orchestration.zh-CN.md)（[English](../guide/orchestration.md)）。
 
 ### 构造函数`CompletableFuture<T>()` (x1)
 
@@ -129,10 +130,12 @@
   - 功能与`T get()`一样，区别是抛的不是受检异常
   - 对于执行失败的情况，抛出`CompletionException`异常，cause 是失败异常
 - `T getNow(T valueIfAbsent)`
-  - 返回已正常完成`CF`的正常结果；如果`CF`不是正常完成（未完成/被取消/异常完成）则抛出`IllegalStateException`异常
+  - 如果`CF`已正常完成，返回正常结果；如果尚未完成，返回`valueIfAbsent`（尚未完成时不抛异常）
+  - 如果已失败完成，抛出`CompletionException`，cause 是失败异常；如果已取消，抛出`CancellationException`
 - `T resultNow()`<sup><b><i>J19</i></b></sup>，属于`Future`接口
-  - 返回已异常完成`CF`的出错异常；如果`CF`不是异常完成（未完成/被取消/正常完成）则抛出`IllegalStateException`异常
+  - 仅当`CF`已成功完成时返回结果；否则（运行中 / 失败 / 取消）抛出`IllegalStateException`异常
 - `Throwable exceptionNow()`<sup><b><i>J19</i></b></sup>，属于`Future`接口
+  - 仅当`CF`已异常完成且未被取消时返回该异常；否则（运行中 / 成功 / 取消）抛出`IllegalStateException`异常
 
 注：
 

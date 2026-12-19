@@ -20,7 +20,9 @@ For multiple inputs, see [orchestration and best practices](orchestration.md).
 ## Default executor
 
 The default thread pool used by `CompletableFuture` `*Async` methods that do not take an `Executor`
-is `ForkJoinPool.commonPool()`; using this default thread pool in business is very dangerous❗
+is `ForkJoinPool.commonPool()` when that pool can run tasks in parallel; using this default thread pool in business is very dangerous❗
+
+On Java 8–24, when `ForkJoinPool.getCommonPoolParallelism()` is not greater than 1, each async task gets a new thread. Java 25+ always uses the common pool. `LLCF.ASYNC_POOL` follows the same selection.
 
 - `ForkJoinPool.commonPool()` has about as many threads as CPUs, suitable for executing CPU-intensive tasks;
   for business logic, there are often many waiting operations (such as network `IO`, blocking waits)
@@ -130,6 +132,7 @@ Important `backport` features include:
 - Processing operations: `completeAsync` / `exceptionallyAsync` / `exceptionallyCompose` / `copy`
 - Non-blocking reads: `resultNow` / `exceptionNow`
 - Computation state on Java 18 and earlier: `cffuState()`, or static `CompletableFutureUtils.state(...)`.
+  `Cffu.state()` requires Java 19+ because it returns `Future.State`.
 
 ## Other operations
 

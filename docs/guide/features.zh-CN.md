@@ -19,7 +19,9 @@
 
 ## 缺省业务线程池
 
-`CompletableFuture`未传入`Executor`的`*Async`方法使用的缺省线程池是`ForkJoinPool.commonPool()`；业务中使用这个缺省线程池是很危险的❗
+`CompletableFuture`未传入`Executor`的`*Async`方法，在公共池能并行执行任务时，使用的缺省线程池是`ForkJoinPool.commonPool()`；业务中使用这个缺省线程池是很危险的❗
+
+Java 8–24：当`ForkJoinPool.getCommonPoolParallelism()`不大于 1 时，每个异步任务会新建一个线程来执行。Java 25+ 始终使用公共池。`LLCF.ASYNC_POOL`使用相同的选择逻辑。
 
 - `ForkJoinPool.commonPool()`差不多是`CPU`个线程，合适执行`CPU`密集的任务；对于业务逻辑，往往有很多等待操作（如网络`IO`、阻塞等待）并不是`CPU`密集的，导致业务处理能力低下 🐌
 - `ForkJoinPool`使用的是无界队列；当大流量时任务会堆积，导致内存耗尽服务崩溃 🚨\
@@ -105,6 +107,7 @@ Cffu<Integer> result = factory.supplyAsync(() -> 21).thenApplyAsync(n -> n * 2);
 - 处理操作：`completeAsync` / `exceptionallyAsync` / `exceptionallyCompose` / `copy`
 - 非阻塞读：`resultNow` / `exceptionNow`
 - Java 18 及更早版本的计算状态：`cffuState()`，或静态方法`CompletableFutureUtils.state(...)`。
+  `Cffu.state()`需要 Java 19+，因为返回类型是`Future.State`。
 
 ## 其他操作
 
