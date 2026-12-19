@@ -433,7 +433,11 @@ public final class LLCF {
 
     /**
      * Returns a new CompletableFuture which guarantees that
-     * the execution of subsequent stage's computations not in the cf delayer thread.
+     * the execution of subsequent stage's computations is not in the cf delayer thread
+     * when {@code executor} runs the hand-over task on another thread.
+     * Accepting the task is not the same as running it on another thread:
+     * a direct executor or {@code CallerRunsPolicy} may still run the task on the delay thread,
+     * and subsequent non-async actions then also run there.
      * <p>
      * If {@code executor} rejects the hand-over task, the returned CompletableFuture is completed exceptionally
      * with the rejection in the delay thread to preserve liveness. This rejection path breaks the guarantee above,

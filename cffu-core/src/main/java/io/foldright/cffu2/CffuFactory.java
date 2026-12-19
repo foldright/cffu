@@ -517,7 +517,11 @@ public final class CffuFactory {
      * failed or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
      * <p>
      * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned MCffu is
-     * handed over to the default executor of this factory, so the subsequent non-async actions do not run in that thread.
+     * handed over to the default executor of this factory.
+     * The subsequent non-async actions do not run in that thread only when the executor runs the
+     * hand-over task on another thread. Accepting the task is not the same as running it on another
+     * thread: a direct executor or {@code CallerRunsPolicy} may still run the task on the delay thread,
+     * and subsequent non-async actions then also run there.
      * If the default executor rejects the hand-over task, this rejection path breaks that isolation
      * guarantee to preserve liveness: the returned MCffu still completes normally with the same list,
      * but in the delay thread, so subsequent non-async actions also run there.

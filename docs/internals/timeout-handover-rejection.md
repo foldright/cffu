@@ -3,6 +3,8 @@
 Status: fixed, with a test (2026-12).
 Found by reading the code; not reproduced in cffu before the fix.
 
+TODO: 2.0.8- is not fixed yet.
+
 ## Summary
 
 When a timeout fires in `CompletableFuture`'s delay thread, cffu hands the completion of the returned stage over to an executor.
@@ -24,14 +26,15 @@ For `cffuOrTimeout`, the timeout exception is attached to the rejection as a sup
 
 | Situation | Result of the returned stage |
 | --- | --- |
-| The executor accepts the hand-over task | the timeout result: a `TimeoutException` for `cffuOrTimeout`, the given value for `cffuCompleteOnTimeout` (unchanged) |
+| The executor accepts the hand-over task and runs it on another thread | the timeout result: a `TimeoutException` for `cffuOrTimeout`, the given value for `cffuCompleteOnTimeout` (unchanged) |
+| The executor accepts the hand-over task and runs it on the delay thread, e.g. a direct executor or `CallerRunsPolicy` | the timeout result, completed on the delay thread; subsequent non-async actions of the returned stage also run there |
 | The executor rejects the hand-over task | completed exceptionally with the rejection; for `cffuOrTimeout`, the timeout exception is suppressed on it |
 | The executor accepts the task and silently never runs it | the returned stage can stay incomplete; not detectable without a watchdog, and not handled |
 
 The returned stage completes exactly once even if an executor both submits the task and throws:
 every path goes through `CompletableFuture#complete` / `#completeExceptionally`, an atomic CAS.
 
-The normal hand-over path preserves the delay-thread isolation guarantee: subsequent non-async actions do not run in the delay thread.
+The normal hand-over path preserves the delay-thread isolation guarantee only when the executor actually runs the accepted task on another thread. Accepting a task is not the same as off-thread execution: a direct executor or `CallerRunsPolicy` may still run the hand-over on the delay thread, and subsequent non-async actions of the returned stage then also run there.
 The rejection path deliberately breaks this guarantee to preserve liveness. With only the rejecting executor available, the choices are:
 
 - Leave the returned stage incomplete: preserve delay-thread isolation, but lose liveness because callers can wait forever.

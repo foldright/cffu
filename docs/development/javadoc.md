@@ -9,6 +9,18 @@ The classification of the orchestration methods is in
 [api-method-classification.md](../design/api-method-classification.md).
 The `*AndForget` design decisions and their cost are in [api-design.md](../design/api-design.md).
 
+## Caller-visible guarantees
+
+A public method's functional guarantee belongs in its Javadoc. A caller sees the method
+documentation in the IDE more often than a project guide.
+
+When that guarantee can fail, the Javadoc **must** state the condition under which it holds
+and the result after it fails. A user guide may summarize the same condition and link to the
+method. An internals note may record the implementation and the history. Neither replaces
+the Javadoc.
+
+Write that contract once, on the method that owns it, as described below.
+
 ## Why the text is not written per method
 
 The library has more than 150 orchestration names, and every one that runs an action has two overloads.
@@ -99,7 +111,9 @@ noun as `@param executor`. `Executor` is the type name, for a sentence that link
 A quotation of that Javadoc keeps the JDK's words.
 
 `executorWhenTimeout` is a different parameter. The timeout hand-over paragraph names that executor.
-That paragraph stays where it is. See [timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
+That paragraph stays where it is. It **must** state that delay-thread isolation holds only when
+the executor runs the hand-over task on another thread. See
+[timeout-handover-rejection.md](../internals/timeout-handover-rejection.md).
 
 Container aliases (`Iterable variant of`, `Tuple variant of`) carry the reference and nothing else.
 The referenced method states the executor.

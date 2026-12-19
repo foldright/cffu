@@ -73,7 +73,7 @@ Cffu<Integer> result = factory.supplyAsync(() -> 21).thenApplyAsync(n -> n * 2);
 - [`CFU#cffuOrTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuOrTimeout(F,long,java.util.concurrent.TimeUnit))
   / [`CFU#cffuCompleteOnTimeout()`](https://foldright.io/api-docs/cffu2/2.0.7/io/foldright/cffu2/CompletableFutureUtils.html#cffuCompleteOnTimeout(F,T,long,java.util.concurrent.TimeUnit))
 
-超时发生时，这些方法会把完成动作移交（hand-over）给 executor 执行。要隔离延迟调度线程，executor 需要在其他线程执行任务，不能使用直接执行或调用者执行的回退策略。
+超时发生时，这些方法会把完成动作移交（hand-over）给 executor 执行。要隔离延迟调度线程，executor 必须在其他线程执行该任务。接受任务与在其他线程执行是两件事：直接执行的 executor，或调用者执行的回退策略（如`CallerRunsPolicy`），仍可能在延迟调度线程上运行该任务。
 
 如果 executor 拒绝该移交，这条拒绝路径会**为了保证活性而破坏延迟调度线程隔离保证**：返回的 stage 会在延迟调度线程中以拒绝异常完成，因此处理该异常完成的后续非 async action 也会在该线程执行。详见[超时移交（hand-over）：executor 拒绝](../internals/timeout-handover-rejection.md)。
 

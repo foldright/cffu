@@ -1811,6 +1811,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
      * <p>
+     * When the timeout fires in that delay thread, completion of the returned Cffu is
+     * handed over to the default executor. The delay-thread isolation guarantee holds only when that
+     * executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
+     * <p>
      * If the default executor rejects the hand-over task, the returned Cffu is completed exceptionally
      * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
      * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
@@ -1880,6 +1886,12 @@ public abstract class BaseCffu<T, F extends BaseCffu<T, F>> implements Future<T>
      * For more information, see the Javadoc of {@link #unsafeCompleteOnTimeout unsafeCompleteOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * When the timeout fires in that delay thread, completion of the returned Cffu is
+     * handed over to the default executor. The delay-thread isolation guarantee holds only when that
+     * executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
      * <p>
      * If the default executor rejects the hand-over task, the returned Cffu is completed exceptionally
      * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal

@@ -505,8 +505,11 @@ public final class CompletableFutureUtils {
      * failed or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
      * <p>
      * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
-     * CompletableFuture is handed over to the default executor of CompletableFuture, so the subsequent non-async
-     * actions do not run in that thread.
+     * CompletableFuture is handed over to the default executor of CompletableFuture.
+     * The subsequent non-async actions do not run in that thread only when the executor runs the
+     * hand-over task on another thread. Accepting the task is not the same as running it on another
+     * thread: a direct executor or {@code CallerRunsPolicy} may still run the task on the delay thread,
+     * and subsequent non-async actions then also run there.
      * If the default executor rejects the hand-over task, this rejection path breaks that isolation
      * guarantee to preserve liveness: the returned CompletableFuture still completes normally with the same
      * list, but in the delay thread, so subsequent non-async actions also run there.
@@ -538,8 +541,11 @@ public final class CompletableFutureUtils {
      * or incomplete stages for any of the items, representing them as {@code valueIfNotSuccess} in the result list.
      * <p>
      * If the timeout fires in the internal delay thread of CompletableFuture, the completion of the returned
-     * CompletableFuture is handed over to {@code executorWhenTimeout}, so the subsequent non-async actions
-     * do not run in that thread.
+     * CompletableFuture is handed over to {@code executorWhenTimeout}.
+     * The subsequent non-async actions do not run in that thread only when the executor runs the
+     * hand-over task on another thread. Accepting the task is not the same as running it on another
+     * thread: a direct executor or {@code CallerRunsPolicy} may still run the task on the delay thread,
+     * and subsequent non-async actions then also run there.
      * If {@code executorWhenTimeout} rejects the hand-over task, this rejection path breaks that isolation
      * guarantee to preserve liveness: the returned CompletableFuture still completes normally with the same
      * list, but in the delay thread, so subsequent non-async actions also run there.
@@ -2790,6 +2796,12 @@ public final class CompletableFutureUtils {
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
      * <p>
+     * When the timeout fires in that delay thread, completion of the returned CompletableFuture is
+     * handed over to the default executor. The delay-thread isolation guarantee holds only when that
+     * executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
+     * <p>
      * If the default executor rejects the hand-over task, the returned CompletableFuture is completed exceptionally
      * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
      * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
@@ -2817,6 +2829,12 @@ public final class CompletableFutureUtils {
      * For more information, see the Javadoc of {@link #orTimeout orTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * When the timeout fires in that delay thread, completion of the returned CompletableFuture is
+     * handed over to {@code executorWhenTimeout}. The delay-thread isolation guarantee holds only when
+     * that executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
      * <p>
      * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
      * exceptionally with the {@link RejectedExecutionException}; the {@link TimeoutException} is suppressed on it.
@@ -2914,6 +2932,12 @@ public final class CompletableFutureUtils {
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
      * <p>
+     * When the timeout fires in that delay thread, completion of the returned CompletableFuture is
+     * handed over to the default executor. The delay-thread isolation guarantee holds only when that
+     * executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
+     * <p>
      * If the default executor rejects the hand-over task, the returned CompletableFuture is completed exceptionally
      * with the rejection in the delay thread to preserve liveness. This rejection path breaks the normal
      * delay-thread isolation guarantee, so subsequent non-async actions that handle the exceptional completion
@@ -2944,6 +2968,12 @@ public final class CompletableFutureUtils {
      * For more information, see the Javadoc of {@link #completeOnTimeout completeOnTimeout} and the demo <a href=
      * "https://github.com/foldright/cffu/blob/2.x-dev/cffu-core/src/test/java/io/foldright/demo/CfDelayDysfunctionDemo.java"
      * >DelayDysfunctionDemo</a>.
+     * <p>
+     * When the timeout fires in that delay thread, completion of the returned CompletableFuture is
+     * handed over to {@code executorWhenTimeout}. The delay-thread isolation guarantee holds only when
+     * that executor runs the hand-over task on another thread. Accepting the task is not the same as
+     * running it on another thread: a direct executor or {@code CallerRunsPolicy} may still run the
+     * task on the delay thread, and subsequent non-async actions then also run there.
      * <p>
      * If {@code executorWhenTimeout} rejects the hand-over task, the returned CompletableFuture is completed
      * exceptionally with the {@link RejectedExecutionException}; the given value is not used, and the returned
