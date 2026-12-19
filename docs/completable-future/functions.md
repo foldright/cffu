@@ -103,7 +103,7 @@
 
 ### 构造函数`CompletableFuture<T>()` (x1)
 
-返回一个没有完成的`CompletableFuture`；后续可以通过显式的写方法来写入结果以完成，如`complete(T value)`、`completeExceptionally(Throwable ex)`。  
+返回一个没有完成的`CompletableFuture`；后续可以通过显式的写方法来写入结果以完成，如`complete(T value)`、`completeExceptionally(Throwable ex)`。\
 可以后续完成体现出命名`CompletableFuture`（可完成的`Future`）。
 
 在日常的业务开发中，更推荐使用`CF`来编排业务流程，几乎一定不应该使用这个构造方法。

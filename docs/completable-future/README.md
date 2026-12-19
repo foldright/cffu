@@ -6,6 +6,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [🎯 目标](#-%E7%9B%AE%E6%A0%87)
+- [关于`CompletableFuture`](#%E5%85%B3%E4%BA%8Ecompletablefuture)
 - [🔠 `CF`并发执行的描述及其用语](#-cf%E5%B9%B6%E5%8F%91%E6%89%A7%E8%A1%8C%E7%9A%84%E6%8F%8F%E8%BF%B0%E5%8F%8A%E5%85%B6%E7%94%A8%E8%AF%AD)
 - [🕹️ `CF`并发执行的关注方面](#-cf%E5%B9%B6%E5%8F%91%E6%89%A7%E8%A1%8C%E7%9A%84%E5%85%B3%E6%B3%A8%E6%96%B9%E9%9D%A2)
   - [1. 输入输出](#1-%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA)
@@ -26,6 +27,35 @@
 - 期望在业务中，更有效安全地使用`CompletableFuture`
 
 > 为了阅读的简洁方便，后文`CompletableFuture`会简写成`CF`。
+
+## 关于`CompletableFuture`
+
+如何管理并发执行是个复杂易错的问题，业界有大量的工具、框架可以采用。
+
+> 并发工具、框架的广度了解，可以看看如《[七周七并发模型](https://book.douban.com/subject/26337939/)》、《[Java虚拟机并发编程](https://book.douban.com/subject/24533312/)》、《[Scala并发编程（第2版）](https://book.douban.com/subject/35448965/)》；更多关于并发主题的书籍参见[书单](https://www.douban.com/doulist/41916951/)。
+
+其中[`CompletableFuture(CF)`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)有其优点：
+
+- **广为人知广泛使用，有一流的群众基础**
+  - `CompletableFuture`在2014年发布的`Java 8`提供
+  - `CompletableFuture`的父接口[`Future`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)早在2004年发布的`Java 5`中提供。虽然`Future`接口不支持运行结果的异步获取与并发执行逻辑的编排，但也让广大`Java`开发者熟悉了`Future`这个典型的概念与工具
+- **功能强大、但不会非常庞大复杂**
+  - 足以应对日常业务的异步并发需求
+  - 其它大型并发框架（比如[`Akka`](https://akka.io/)、[`RxJava`](https://github.com/ReactiveX/RxJava)）在使用上需要理解的内容要多很多。当然基本的并发关注方面及其复杂性，与具体使用哪个工具无关，都是要理解与注意的
+- **高层抽象**
+  - 或说 以业务流程的形式表达技术的并发流程
+  - 可以避免或减少使用繁琐易错的并发协调基础工具：[同步器`Synchronizers`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html#synchronizers-heading)（如[`CountDownLatch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html)、[`CyclicBarrier`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html)、[`Phaser`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Phaser.html)）、[锁`Locks`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html)和[原子类`atomic`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html)
+- **`Java`标准库内置**
+  - 无需额外依赖，几乎总是可用
+  - 相信有极高的实现质量
+
+与其它并发工具、框架一样，`CompletableFuture`用于
+
+- 并发执行业务逻辑，或说编排并发处理流程或异步任务
+- 多核并行处理，充分利用资源
+- 缩短请求响应时间，提升业务响应性
+
+值得更深入地了解和应用。 💕
 
 ## 🔠 `CF`并发执行的描述及其用语
 
@@ -80,11 +110,11 @@
     - 返回`true`
     - 其它异常失败时，`isCancelled()`返回`false`
 - 其它地方，`CancellationException`异常与其它异常是一样处理的。比如：
-  - 调用`cf.resultNow()`方法  
+  - 调用`cf.resultNow()`方法\
     都是抛出`IllegalStateException`异常
-  - 调用`cf.isDone()`、`cf.isCompletedExceptionally()`  
+  - 调用`cf.isDone()`、`cf.isCompletedExceptionally()`\
     都是返回`true`
-  - `CompletionStage`接口方法对异常的处理，如  
+  - `CompletionStage`接口方法对异常的处理，如\
     `cf.exceptionally()`的方法参数`Function<Throwable, T>`所处理的都是直接设置的异常对象没有包装过
 
 ## 🕹️ `CF`并发执行的关注方面
@@ -101,7 +131,7 @@
   - 超时控制是并发的基础关注方面之一
   - 到了`Java 9`提供了内置支持，新增了`completeOnTimeout(...)`/`orTimeout(...)`方法
 
-> 本节「并发关注方面」，会举例上一些`CF`方法名，以说明`CF`方法的命名模式；  
+> 本节「并发关注方面」，会举例上一些`CF`方法名，以说明`CF`方法的命名模式；\
 > 可以先不用关心方法的具体功能，在「`CF`的功能介绍」中会分类展开说明`CF`方法及其功能。
 
 ### 1. 输入输出
@@ -111,7 +141,7 @@
 - **无输入无返回（00）**
   - 对应`Runnable`接口（包含单个`run`方法）
 - **无输入有返回（01）**
-  - 对应[`Supplier<O>`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html)接口（包含单个`supply`方法）
+  - 对应[`Supplier<O>`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html)接口（包含单个`get`方法）
 - **有输入无返回（10）**
   - 对应[`Consumer<I>`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Consumer.html)接口（包含单个`accept`方法）
 - **有输入有返回（11）**
@@ -197,7 +227,7 @@
 - `whenComplete(...)`/`handle(...)`同时处理 成功与失败结果；
   - 这2个方法的参数`lamdba`（`BiConsumer`/`BiFunction`）同时输入成功失败结果2个参数：`value`与`exception`
 - 其它多数的方法只处理 成功结果
-- 对于不处理的结果，效果上就好像  
+- 对于不处理的结果，效果上就好像\
   没有调用这个`CompletionStage`方法一样，即短路`bypass`了 👏
 
 ### 4. 任务执行的超时控制
@@ -210,12 +240,12 @@
 
 ## 🔧 `CF`的功能介绍 | 💪 `CF`方法分类说明
 
-见子文档页  [`cf-functions-intro.md`](cf-functions-intro.md)
+见子文档页  [`functions.md`](functions.md)
 
 `CF`的方法个数比较多，所以介绍内容有些多，内容继续完善中… 💪 💕
 
 ## 📐 `CF`的设计模式 | 🐻 最佳实践与使用陷阱
 
-见子文档页 [`cf-design-patterns.md`](cf-design-patterns.md)
+见子文档页 [`design-patterns.md`](design-patterns.md)
 
 还没有什么内容，收集思考展开中… 💪 💕
